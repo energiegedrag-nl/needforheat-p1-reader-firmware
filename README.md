@@ -120,11 +120,9 @@ Ready:
 * Discards inaccurate measurements (e.g., sporadic errors exhibited by [Sagemcom XS210 ESMR5 - E0047](https://github.com/energiegedrag-nl/dsmr-info))
 * Support Wi-Fi provisioning reset by holding down the K button (labeled as GPIO12 (SW3) on the PCB) for more than 10 seconds.
 
-To-do:
+* Support for the P1-BASE v3 (charge window, LED dimmer, diagnosis), not yet tested on hardware.
 
-* Provide visual feedback on status and errors through LEDs.
-* Test the P1-BASE v3 support on hardware (charge window, LED dimmer, diagnosis) and check the e-ink screens 8 and 9 on the panel.
-* Move the P1-BASE charging logic to the generic power manager (with USB detection and the BatteryBASE).
+To-do: see [TODO.md](TODO.md).
 
 
 ## Status

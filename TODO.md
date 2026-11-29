@@ -1,12 +1,13 @@
 # TODO – needforheat-p1-reader-firmware
 
-Open work for this repository, distilled from the earlier NeedForHeat backlog at Windesheim, including the discussions on it (paraphrased and regrouped), and from the 2026 maintenance review.
+Open work for this repository. Done items are removed; what the firmware can do is in the [README](README.md#features).
 
 Items that touch several repositories are written out in full in one *lead* repository; the others list them with a link (→). Keep the details up to date in the lead repository only.
 
 ## Now: needed to run at home this winter
 
-- [ ] → Release workflow without the Windesheim signing key — see [needforheat-generic-firmware](https://github.com/energiegedrag-nl/needforheat-generic-firmware/blob/main/TODO.md#unsigned)
+- [ ] <a id="p1base3"></a>**Test the P1-BASE v3 support on hardware.** Charge window, LED dimmer and diagnosis; check the e-ink screens 8 and 9 on the panel. Also affects: needforheat-p1-base-hardware.
+
 
 ## Soon: robustness and correctness
 
@@ -19,6 +20,9 @@ Items that touch several repositories are written out in full in one *lead* repo
 - [ ] → Use the ESP-IDF certificate bundle — see [needforheat-generic-firmware](https://github.com/energiegedrag-nl/needforheat-generic-firmware/blob/main/TODO.md#crtbundle)
 
 ## Later: features and ideas
+
+- [ ] <a id="p1charge"></a>**P1-BASE charging logic in the generic power manager.** Move it there, with USB detection and the BatteryBASE. Also affects: needforheat-generic-firmware.
+- [ ] <a id="p1led"></a>**LED feedback on status and errors.** → [led](https://github.com/energiegedrag-nl/needforheat-generic-firmware/blob/main/TODO.md#led)
 
 - [ ] <a id="gateway"></a>**Review features of the old P1 gateway.** Check which features of the earlier gateway are still worth adding.
 - [ ] → All device-type settings in platformio.ini — see [needforheat-generic-firmware](https://github.com/energiegedrag-nl/needforheat-generic-firmware/blob/main/TODO.md#config)
