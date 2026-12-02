@@ -1,5 +1,6 @@
 #include "abr.h"
 #include "P1Config.h"
+#include <esp_rom_gpio.h>
 
 #define INPUT_PIN P1_RX_GPIO
 #define bufferSize 20
@@ -7,7 +8,7 @@
 static int32_t currentBaudrate_b_s_1 = 0;       // Initialize to a default value
 static bool initializedCurrentBaudrate_b_s_1 = false;
 
-xQueueHandle interputQueue;
+QueueHandle_t interputQueue;
 
 static void IRAM_ATTR gpio_interrupt_handler(void *args)
 {
@@ -120,7 +121,7 @@ int32_t detectBaudrate__b_s_1()
 
 void abrInit()
 {
-    gpio_pad_select_gpio(INPUT_PIN);
+    esp_rom_gpio_pad_select_gpio(INPUT_PIN);
     gpio_set_direction(INPUT_PIN, GPIO_MODE_INPUT);
     gpio_pulldown_en(INPUT_PIN);
     gpio_pullup_dis(INPUT_PIN);
