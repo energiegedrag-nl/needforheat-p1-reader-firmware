@@ -1,8 +1,8 @@
 name: Build CI
 on:
   push:
-    # spike/**: ESP-IDF upgrade spikes build on every push, without a PR to main.
-    branches: [ main, 'spike/**' ]
+    # feat/esp-idf-6: the ESP-IDF 6 branch builds on every push, without a PR to main.
+    branches: [ main, 'feat/esp-idf-6' ]
     paths-ignore:
       - '**.md'
   pull_request:
