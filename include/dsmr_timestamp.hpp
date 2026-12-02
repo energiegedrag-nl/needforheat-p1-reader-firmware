@@ -1,6 +1,8 @@
 #ifndef TIMESTAMP_HPP
 #define TIMESTAMP_HPP
 
+#include <cstdint>
+#include <ctime>
 #include <string>
 
 
