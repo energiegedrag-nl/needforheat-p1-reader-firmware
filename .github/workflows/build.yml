@@ -16,6 +16,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     strategy:
+      # Finish every build, also when one fails (all errors at once).
+      fail-fast: false
       matrix:
         # List all of the PlatformIO platforms to build
         platformio_env:
