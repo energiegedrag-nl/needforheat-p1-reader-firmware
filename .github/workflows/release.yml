@@ -29,11 +29,8 @@ jobs:
           - ESP32DEV
           # - M5STACK_COREINK
           - M5STACK_COREINK_P1BASE_V3
-
-        # Twomes server environments to build for.
-        twomes_server_env:
-          - TEST_SERVER
-          - PRODUCTION_SERVER
+        # One build for test and production: the app tells the device its server while provisioning (endpoint
+        # nfh-config); the built-in default is production, the test server the only alternative (generic firmware).
 
     env:
       # Directory where the to-be-archived files are.
@@ -72,7 +69,6 @@ jobs:
       - name: Build PlatformIO project
         env:
           PLATFORMIO_ENV: ${{ matrix.platformio_env }}
-          PLATFORMIO_BUILD_FLAGS: -DCONFIG_TWOMES_${{ matrix.twomes_server_env }}
         run: pio run -e $PLATFORMIO_ENV
 
       # Create secure_boot_signing_key.pem from GH secret SECURE_BOOTLOADER_SIGNING_KEY.
@@ -89,13 +85,13 @@ jobs:
           SECURE_BOOTLOADER_SIGNING_KEY: ${{ secrets.SECURE_BOOTLOADER_SIGNING_KEY }}
         if: ${{ env.SECURE_BOOTLOADER_SIGNING_KEY != '' }}
         with:
-          command: espsecure.py sign_data -v1 --keyfile secure_boot_signing_key.pem --output $BUILD_DIR/firmware-signed_${{ matrix.platformio_env }}_${{ matrix.twomes_server_env }}.bin $BUILD_DIR/firmware.bin
+          command: espsecure.py sign_data -v1 --keyfile secure_boot_signing_key.pem --output $BUILD_DIR/firmware-signed_${{ matrix.platformio_env }}.bin $BUILD_DIR/firmware.bin
       
       # Set ARCHIVE_NAME variable from ARCHIVE_PREFIX and tag name.
       - name: Set ARCHIVE_NAME
         env:
           TAG: ${{ inputs.tag || github.ref_name }}
-        run: echo "ARCHIVE_NAME=${ARCHIVE_PREFIX}_${{ matrix.platformio_env }}_${{ matrix.twomes_server_env }}_${TAG}" >> $GITHUB_ENV
+        run: echo "ARCHIVE_NAME=${ARCHIVE_PREFIX}_${{ matrix.platformio_env }}_${TAG}" >> $GITHUB_ENV
       
       # Archive binary files.
       - name: Archive binary files
@@ -112,4 +108,4 @@ jobs:
           prerelease: ${{ contains(inputs.tag || github.ref_name, '-') }}
           files: |
             ${{ env.BUILD_DIR }}/${{ env.ARCHIVE_NAME }}.zip
-            ${{ env.BUILD_DIR }}/firmware-signed_${{ matrix.platformio_env }}_${{ matrix.twomes_server_env }}.bin
+            ${{ env.BUILD_DIR }}/firmware-signed_${{ matrix.platformio_env }}.bin
