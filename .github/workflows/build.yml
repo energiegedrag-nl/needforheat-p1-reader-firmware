@@ -5,8 +5,8 @@ on:
     branches: [ main, 'feat/esp-idf-6' ]
     paths-ignore:
       - '**.md'
+  # Build every PR, whatever its base branch (also stacked PRs).
   pull_request:
-    branches: [ main ]
     paths-ignore:
       - '**.md'
   schedule:
