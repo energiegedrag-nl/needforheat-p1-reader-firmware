@@ -9,3 +9,4 @@ sdkconfig
 sdkconfig.*
 !sdkconfig.defaults*
 !sdkconfig.secure.example
+build/

@@ -88,13 +88,13 @@ void p1base_init(void)
 
 static bool i2c_present(uint8_t address)
 {
-    return twomes_i2c_write(address, NULL, 0, I2C_SEND_STOP) == ESP_OK;
+    return nfh_i2c_write(address, NULL, 0, I2C_SEND_STOP) == ESP_OK;
 }
 
 static esp_err_t i2c_write_reg(uint8_t address, uint8_t reg, uint8_t value)
 {
     uint8_t buffer[2] = {reg, value};
-    return twomes_i2c_write(address, buffer, sizeof(buffer), I2C_SEND_STOP);
+    return nfh_i2c_write(address, buffer, sizeof(buffer), I2C_SEND_STOP);
 }
 
 /**

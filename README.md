@@ -1,6 +1,6 @@
-# Twomes P1 Reader  <!-- omit in toc -->
+# NeedForHeat P1 Reader  <!-- omit in toc -->
 
-This repository contains firmware and binary releases that can be installed on the [twomes-p1-gateway-hardware](https://github.com/energiegedrag-nl/twomes-p1-gateway-hardware). Connected to the [P1 port of smart meters adhering to the DSMR standards](https://github.com/energiegedrag-nl/dsmr-info), this device can read smart meter data. It can also register occupancy (i.e. the number of smartphones of participating subjects) via [Bluetooth name requests](https://github.com/energiegedrag-nl/needforheat-generic-firmware/tree/main/src/presence_detection). All data that is registered will be sent regularly to Twomes server via the [Twomes v2 API](https://github.com/energiegedrag-nl/needforheat-server-api).
+This repository contains firmware and binary releases that can be installed on the [twomes-p1-gateway-hardware](https://github.com/energiegedrag-nl/twomes-p1-gateway-hardware). Connected to the [P1 port of smart meters adhering to the DSMR standards](https://github.com/energiegedrag-nl/dsmr-info), this device can read smart meter data. It can also register occupancy (i.e. the number of smartphones of participating subjects) via [Bluetooth name requests](https://github.com/energiegedrag-nl/needforheat-generic-firmware/tree/main/src/presence_detection). All data that is registered will be sent regularly to NeedForHeat server via the [NeedForHeat v2 API](https://github.com/energiegedrag-nl/needforheat-server-api).
 
 > **Own deployment.** This repository is maintained by [energiegedrag-nl](https://github.com/energiegedrag-nl) and deployed under `energiegedrag.nl`. To run your own instance, replace `energiegedrag-nl` by your GitHub organisation and `energiegedrag.nl` by your domain (hosts used: `api.<domain>`, `manuals.<domain>`), consistently in configuration and build settings.
 
@@ -20,12 +20,12 @@ This repository contains firmware and binary releases that can be installed on t
 
 ## General info
 
-This measurement device firmware is built on top of the [Generic Firmware for Twomes measurement devices](https://github.com/energiegedrag-nl/needforheat-generic-firmware) with presence detection enabled. It contains an improved and updated way to read data from a P1 port, compared to the earlier [twomes-p1-gateway-firmware](https://github.com/energiegedrag-nl/twomes-p1-gateway-firmware). 
+This measurement device firmware is built on top of the [Generic Firmware for NeedForHeat measurement devices](https://github.com/energiegedrag-nl/needforheat-generic-firmware) with presence detection enabled. It contains an improved and updated way to read data from a P1 port, compared to the earlier [twomes-p1-gateway-firmware](https://github.com/energiegedrag-nl/twomes-p1-gateway-firmware). 
 
 
 ## Measurements
 
-The Twomes P1 Reader, in addition to [generic data sent by any Twomes measurement device](https://github.com/energiegedrag-nl/needforheat-generic-firmware#readme), sends data about the following properties via the [Twomes API](https://github.com/energiegedrag-nl/needforheat-server-api) to a Twomes server:
+The NeedForHeat P1 Reader, in addition to [generic data sent by any NeedForHeat measurement device](https://github.com/energiegedrag-nl/needforheat-generic-firmware#readme), sends data about the following properties via the [NeedForHeat API](https://github.com/energiegedrag-nl/needforheat-server-api) to a NeedForHeat server:
 
 | Sensor | Property           | Unit | [Printf format](https://en.wikipedia.org/wiki/Printf_format_string) | Default measurement interval \[h:mm:ss\] | Description                            |
 |--------|--------------------|------|--------|-------------------|----------------------------------------|
@@ -46,16 +46,16 @@ This section provides instructions on deploying firmware releases on the [twomes
 
 #### Prerequisites  <!-- omit in toc -->
 
-To deploy the firmware, in addition to the [generic prerequisites for deploying Twomes firmware](https://github.com/energiegedrag-nl/needforheat-generic-firmware#prerequisites), you need:
+To deploy the firmware, in addition to the [generic prerequisites for deploying NeedForHeat firmware](https://github.com/energiegedrag-nl/needforheat-generic-firmware#prerequisites), you need:
 * a 3.3V TTL-USB Serial Port Adapter (e.g. [FT232RL](https://www.tinytronics.nl/shop/en/communication-and-signals/usb/ft232rl-3.3v-5v-ttl-usb-serial-port-adapter), CP210x, etc..), including the cable to connect ths adapter to a free USB port on your computer (a USB to miniUSB cable in the case of a [FT232RL](https://www.tinytronics.nl/shop/en/communication-and-signals/usb/ft232rl-3.3v-5v-ttl-usb-serial-port-adapter));
 * (optional: more stable) Supply 5V DC power to the device via the micro-USB jack of the device.
 * Find a row of 6 holes holes (next to the ESP32 on the PCB of the  P1 Gateway), find the `GND` pin (see  bottom of the PCB), align the 6 pins of the serial port adapter such that `GND` and other pins match; then connect the serial port adapter to your computer and connect the 6 pins of the serial port adapter to the 6 holes on the PCB.
 
 #### Device preparation step 1: Uploading firmware  <!-- omit in toc -->
 
-* Download the [binary release for your device](https://github.com/energiegedrag-nl/twomes-p1-gateway-firmware/releases) and extract it to a directory of your choice.
+* Download the [binary release for your device](https://github.com/energiegedrag-nl/needforheat-p1-reader-firmware/releases) and extract it to a directory of your choice.
 * If you used the device before, you shoud first [erase all persistenly stored data](https://github.com/energiegedrag-nl/needforheat-generic-firmware#erasing-all-persistenly-stored-data).
-* Follow the [generic Twomes firmware upload instructions ](https://github.com/energiegedrag-nl/needforheat-generic-firmware#device-preparation-step-1a-uploading-firmware-to-esp32), with the exceptions mentioned below:
+* Follow the [generic NeedForHeat firmware upload instructions ](https://github.com/energiegedrag-nl/needforheat-generic-firmware#device-preparation-step-1a-uploading-firmware-to-esp32), with the exceptions mentioned below:
 	* When you see the beginning of the sequence `Connecting ......_____......`, press and hold the button labeled `GPIO0 (SW2)` on the PCB, then briefly press the button labeled `RESET`, then release the button labeled `GPIO0 (SW2) `;
 	* You should see an indication that the firmware is being written to the device.
 	* When the upload is finished, view the serial output with a serial monitor tool like [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/) or the utility of your IDE (115200 baud). Press `RESET (SW1)` shortly to  make sure the firmware boots. 
@@ -66,11 +66,11 @@ Please follow the [generic firmware instructions for these steps](https://github
 
 ### Deploying on an [M5Stack CoreInk](https://github.com/m5stack/M5-CoreInk)
 
-To deploy this software on [M5Stack CoreInk](https://github.com/m5stack/M5-CoreInk), see the [deploying section in the twomes-generic-esp-firmware library documentation](https://github.com/energiegedrag-nl/needforheat-generic-firmware/blob/main/docs/deploying/prerequisites.md). The firmware needed can be found as a [release from this repository](https://github.com/energiegedrag-nl/needforheat-p1-reader-firmware). 
+To deploy this software on [M5Stack CoreInk](https://github.com/m5stack/M5-CoreInk), see the [deploying section in the needforheat-generic-firmware library documentation](https://github.com/energiegedrag-nl/needforheat-generic-firmware/blob/main/docs/deploying/prerequisites.md). The firmware needed can be found as a [release from this repository](https://github.com/energiegedrag-nl/needforheat-p1-reader-firmware). 
 
 ## Developing
 
-To develop software, or based on this software, see the [developing section in the twomes-generic-esp-firmware library documentation](https://github.com/energiegedrag-nl/needforheat-generic-firmware/blob/main/docs/starting/prerequisites.md). Remember to press buttons to upload the firmware on the [twomes-p1-gateway](https://github.com/energiegedrag-nl/twomes-p1-gateway-hardware): 
+To develop software, or based on this software, see the [developing section in the needforheat-generic-firmware library documentation](https://github.com/energiegedrag-nl/needforheat-generic-firmware/blob/main/docs/starting/prerequisites.md). Remember to press buttons to upload the firmware on the [twomes-p1-gateway](https://github.com/energiegedrag-nl/twomes-p1-gateway-hardware): 
 * When you see the beginning of the sequence `Connecting ....___....`, press and hold the button labeled `GPIO0 (SW2)` on the PCB, then briefly press the button labeled `RESET (SW1)`, then release the button labeled `GPIO0 (SW2)`;
 * You should see an indication that the firmware is being written to the device.
 
@@ -108,7 +108,7 @@ Prepared, but not yet tested on hardware:
 
 ## Features
 
-List of features ready and TODOs for future development (other than the [features of the generic Twomes firmware](https://github.com/energiegedrag-nl/needforheat-generic-firmware#features)). 
+List of features ready and TODOs for future development (other than the [features of the generic NeedForHeat firmware](https://github.com/energiegedrag-nl/needforheat-generic-firmware#features)). 
 
 Ready:
 
@@ -159,7 +159,7 @@ We use and gratefully acknowlegde the efforts of the makers of the following sou
 
 * [ESP-IDF](https://github.com/espressif/esp-idf), by Espressif Systems, licensed under [Apache License 2.0](https://github.com/espressif/esp-idf/blob/9d34a1cd42f6f63b3c699c3fe8ec7216dd56f36a/LICENSE)
 * [dsmr-info](https://github.com/energiegedrag-nl/dsmr-info), by [Research group Energy Transition, Windesheim University of Applied Sciences](https://windesheim.nl/energietransitie), licensed under [CC-BY-4.0 license](https://github.com/energiegedrag-nl/dsmr-info/blob/main/LICENSE.md)
-* [twomes-generic-esp-firmware](https://github.com/energiegedrag-nl/needforheat-generic-firmware), by [Research group Energy Transition, Windesheim University of Applied Sciences](https://windesheim.nl/energietransitie), licensed under [Apache License 2.0](https://github.com/energiegedrag-nl/needforheat-generic-firmware/blob/main/LICENSE.md)
+* [needforheat-generic-firmware](https://github.com/energiegedrag-nl/needforheat-generic-firmware), by [Research group Energy Transition, Windesheim University of Applied Sciences](https://windesheim.nl/energietransitie), licensed under [Apache License 2.0](https://github.com/energiegedrag-nl/needforheat-generic-firmware/blob/main/LICENSE.md)
 
 ### AI assistance
 
