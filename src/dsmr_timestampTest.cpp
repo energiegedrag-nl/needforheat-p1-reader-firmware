@@ -2,6 +2,7 @@
 #include <dsmr_timestamp.hpp>
 #include <string>
 #include <ctime>
+#include <esp_random.h>
 #include <sstream>
 #include <iomanip>
 #include <util/nvs.hpp>

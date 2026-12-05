@@ -2,9 +2,8 @@
 
 #ifdef NFH_BOARD_P1BASE_V3
 
-#include <driver/adc.h>
+#include <adc1_shared.h>
 #include <driver/gpio.h>
-#include <esp_adc_cal.h>
 #include <esp_log.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
@@ -12,9 +11,9 @@
 
 static const char *TAG = "P1-BASE";
 
-#define ADC_METER ADC1_CHANNEL_0  // G36
-#define ADC_EXTREQ ADC1_CHANNEL_6 // G34
-#define ADC_CELL ADC1_CHANNEL_7   // G35
+#define ADC_METER ADC_CHANNEL_0  // G36
+#define ADC_EXTREQ ADC_CHANNEL_6 // G34
+#define ADC_CELL ADC_CHANNEL_7   // G35
 #define METER_DIVIDER (168.0f / 68.0f)
 #define CELL_DIVIDER (25.1f / 5.1f)
 #define EXTREQ_THRESHOLD_MV 1500
@@ -45,7 +44,7 @@ static const char *TAG = "P1-BASE";
 #define PCA9633_LEDOUT_DIMMED 0x03  // LDR0 = 11: LED0 dimmed by GRPPWM
 #define LED_BRIGHTNESS 32           // GRPPWM duty cycle: about 12 %
 
-static esp_adc_cal_characteristics_t adc_chars;
+static adc_oneshot_unit_handle_t adc_unit = NULL; // ADC1, shared with the generic firmware (battery on G35)
 static bool adc_ready = false;
 static p1base_charge_t charge_level = P1BASE_CHARGE_OFF;
 static bool cell_full = false;
@@ -74,24 +73,28 @@ void p1base_init(void)
 
     if (!adc_ready)
     {
-        adc1_config_width(ADC_WIDTH_BIT_12);
-        adc1_config_channel_atten(ADC_METER, ADC_ATTEN_DB_11);
-        adc1_config_channel_atten(ADC_EXTREQ, ADC_ATTEN_DB_11);
-        adc1_config_channel_atten(ADC_CELL, ADC_ATTEN_DB_11);
-        esp_adc_cal_characterize(ADC_UNIT_1, ADC_ATTEN_DB_11, ADC_WIDTH_BIT_12, 1100, &adc_chars);
-        adc_ready = true;
+        // 12 dB (was called 11 dB in ESP-IDF 4), 12 bits; eFuse calibration via adc1_shared_raw_to_mv.
+        adc_unit = adc1_shared_unit();
+        adc_oneshot_chan_cfg_t channel = {.atten = ADC_ATTEN_DB_12, .bitwidth = ADC_BITWIDTH_12};
+        if (adc_unit != NULL)
+        {
+            adc_oneshot_config_channel(adc_unit, ADC_METER, &channel);
+            adc_oneshot_config_channel(adc_unit, ADC_EXTREQ, &channel);
+            adc_oneshot_config_channel(adc_unit, ADC_CELL, &channel);
+        }
+        adc_ready = adc_unit != NULL;
     }
 }
 
 static bool i2c_present(uint8_t address)
 {
-    return twomes_i2c_write(address, NULL, 0, I2C_SEND_STOP) == ESP_OK;
+    return nfh_i2c_write(address, NULL, 0, I2C_SEND_STOP) == ESP_OK;
 }
 
 static esp_err_t i2c_write_reg(uint8_t address, uint8_t reg, uint8_t value)
 {
     uint8_t buffer[2] = {reg, value};
-    return twomes_i2c_write(address, buffer, sizeof(buffer), I2C_SEND_STOP);
+    return nfh_i2c_write(address, buffer, sizeof(buffer), I2C_SEND_STOP);
 }
 
 /**
@@ -129,18 +132,28 @@ void p1base_init_i2c(void)
     setup_leds();
 }
 
-static uint32_t read_mv(adc1_channel_t ch)
+static uint32_t read_mv(adc_channel_t ch)
 {
     if (!adc_ready)
     {
         p1base_init();
     }
+    if (!adc_ready)
+    {
+        return 0;
+    }
     uint32_t sum = 0;
+    int count = 0;
     for (int i = 0; i < 16; i++)
     {
-        sum += adc1_get_raw(ch);
+        int raw = 0;
+        if (adc_oneshot_read(adc_unit, ch, &raw) == ESP_OK)
+        {
+            sum += raw;
+            count++;
+        }
     }
-    return esp_adc_cal_raw_to_voltage(sum / 16, &adc_chars);
+    return count > 0 ? (uint32_t)adc1_shared_raw_to_mv(sum / count) : 0;
 }
 
 float p1base_meter_voltage(void)

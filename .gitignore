@@ -3,3 +3,10 @@ nvs.bin
 .vscode/c_cpp_properties.json
 .vscode/extensions.json
 .vscode/launch.json
+
+# ESP-IDF generates sdkconfig.<env> from sdkconfig.defaults; only the defaults are kept in git.
+sdkconfig
+sdkconfig.*
+!sdkconfig.defaults*
+!sdkconfig.secure.example
+build/
