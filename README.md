@@ -38,6 +38,8 @@ The NeedForHeat P1 Reader, in addition to [generic data sent by any NeedForHeat 
 | P1 port   | `meter_code__str`           | [-]     | %s     | 0:10:00           | [smart meter code](https://github.com/energiegedrag-nl/dsmr-info/blob/main/dsmr-e-meters.csv) (the type, not the unique identifier)      |
 | Bluetooth  | `occupancy__p`         | [-]   | %u   | 0:10:00           | number of smartphones responding to Bluetooth name request (only if enabled compile time)                       |
 
+In the NeedForHeat app, electricity (use above and return below the zero line, off-peak and peak stacked) and gas are the main charts; DSMR version and meter code are not charted. This is set in [docs/manuals/charts.json](docs/manuals/charts.json), served by the manual server with the manuals (format: [needforheat-manual-server](https://github.com/energiegedrag-nl/needforheat-manual-server/blob/main/docs/device-repo-manuals.md)).
+
 ## Deploying 
 
 ### Deploying on [twomes-p1-gateway-hardware](https://github.com/energiegedrag-nl/twomes-p1-gateway-hardware) 

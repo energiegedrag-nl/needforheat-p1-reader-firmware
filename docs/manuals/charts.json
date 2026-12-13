@@ -1,0 +1,12 @@
+{
+  "properties": [
+    { "match": "e_use_(lo_|hi_)?cum__kWh", "level": "main", "chart": "electricity" },
+    { "match": "e_ret_(lo_|hi_)?cum__kWh", "level": "main", "chart": "electricity", "below": true },
+    { "match": "g_use_cum__m3", "level": "main", "names": { "nl-NL": "Gasverbruik", "en-US": "Gas use" } },
+    { "match": "occupancy__p", "level": "main", "names": { "nl-NL": "Aantal personen aanwezig", "en-US": "Occupants present" } },
+    { "match": "battery_voltage__V", "level": "diagnostic", "names": { "nl-NL": "Batterijspanning", "en-US": "Battery voltage" } }
+  ],
+  "charts": {
+    "electricity": { "nl-NL": "Elektriciteit", "en-US": "Electricity" }
+  }
+}
