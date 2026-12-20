@@ -6,7 +6,7 @@ Elke 10 minuten leest de slimmemetermodule de tellerstanden van uw gas- en elekt
 
 <!-- box_contents -->
 
-Er zit geen USB-kabel of adapter bij. Mist er iets? Neem contact op met de organisatie van uw meetcampagne; de contactgegevens staan onder **Info** in de NeedForHeat-app.
+Mist er iets? Neem contact op met de organisatie van uw meetcampagne; de contactgegevens staan onder **Info** in de NeedForHeat-app.
 
 # Installatie
 
@@ -15,6 +15,8 @@ Er zit geen USB-kabel of adapter bij. Mist er iets? Neem contact op met de organ
 Zitten de onderdelen al aan elkaar, ga dan naar stap 2.
 
 Houd de module met het scherm naar u toe. Klik het aansluitblok op de achterkant, met de pijl naar boven. Het past maar op één manier; druk het recht en stevig aan.
+
+Hebt u ook een batterijhouder (BatteryBASE) gekregen? Klik die op dezelfde manier achter op het aansluitblok.
 
 Het aansluitblok heeft twee aansluitingen: boven die voor de slimme meter, onder die voor een andere P1-lezer.
 

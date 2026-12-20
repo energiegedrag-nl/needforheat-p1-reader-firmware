@@ -6,7 +6,7 @@ Every 10 minutes the smart meter module reads your gas and electricity meters vi
 
 <!-- box_contents -->
 
-There is no USB cable or adapter. Is anything missing? Contact the organisation that runs your measurement campaign; the contact details are under **Info** in the NeedForHeat app.
+Is anything missing? Contact the organisation that runs your measurement campaign; the contact details are under **Info** in the NeedForHeat app.
 
 # Installation
 
@@ -15,6 +15,8 @@ There is no USB cable or adapter. Is anything missing? Contact the organisation 
 If the parts are already attached to each other, go to step 2.
 
 Hold the module with the screen facing you. Click the connector block onto its back, with the arrow pointing up. It fits only one way; press it on straight and firmly.
+
+Did you also receive a battery holder (BatteryBASE)? Click it onto the back of the connector block in the same way.
 
 The connector block has two sockets: the top one is for the smart meter, the bottom one for another P1 reader.
 
