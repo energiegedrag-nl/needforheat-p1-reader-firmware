@@ -1,0 +1,24 @@
+{
+  "nl-NL": [
+    "module met scherm (M5Stack CoreInk)",
+    "aansluitblok voor de slimme meter (P1-BASE)",
+    "korte P1-kabel met aan beide kanten een RJ12-stekker"
+  ],
+  "en-US": [
+    "module with screen (M5Stack CoreInk)",
+    "connector block for the smart meter (P1-BASE)",
+    "short P1 cable with an RJ12 plug at both ends"
+  ],
+  "options": [
+    {
+      "id": "batterybase",
+      "nl-NL": "batterijhouder (BatteryBASE), met 3 AAA-batterijen er al in",
+      "en-US": "battery holder (BatteryBASE), with 3 AAA batteries already in it"
+    },
+    {
+      "id": "usb",
+      "nl-NL": "USB-adapter met USB-C-kabel",
+      "en-US": "USB adapter with USB-C cable"
+    }
+  ]
+}
