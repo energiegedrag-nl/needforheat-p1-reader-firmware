@@ -1,45 +1,65 @@
 # Slimmemetermodule
 
-![device](../assets/p1-gateway-and-accessories.jpg)
+Elke 10 minuten leest de slimmemetermodule de tellerstanden van uw gas- en elektriciteitsmeter via de P1-poort van uw slimme elektriciteitsmeter. Ook noteert hij de versie en het type van uw slimme meter.
 
-# Over het apparaat
+# Wat zit er in de doos?
 
-Elke 10 minuten registreert de slimmemetermodule informatie over de tellerstanden van uw gas- en elektriciteitsmeter via de P1-poort van uw slimme elektriciteitsmeter en stuurt deze, samen met informtie over versie en type van uw slimme meter door naar de onderzoeksserver.
+<!-- box_contents -->
+
+Hangt af van uw meetcampagne; op het vel in de doos staat wat u hebt gekregen:
+
+<!-- box_options -->
+
+Mist er iets? Neem contact op met de organisatie van uw meetcampagne; de contactgegevens staan onder **Info** in de NeedForHeat-app.
 
 # Installatie
 
-De slimmemetermodule bestaat uit een p1-gateway en kabel (boven), een splitter met nog een kabel (links onder) en een USB-voedingsadapter (rechts onder).
+## 1. Zet de module in elkaar
 
-Volg alle onderstaande stappen voordat u verder gaat in de NeedForHeat-app. Als u na het lezen van deze instructies nog vragen heeft, controleer dan eerst de [FAQ-sectie voor de slimmemetermodule apparaat](../../../faq/). Daar vindt u ook informatie over hoe u hulp kunt krijgen als u niet verder kunt.
+Zitten de onderdelen al aan elkaar, ga dan naar stap 2.
 
-## 1. Check of kabels goed op elkaar zijn aangesloten 
+Houd de module met het scherm naar u toe. Klik het aansluitblok op de achterkant, met de pijl naar boven. Het past maar op één manier; druk het recht en stevig aan.
 
-In de doos die u heeft ontvangen, zijn de kabels van de slimmemetermodule op elkaar aangesloten; het moet eruit zien zoals op bovenstaande foto is aangegeven. Eventuele kabelbinders mag u verwijderen, zodat de kabels niet meer zijn opgerold.
+Hebt u ook een batterijhouder (BatteryBASE) gekregen? Klik die op dezelfde manier achter op het aansluitblok.
 
-## 2. Sluit connector aan op de p1-poort
+Het aansluitblok heeft twee aansluitingen: boven die voor de slimme meter, onder die voor een andere P1-lezer.
+
+## 2. Sluit de slimme meter aan
 
 Zoek de P1-poort op uw slimme elektriciteitsmeter.
 
-![p1-poort](../assets/P1MeterEnexis.png)
+![P1-poort](../assets/P1MeterEnexis.png)
 
-_De P1-poort bevindt zich aan de voorkant of onderkant van veel slimme meters, soms achter een klepje._
+_De P1-poort zit aan de voorkant of onderkant van veel slimme meters, soms achter een klepje._
 
-Als er al een kabel in de P1-poort is aangesloten, haal deze er dan uit en sluit deze aan op de vrije connector van de splitter.
+1. Zit er al een kabel in de P1-poort, bijvoorbeeld van een energiedisplay of laadpaal? Haal die eruit.
+2. Steek de meegeleverde P1-kabel in de **bovenste** aansluiting van de module en in de P1-poort. U voelt een klik. Gebruik geen gewone telefoonkabel: die werkt niet.
+3. Had u bij 1 een kabel losgehaald? Steek die in de **onderste** aansluiting van de module. Het andere apparaat blijft dan werken.
 
-Steek de vrije connector van de korte zwarte kabel in de P1-poort van uw slimme elektriciteitsmeter.
+## 3. Zet de module aan
 
-U zou een duidelijke klik moeten voelen, wat aangeeft dat de stekker correct is aangesloten.
+Druk kort op de **aan-knop aan de zijkant** (niet op het wieltje). Het scherm toont een QR-code met **Scan met app**.
 
-Zoek een stabiele plek voor uw slimmemetermodule.
+Koppel binnen 15 minuten (stap 4). Lukt dat niet, dan schakelt de module zichzelf weer uit; druk dan opnieuw op de aan-knop.
 
-## 3. Steek de stekker in het stopcontact.
+Hebt u een USB-adapter gekregen? Steek de kabel in de module en de adapter in het stopcontact; de module gaat dan vanzelf aan. Laat de adapter erin zitten.
 
-Steek de voedingsadapter in een beschikbaar stopcontact in de buurt van uw slimme meter.
+## 4. Koppel de module met de app
 
-Hieronder volgt een voorbeeld van een aangesloten slimmemetermodule:
+Scan in de NeedForHeat-app de QR-code op het scherm en volg de app.
 
-![aangesloten slimmemetermodule](../assets/p1-installed.jpg)
+- Kies een wifinetwerk op **2,4 GHz**. De meeste routers bieden dat naast 5 GHz. Netwerken met alleen WPA3 werken niet; WPA2/WPA3 gemengd wel.
+- Houd de app open tot die meldt dat de eerste meting binnen is.
 
-## 4. Verbind het apparaat met uw wifi thuis.
+## 5. Controleer het scherm
 
-Ga verder in de NeedForHeat-app om het apparaat te verbinden met uw wifinetwerk thuis.
+Het scherm meldt het als er iets niet klopt:
+
+- **geen meter**: de kabel zit los, zit in de verkeerde aansluiting of is niet de meegeleverde kabel.
+- **geen data**: de meter stuurt niets. Controleer of de kabel in de bovenste aansluiting zit.
+- **DSMR 2/3: USB nodig**: uw slimme meter is van een ouder type en geeft zelf geen stroom.
+  - Hebt u een USB-adapter gekregen? Sluit die aan (zie stap 3).
+  - Hebt u een batterijhouder gekregen? Dan werkt de module daarop en hoeft u niets te doen.
+  - Hebt u geen van beide? Gebruik een eigen USB-C-kabel met adapter, of neem contact op met de organisatie van uw meetcampagne.
+
+Lukt het niet? Zie de [veelgestelde vragen](../../../faq/).
