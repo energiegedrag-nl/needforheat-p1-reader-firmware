@@ -6,6 +6,10 @@ Every 10 minutes the smart meter module reads your gas and electricity meters vi
 
 <!-- box_contents -->
 
+Depends on your measurement campaign; the sheet in the box says what you received:
+
+<!-- box_options -->
+
 Is anything missing? Contact the organisation that runs your measurement campaign; the contact details are under **Info** in the NeedForHeat app.
 
 # Installation
@@ -38,6 +42,8 @@ Briefly press the **power button on the side** (not the dial). The screen shows 
 
 Pair within 15 minutes (step 4). Otherwise the module switches itself off again; then press the power button again.
 
+Did you receive a USB adapter? Plug the cable into the module and the adapter into a power outlet; the module then switches on by itself. Leave the adapter plugged in.
+
 ## 4. Pair the module with the app
 
 In the NeedForHeat app, scan the QR code on the screen and follow the app.
@@ -51,6 +57,9 @@ The screen tells you when something is wrong:
 
 - **geen meter** (no meter): the cable is loose, is in the wrong socket or is not the supplied cable.
 - **geen data** (no data): the meter sends nothing. Check that the cable is in the top socket.
-- **DSMR 2/3: USB nodig** (USB needed): your smart meter is of an older type and does not supply power. The module then needs a USB-C cable with adapter. Use one of your own, or ask the organisation that runs your measurement campaign.
+- **DSMR 2/3: USB nodig** (USB needed): your smart meter is of an older type and does not supply power.
+  - Did you receive a USB adapter? Connect it (see step 3).
+  - Did you receive a battery holder? Then the module runs on that and you do not need to do anything.
+  - Neither? Use a USB-C cable with adapter of your own, or contact the organisation that runs your measurement campaign.
 
 Does it not work? See the [frequently asked questions](../../../faq/).

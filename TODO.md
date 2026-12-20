@@ -6,12 +6,12 @@ Items that touch several repositories are written out in full in one *lead* repo
 
 ## Now: needed to run at home this winter
 
-- [ ] <a id="p1base3"></a>**Test the P1-BASE v3 support on hardware.** Charge window, LED dimmer and diagnosis; check the e-ink screens 8 and 9 on the panel. Also affects: needforheat-p1-base-hardware.
+- [ ] <a id="p1base3"></a>**Test the P1-BASE v3 support on hardware.** Charge window, LED dimmer and diagnosis; check the e-ink screens 8 and 9 on the panel. With a BatteryBASE on a DSMR 2/3 meter: check that the module runs on it, how long, and change the text *DSMR 2/3: USB nodig*, which is then wrong. Also affects: needforheat-p1-base-hardware.
 
 
 ## Soon: robustness and correctness
 
-- [ ] <a id="photos"></a>**Photos for the manual,** when the P1-BASE has arrived: (1) the parts as they lie in the box: CoreInk, P1-BASE, P1 cable. (2) How the P1-BASE clicks onto the back, arrow up. (3) The module connected to a smart meter, with another reader in the bottom socket. (4) The measurement screen. Not decided yet: whether a BatteryBASE goes with it; the manual mentions it as an option.
+- [ ] <a id="photos"></a>**Photos for the manual,** when the P1-BASE has arrived: (1) the parts as they lie in the box: CoreInk, P1-BASE, P1 cable. (2) How the P1-BASE clicks onto the back, arrow up. (3) The module connected to a smart meter, with another reader in the bottom socket. (4) The measurement screen. (5) The options: with a BatteryBASE behind it, and with the USB adapter.
 - [ ] <a id="lg"></a>**Landis+Gyr meters.** Several Landis+Gyr meters (E360 series) do not work; one source mentions a non-standard 115200 7E1 serial setting. Find out what is needed in firmware or hardware. Pointers: experiences with the E360 and the Stegen Sensorbox on Tweakers; smart-stuff.nl sells P1 bridges and splitters and documents them openly. Also affects: needforheat-p1-base-hardware.
 - [ ] → Upload every few hours instead of every round (on a DSMR 2/3 meter about twice the battery life; with a BatteryBASE 1–2 months), wear levelling of the persistent memory; the P1 reader still needs its `nfhbuf` partition — see [needforheat-generic-firmware](https://github.com/energiegedrag-nl/needforheat-generic-firmware/blob/main/TODO.md#batch)
 - [ ] → Make OTA updates trustworthy and staged — see [needforheat-generic-firmware](https://github.com/energiegedrag-nl/needforheat-generic-firmware/blob/main/TODO.md#ota)
