@@ -1,45 +1,77 @@
 # Slimmemetermodule
 
-![device](../assets/p1-gateway-and-accessories.jpg)
+De slimmemetermodule leest elke 10 minuten de standen van uw elektriciteitsmeter en gasmeter uit via de P1-poort van uw slimme meter, en stuurt ze naar de onderzoeksserver. Het scherm toont steeds hoeveel stroom u op dat moment gebruikt.
 
-# Over het apparaat
+Heeft u al een ander apparaat in de P1-poort, zoals een energiemonitor of een kastje van uw energieleverancier? Dat blijft werken: het krijgt dezelfde gegevens via de module (stap 3).
 
-Elke 10 minuten registreert de slimmemetermodule informatie over de tellerstanden van uw gas- en elektriciteitsmeter via de P1-poort van uw slimme elektriciteitsmeter en stuurt deze, samen met informtie over versie en type van uw slimme meter door naar de onderzoeksserver.
+# Wat zit er in de doos?
+
+<!-- box_contents -->
+
+Afhankelijk van uw meetcampagne kan er ook bij zitten:
+
+<!-- box_options -->
+
+Mist er iets? Neem contact op met de organisatie van uw meetcampagne; de contactgegevens staan onder **Info** in de NeedForHeat-app.
 
 # Installatie
 
-De slimmemetermodule bestaat uit een p1-gateway en kabel (boven), een splitter met nog een kabel (links onder) en een USB-voedingsadapter (rechts onder).
+## 1. Zet de module in elkaar
 
-Volg alle onderstaande stappen voordat u verder gaat in de NeedForHeat-app. Als u na het lezen van deze instructies nog vragen heeft, controleer dan eerst de [FAQ-sectie voor de slimmemetermodule apparaat](../../../faq/). Daar vindt u ook informatie over hoe u hulp kunt krijgen als u niet verder kunt.
+Zitten de onderdelen al aan elkaar, ga dan naar stap 2. Anders:
 
-## 1. Check of kabels goed op elkaar zijn aangesloten 
+1. Klik het aansluitblok (P1-BASE) op de achterkant van de module met scherm. Het past maar op één manier: de pijl op het aansluitblok wijst naar de bovenkant van het scherm. Druk het recht en stevig aan.
+2. Heeft u een batterijhouder (BatteryBASE) gekregen? Klik die dan op dezelfde manier achter op het aansluitblok. De batterijen zitten er al in.
 
-In de doos die u heeft ontvangen, zijn de kabels van de slimmemetermodule op elkaar aangesloten; het moet eruit zien zoals op bovenstaande foto is aangegeven. Eventuele kabelbinders mag u verwijderen, zodat de kabels niet meer zijn opgerold.
+Het aansluitblok heeft twee aansluitingen: de **bovenste** is voor de kabel naar de slimme meter, de **onderste** voor een ander apparaat dat u misschien al op de meter had.
 
-## 2. Sluit connector aan op de p1-poort
+## 2. Zoek de P1-poort van uw slimme meter
 
-Zoek de P1-poort op uw slimme elektriciteitsmeter.
+![P1-poort op een slimme meter](../assets/P1MeterEnexis.png)
 
-![p1-poort](../assets/P1MeterEnexis.png)
+_De P1-poort zit aan de voorkant of onderkant van de slimme elektriciteitsmeter, soms achter een klepje. Het is een klein, vierkant gaatje, zoals voor een telefoonstekker._
 
-_De P1-poort bevindt zich aan de voorkant of onderkant van veel slimme meters, soms achter een klepje._
+## 3. Sluit de module aan
 
-Als er al een kabel in de P1-poort is aangesloten, haal deze er dan uit en sluit deze aan op de vrije connector van de splitter.
+1. Zit er al een kabel van een ander apparaat in de P1-poort? Haal die eruit (druk op het lipje) en steek hem in de **onderste** aansluiting van de module.
+2. Steek de korte kabel uit de doos in de **bovenste** aansluiting van de module en in de P1-poort van de meter. U voelt een klik.
+3. Laat de module aan de kabel onder de meter hangen, of leg hem in de buurt neer.
 
-Steek de vrije connector van de korte zwarte kabel in de P1-poort van uw slimme elektriciteitsmeter.
+Naast elke aansluiting zit een groen lampje. Het knippert als er gegevens over die kabel gaan: het bovenste als de meter gegevens stuurt, het onderste als uw andere apparaat gegevens krijgt. Dat gebeurt niet de hele tijd: de module vraagt de gegevens om de 10 minuten op.
 
-U zou een duidelijke klik moeten voelen, wat aangeeft dat de stekker correct is aangesloten.
+## 4. Zet de module aan
 
-Zoek een stabiele plek voor uw slimmemetermodule.
+De module wordt uitgeschakeld geleverd. Het scherm toont dan al een QR-code, met onderaan **Uit** en **Zet aan**: een e-inkscherm houdt het beeld vast zonder stroom.
 
-## 3. Steek de stekker in het stopcontact.
+Druk kort op de **aan-knop aan de zijkant** (niet op het wieltje). Het scherm ververst: onderaan staat nu **Scan met app** en **Aan**.
 
-Steek de voedingsadapter in een beschikbaar stopcontact in de buurt van uw slimme meter.
+Koppel binnen 15 minuten (stap 5). Lukt dat niet, dan schakelt de module zichzelf weer uit en staat er **Uit** onderaan; druk dan opnieuw op de aan-knop.
 
-Hieronder volgt een voorbeeld van een aangesloten slimmemetermodule:
+## 5. Koppel de module met de app
 
-![aangesloten slimmemetermodule](../assets/p1-installed.jpg)
+Scan in de NeedForHeat-app de QR-code op het scherm en volg de app.
 
-## 4. Verbind het apparaat met uw wifi thuis.
+- Zodra de app verbonden is, hoort u een piep. Het scherm toont dan **Koppelen** met dezelfde stappen als de app: Bluetooth, Server, Wifi en Eerste meting.
+- Kies een wifinetwerk op **2,4 GHz**. De meeste routers bieden dat naast 5 GHz. Netwerken met alleen WPA3 werken niet; WPA2/WPA3 gemengd wel.
+- Houd de app open tot die meldt dat de eerste meting binnen is. Daarna toont het scherm de metingen.
 
-Ga verder in de NeedForHeat-app om het apparaat te verbinden met uw wifinetwerk thuis.
+## 6. Kijk of de module genoeg stroom krijgt
+
+De module heeft een eigen oplaadbare batterij. Of die vanzelf vol blijft, hangt af van uw slimme meter. Kijk na de eerste meting op het scherm naar de vakjes **DSMR** (de versie van uw meter) en **laden**:
+
+- **60mA** of **120mA**: uw meter laadt de module op via de P1-poort. U hoeft niets te doen.
+- **uit**, met **DSMR 5**: de batterij is vol. U hoeft niets te doen.
+- **uit**, met **DSMR 4**: uw meter levert te weinig stroom om op te laden. Met een batterijhouder (BatteryBASE) werkt de module een paar weken op de batterijen; het scherm vraagt op tijd om nieuwe. Zonder batterijhouder: gebruik de USB-adapter.
+- **USB!**: uw meter is ouder en levert geen stroom. Gebruik de USB-adapter.
+
+**USB-adapter.** Steek de USB-C-kabel in de module en de adapter in een stopcontact in de buurt van de meter. Met de adapter werkt de module met elke slimme meter. Er zit er een bij als uw meetcampagne dat zo heeft gekozen; anders kunt u een eigen USB-C-kabel en USB-adapter gebruiken.
+
+Staat er een melding in plaats van de metingen, zoals **geen meter** of **geen data**? Zie de [veelgestelde vragen](../../../faq/), vraag 3.
+
+## 7. Daarna
+
+- De module meet elke 10 minuten en is daartussen meestal uit: het scherm blijft de laatste meting tonen. Hij verstuurt de metingen in blokken, meestal om de 3 uur; in de app verschijnen ze daarom per blok.
+- **Het menu** opent u door aan het wieltje te draaien. Staat de module uit, druk dan eerst kort op de aan/uit-knop: hij gaat aan en opent het menu.
+- Uw andere apparaat in de onderste aansluiting blijft gegevens krijgen, ook als de module uit staat.
+
+Lukt het niet? Zie de [veelgestelde vragen](../../../faq/).

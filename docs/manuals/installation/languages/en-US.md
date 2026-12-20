@@ -1,45 +1,77 @@
 # Smart meter module
 
-![device](../assets/p1-gateway-and-accessories.jpg)
+Every 10 minutes the smart meter module reads your electricity and gas meter readings through the P1 port of your smart meter and sends them to the research server. The screen always shows how much electricity you use at that moment.
 
-# About the device
+Do you already have another device in the P1 port, such as an energy monitor or a box from your energy supplier? It keeps working: it gets the same data through the module (step 3).
 
-Every 10 minutes, the smart meter module registers information about the readings of your gas and electricity meters via the P1 port of your smart electricity meter. It then sends this information, along with details about the version and type of your smart meter, to the research server.
-        
+# What is in the box?
+
+<!-- box_contents -->
+
+Depending on your measurement campaign, the box may also contain:
+
+<!-- box_options -->
+
+Something missing? Please contact the organisation of your measurement campaign; the contact details are under **Info** in the NeedForHeat app.
+
 # Installation
 
-The smart meter module consists of a p1-gateway and cable (top), a splitter with another cable (bottom left) and a USB power adapter (bottom right).
+## 1. Assemble the module
 
-Follow all steps below before you continue in the NeedForHeat app. If you have any questions after reading these instructions, please first check the [smart meter module device FAQ](../../../faq/) section. There you will also find information on how to get assistance if you are unable to proceed.
+If the parts are already together, go to step 2. Otherwise:
 
-## 1. Check if cables are properly connected to each other
+1. Click the connector block (P1-BASE) onto the back of the module with the screen. It fits only one way: the arrow on the connector block points to the top of the screen. Press it on straight and firmly.
+2. Did you get a battery holder (BatteryBASE)? Click it onto the back of the connector block in the same way. The batteries are already in it.
 
-In the box you have received, the cables of the smart meter module are connected to each other; it should look like the picture above indicates. You may remove any cable ties so that the cables are no longer coiled.
+The connector block has two sockets: the **upper** one is for the cable to the smart meter, the **lower** one for another device you may already have had on the meter.
 
-## 2. Connect the connector of the smart meter module to the p1 port
+## 2. Find the P1 port of your smart meter
 
-Locate the P1 port on your smart electricity meter.
+![P1 port on a smart meter](../assets/P1MeterEnexis.png)
 
-![p1-port](../assets/P1MeterEnexis.png)
+_The P1 port is on the front or bottom of the smart electricity meter, sometimes behind a flap. It is a small square opening, like one for a telephone plug._
 
-_The P1 port is located on the front or bottom of many smart meters. Sometimes there is an easily removable cover in front of it._
+## 3. Connect the module
 
-If there is already a cable plugged into the P1 port, unplug it and plug it in the free connector of the splitter.
+1. Is there already a cable of another device in the P1 port? Unplug it (press the latch) and plug it into the **lower** socket of the module.
+2. Plug the short cable from the box into the **upper** socket of the module and into the P1 port of the meter. You feel a click.
+3. Let the module hang from the cable below the meter, or put it down nearby.
 
-Insert the free connector of the short black cable into the P1 port of your smart electricity meter.
+Next to each socket there is a green light. It blinks when data goes over that cable: the upper one when the meter sends data, the lower one when your other device gets data. That does not happen all the time: the module asks for the data every 10 minutes.
 
-You should feel a distinct click, indicating that the plug is properly connected.  
+## 4. Switch the module on
 
-Find a stable place for your smart meter module.
+The module is delivered switched off. The screen already shows a QR code, with **Uit** and **Zet aan** at the bottom: an e-ink screen keeps its image without power.
 
-## 3. Plug in the power cord.
+Briefly press the **power button on the side** (not the dial). The screen refreshes: the bottom now shows **Scan met app** and **Aan** (on).
 
-Plug the power adapter into an available electrical outlet near your smart meter.
+Pair within 15 minutes (step 5). Otherwise the module switches itself off again and shows **Uit**; then press the power button again.
 
-This is what a connected smart meter module may look like:
+## 5. Pair the module with the app
 
-![smart meter module connected](../assets/p1-installed.jpg)
+In the NeedForHeat app, scan the QR code on the screen and follow the app.
 
-## 4. Connect the device with your home Wi-Fi.
+- As soon as the app is connected, you hear a beep. The screen then shows **Koppelen** with the same steps as the app: Bluetooth, Server, Wifi and Eerste meting.
+- Choose a Wi-Fi network on **2.4 GHz**. Most routers offer it next to 5 GHz. Networks with WPA3 only do not work; mixed WPA2/WPA3 does.
+- Keep the app open until it reports that the first measurement has arrived. After that the screen shows the measurements.
 
-Continue in the NeedForHeat app to connect the device to your home Wi-Fi network.
+## 6. Check that the module gets enough power
+
+The module has a rechargeable battery of its own. Whether it stays charged by itself depends on your smart meter. After the first measurement, look at the boxes **DSMR** (the version of your meter) and **laden** (charging) on the screen:
+
+- **60mA** or **120mA**: your meter charges the module through the P1 port. Nothing to do.
+- **uit** (off), with **DSMR 5**: the battery is full. Nothing to do.
+- **uit** (off), with **DSMR 4**: your meter gives too little power to charge. With a battery holder (BatteryBASE) the module runs a few weeks on the batteries; the screen asks for new ones in time. Without a battery holder: use the USB adapter.
+- **USB!**: your meter is older and gives no power. Use the USB adapter.
+
+**USB adapter.** Plug the USB-C cable into the module and the adapter into a socket near the meter. With the adapter the module works with any smart meter. One is in the box if your measurement campaign chose so; otherwise you can use a USB-C cable and USB adapter of your own.
+
+Does the screen show a message instead of the measurements, such as **geen meter** or **geen data**? See the [frequently asked questions](../../../faq/), question 3.
+
+## 7. After that
+
+- The module measures every 10 minutes and is mostly off in between: the screen keeps showing the last measurement. It sends the measurements in blocks, usually every 3 hours; that is why they appear in the app block by block.
+- **The menu** opens when you turn the dial. If the module is off, first briefly press the power button: it switches on and opens the menu.
+- Your other device in the lower socket keeps getting data, also when the module is off.
+
+Having trouble? See the [frequently asked questions](../../../faq/).
