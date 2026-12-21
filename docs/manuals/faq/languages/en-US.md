@@ -1,37 +1,133 @@
-# Smart meter module - FAQ
+# Smart meter module - frequently asked questions
 
-Frequently asked information about the smart meter module.
+## 1. What does the smart meter module measure?
 
-# 1. What data does this device collect?
+Every 10 minutes the module reads through the P1 port of your smart meter:
 
-Every 10 minutes, the smart meter module registers via the P1 port of your smart electricity meter:
+- the readings of your electricity meter: use and return, at the off-peak and the normal rate;
+- the reading of your gas meter;
+- the DSMR version and the type of your smart meter.
 
-- meter readings of your gas meter;
-- meter readings of your electricity meter;
-- DSMR version and type of your electricity meter.
+Besides that the battery voltage of the module, to see whether it gets enough power.
 
-## 2. How can I install the device?
+## 2. What is on the screen?
 
-For installation instructions, please refer to the [installation manual](../../../installation/).
+- **Top**: Wi-Fi, the day and time of the measurement on the screen, and the module's battery:
+  - bars: the module runs on its battery; the more bars, the fuller;
+  - a lightning bolt: the module is on USB power;
+  - a plus: the battery holder (BatteryBASE) charges the battery from its AAA batteries.
+- **Middle**: **stroom** (electricity) in kW: what you take from the grid at that moment. A number with a minus means you return electricity, for example with solar panels.
+- **Boxes below it**:
+  - **DSMR**: the version of your smart meter;
+  - **lezer** (reader): **aan** (on) when another device in the lower socket asks for data at that moment, otherwise **uit** (off);
+  - **laden** (charging): whether the meter charges the module (**60mA** or **120mA**), not (**uit**), or whether the module needs a USB adapter (**USB!**); see question 6.
+- **Bottom**: on the left a cloud with a check mark and the time the last measurements were sent. A crossed-out cloud with *N metingen* means those measurements have not been sent yet; the module keeps them and sends them later. On the right where the module gets its power from at that moment: **P1** (the meter), **accu** (its own battery) or **USB**.
 
-## 3. How can I tell if the device is working properly?
+The screen refreshes with every measurement, so the numbers are at most 10 minutes old.
 
-Whenever the smart meter is successfully read, you'll see a light flashing two quick greens. If the reading fails, the light will flash two quick reds. The smart meter is read at fixed intervals: every full hour and 10, 20, 30, 40, and 50 minutes past the hour. You can wait for it if you want to be sure. The 'Last seen at' time under 'Smart meter module' in the 'Sources' screen of the NeedForHeat app is updated shortly afterward (use pull-down to refresh).
+## 3. The screen shows a message instead of the measurements
 
-## 4. How can I re-connect the device to Wi-Fi?
+Then the module reads no data from the meter. In large letters the screen says what is wrong, with the voltage the meter supplies below it:
 
-A Wi-Fi reset of the device may be necessary if you change your home Wi-Fi network, if you want to connect the device to a different home Wi-Fi network, or for other reasons.
+- **geen meter** (no meter): the module sees no meter. Is the short cable in the **upper** socket of the module and in the P1 port of the meter, both with a click? Use the cable from the box: another cable may be wired the other way round.
+- **geen data** (no data): the meter is connected but sends nothing. Unplug the cable at both ends for a moment and plug it in firmly again. Is the cable in the lower socket of the module? Then swap the cables: the cable to the meter belongs in the upper one.
+- **meter 5 V te laag** (meter 5 V too low): the meter supplies too little power, usually because a plug does not make good contact. Plug the cable in again at both ends.
+- **P1 overbelast** (P1 overloaded): the meter powers the module and your other device, and together that is too much. The module then charges more slowly or not at all; it still measures. If the message stays, use the USB adapter.
+- **DSMR 2/3: USB nodig** (USB needed): your meter is older and gives no power. Use the USB adapter (question 6).
 
-![device](../assets/p1-gateway-wi-fi-reset.jpg)
+Check after the next measurement, at most 10 minutes later, whether the message is gone. If you do not want to wait: open the menu and choose **Nu meten**. If it does not help, please contact us.
 
-The Wi-Fi reset works as follows:
+## 4. I already had another device on the P1 port
 
-1. Press and hold the K-button on the smart meter module (you will feel a distinct click).
-2. After holding it down for about 10 seconds, after you see a green light blinking 5 times, release the button (if the surroundings are bright, you may not see it).
-3. In the NeedForhat app, scan the QR code of your smart meter module again and follow the instructions.
+For example an energy monitor, a smart thermostat or a box from your energy supplier. Plug the cable of that device into the **lower** socket of the module. It then gets the same data as straight from the meter, also when the module is off or asleep.
 
-## 5. Where can I find more technical information about this device?
-The source code of this measurement device is publicly available on GitHub under [nfh-p1-reader-firmware](https://github.com/energiegedrag-nl/needforheat-p1-reader-firmware).
+When your device asks for data, the screen shows **aan** at **lezer**, and the green light next to the lower socket blinks.
 
-## What if I have other quesions or remarks?
-Please contact the helpdesk of the organisation that runs your measurement campaign; you find its contact details on the information screen of the NeedForHeat app.
+## 5. What do the green lights mean?
+
+Next to each socket there is a green light. It blinks when data goes over that cable:
+
+- **upper light**: the meter sends data. That happens when the module or your other device asks for it, so for the module only briefly every 10 minutes.
+- **lower light**: your other device gets data.
+
+If the upper light stays on while the module is on, there is probably no cable in the upper socket, or the meter sends nothing (question 3).
+
+## 6. Does the module get enough power?
+
+The module has a rechargeable battery of its own. How it is charged depends on your smart meter (see **DSMR** on the screen):
+
+- **DSMR 5** (most meters from about 2016): the meter charges the module through the P1 port. **laden** shows **60mA** or **120mA** while it charges, and **uit** when the battery is full. To charge, the module stays on for a few minutes after a measurement.
+- **DSMR 4**: the meter gives too little power to charge. With a battery holder (BatteryBASE) the module runs a few weeks on the AAA batteries; after that, or without a battery holder, the USB adapter is needed.
+- **DSMR 2 or 3**: the meter gives no power. **laden** shows **USB!**: the module needs the USB adapter.
+
+With the USB adapter in a socket the module works with any meter. In the menu under **Batterij** you see how full the battery is and how long it will last.
+
+When the battery runs low, the screen asks in time to connect the USB adapter. If **AAA leeg** shows at the bottom right, replace the 3 AAA batteries in the battery holder.
+
+## 7. How do I connect the module to Wi-Fi again?
+
+For example after a new router or a new Wi-Fi password:
+
+1. Open the menu (question 8), choose **Wifi opnieuw** and then **Ja, wifi vergeten**.
+2. The module restarts and shows the QR code with **Scan met app**.
+3. Scan that QR code in the NeedForHeat app and follow the app.
+
+Earlier measurements are kept.
+
+## 8. What is in the menu?
+
+Turn the dial on the side up or down: the menu opens. If nothing happens, the module is off: first briefly press the power button on the side (not the dial); it switches on and opens the menu. Turn up and down to choose, press to open:
+
+- **Status**: name and version of the module, the Wi-Fi network, when data was last sent and how many measurements are waiting.
+- **Batterij**: voltage, charge, whether there is power and how long the battery will last. With a battery holder also the voltage of the AAA batteries.
+- **Batterijpiep**: switches a beep on or off for when the battery is nearly empty. You have to confirm this.
+- **Nu meten**: the module measures and sends at once, for example after moving a cable.
+- **Scherm verversen**: redraws the screen completely, against marks from bright light.
+- **Info**: a QR code to this manual.
+- **Wifi opnieuw**: the module forgets the Wi-Fi network and shows the QR code (question 7). You have to confirm this.
+- **Uitzetten**: the module switches itself off until you briefly press the power button (question 10). You have to confirm this.
+- **Herstarten**: the module restarts. You have to confirm this.
+- **terug**: back to the measurements. This also happens by itself, half a minute after you last used the dial.
+
+## 9. The dial or the screen does not respond
+
+Between two measurements the module is mostly off, to save power. The e-ink screen keeps its last image, also without power: the module looks awake, also when it is not.
+
+- **The screen shows the measurements**: briefly press the **power button on the side**. The module switches on and opens the menu.
+- **The screen shows a QR code with *Info? Scan!***: the module has been switched off (question 10). Briefly press the power button.
+- **The screen shows a QR code with *Uit* and *Zet aan* at the bottom**: the module has not been paired yet and is off. Briefly press the power button and pair it with the app (see the installation manual).
+- **The screen no longer changes**: hold the dial pressed for 10 seconds. After two beeps the module restarts and the screen is redrawn completely.
+
+If the module still does not respond, the battery is probably empty: connect the USB adapter (question 6). If that does not help, please contact us.
+
+## 10. How do I switch the module off, and on again?
+
+Normally you do not need to: the module switches itself off between two measurements. If the researcher asks you to switch it off, for example at the end of the measurement period:
+
+1. Open the menu (question 8).
+2. Choose **Uitzetten** and then **Ja, uitzetten**.
+3. You hear a long beep and the screen shows a QR code with **Info? Scan!**. The module now measures and sends nothing, not even on the USB adapter.
+
+Your other device in the lower socket keeps getting data.
+
+To switch it on again: briefly press the power button. The module switches on, opens the menu and measures every 10 minutes again. There are no measurements for the time it was off.
+
+## 11. I have the older smart meter module: a black box with a K button
+
+It runs on a USB adapter and has no screen. Each time it reads the meter, a light blinks green twice; if that fails, red twice.
+
+Connecting it to Wi-Fi again:
+
+![Wi-Fi reset of the older smart meter module](../assets/p1-gateway-wi-fi-reset.jpg)
+
+1. Press and hold the K button (you feel a distinct click).
+2. Release the button after a little over 10 seconds, after you have seen a green light blink 5 times (in bright light you may not see it).
+3. In the NeedForHeat app, scan the QR code of the smart meter module again and follow the app.
+
+## 12. Where can I find technical information?
+
+The source code is on GitHub: [needforheat-p1-reader-firmware](https://github.com/energiegedrag-nl/needforheat-p1-reader-firmware). The design of the connector block: [needforheat-p1-base-hardware](https://github.com/energiegedrag-nl/needforheat-p1-base-hardware).
+
+## Other questions?
+
+Please contact the organisation that runs your measurement campaign; the contact details are under **Info** in the NeedForHeat app.
