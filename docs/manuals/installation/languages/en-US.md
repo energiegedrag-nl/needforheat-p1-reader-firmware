@@ -23,6 +23,10 @@ If the parts are already together, go to step 2. Otherwise:
 1. Click the connector block (P1-BASE) onto the back of the module with the screen. It fits only one way: the arrow on the connector block points to the top of the screen. Press it on straight and firmly.
 2. Did you get a battery holder (BatteryBASE)? Click it onto the back of the connector block in the same way. The batteries are already in it.
 
+![Connector block with the arrow pointing up](../assets/p1-base-lid.jpg)
+
+_The back of the connector block: the arrow points up, to the meter._
+
 The connector block has two sockets: the **upper** one is for the cable to the smart meter, the **lower** one for another device you may already have had on the meter.
 
 ## 2. Find the P1 port of your smart meter
@@ -36,6 +40,10 @@ _The P1 port is on the front or bottom of the smart electricity meter, sometimes
 1. Is there already a cable of another device in the P1 port? Unplug it (press the latch) and plug it into the **lower** socket of the module.
 2. Plug the short cable from the box into the **upper** socket of the module and into the P1 port of the meter. You feel a click.
 3. Let the module hang from the cable below the meter, or put it down nearby.
+
+![Module below the smart meter](../assets/p1-base-in-meter-placeholder.jpg)
+
+_This is how the module hangs below the meter: the short cable from the P1 port in the upper socket. (Provisional photo, still without the module with the screen.)_
 
 Next to each socket there is a green light. It blinks when data goes over that cable: the upper one when the meter sends data, the lower one when your other device gets data. That does not happen all the time: the module asks for the data every 10 minutes.
 

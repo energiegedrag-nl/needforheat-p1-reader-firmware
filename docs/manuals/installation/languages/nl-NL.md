@@ -23,6 +23,10 @@ Zitten de onderdelen al aan elkaar, ga dan naar stap 2. Anders:
 1. Klik het aansluitblok (P1-BASE) op de achterkant van de module met scherm. Het past maar op één manier: de pijl op het aansluitblok wijst naar de bovenkant van het scherm. Druk het recht en stevig aan.
 2. Heeft u een batterijhouder (BatteryBASE) gekregen? Klik die dan op dezelfde manier achter op het aansluitblok. De batterijen zitten er al in.
 
+![Aansluitblok met de pijl naar boven](../assets/p1-base-lid.jpg)
+
+_De achterkant van het aansluitblok: de pijl wijst naar boven, naar de meter._
+
 Het aansluitblok heeft twee aansluitingen: de **bovenste** is voor de kabel naar de slimme meter, de **onderste** voor een ander apparaat dat u misschien al op de meter had.
 
 ## 2. Zoek de P1-poort van uw slimme meter
@@ -36,6 +40,10 @@ _De P1-poort zit aan de voorkant of onderkant van de slimme elektriciteitsmeter,
 1. Zit er al een kabel van een ander apparaat in de P1-poort? Haal die eruit (druk op het lipje) en steek hem in de **onderste** aansluiting van de module.
 2. Steek de korte kabel uit de doos in de **bovenste** aansluiting van de module en in de P1-poort van de meter. U voelt een klik.
 3. Laat de module aan de kabel onder de meter hangen, of leg hem in de buurt neer.
+
+![Module onder de slimme meter](../assets/p1-base-in-meter-placeholder.jpg)
+
+_Zo hangt de module onder de meter: de korte kabel van de P1-poort in de bovenste aansluiting. (Voorlopige foto, nog zonder de module met scherm.)_
 
 Naast elke aansluiting zit een groen lampje. Het knippert als er gegevens over die kabel gaan: het bovenste als de meter gegevens stuurt, het onderste als uw andere apparaat gegevens krijgt. Dat gebeurt niet de hele tijd: de module vraagt de gegevens om de 10 minuten op.
 
