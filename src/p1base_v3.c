@@ -52,6 +52,7 @@ static bool other_charger = false; // a BatteryBASE is fitted: at most 60 mA fro
 static bool usb_power = false;     // USB detected: at most 60 mA from P1
 static time_t last_read_done = 0;  // end of the previous P1 task in this boot; 0: none yet
 static bool has_dimmer = false;
+static bool can_charge = false; // see p1base_meter_can_charge()
 
 void p1base_init(void)
 {
@@ -200,6 +201,16 @@ p1base_charge_t p1base_charging(void)
     return charge_level;
 }
 
+float p1base_charge_current(void)
+{
+    return charge_level == P1BASE_CHARGE_OFF ? 0.0f : charge_level == P1BASE_CHARGE_60MA ? 0.06f : 0.12f;
+}
+
+bool p1base_meter_can_charge(void)
+{
+    return can_charge;
+}
+
 static p1base_charge_t step_down(p1base_charge_t level)
 {
     return level == P1BASE_CHARGE_120MA ? P1BASE_CHARGE_60MA : P1BASE_CHARGE_OFF;
@@ -294,21 +305,28 @@ p1base_status_t p1base_after_read(bool telegram_ok, float dsmr_version)
             try_step_up();
         }
     }
+    // Full counts too: the meter takes over again at CELL_RESUME, before the AAA cells would be needed.
+    can_charge = telegram_ok && dsmr_version >= 5.0f && v >= V_SAGGING && (charge_level != P1BASE_CHARGE_OFF || !cell_ok);
     ESP_LOGI(TAG, "meter 5 V: %.2f V; cell: %.2f V; existing reader requests: %s; status: %s; supply: %s",
              v, cell, ext ? "yes" : "no", p1base_status_text(status), p1base_supply_text());
     return status;
 }
 
-void p1base_charge_window(time_t deadline)
+bool p1base_charge_window(time_t deadline, bool (*wait)(uint32_t ms))
 {
     if (charge_level == P1BASE_CHARGE_OFF || p1base_cell_voltage() >= CELL_RESUME)
     {
-        return;
+        return false;
     }
+    bool stopped = false;
     ESP_LOGI(TAG, "charge window: staying on for up to %ld s", (long)(deadline - time(NULL)));
     while (time(NULL) + CHARGE_WINDOW_STEP_MS / 1000 < deadline)
     {
-        vTaskDelay(pdMS_TO_TICKS(CHARGE_WINDOW_STEP_MS));
+        if (wait(CHARGE_WINDOW_STEP_MS))
+        {
+            stopped = true;
+            break;
+        }
 
         float v = p1base_meter_voltage();
         if (v < V_SAGGING)
@@ -329,6 +347,7 @@ void p1base_charge_window(time_t deadline)
         }
     }
     ESP_LOGI(TAG, "charge window ends: cell %.2f V, meter 5 V %.2f V", p1base_cell_voltage(), p1base_meter_voltage());
+    return stopped;
 }
 
 const char *p1base_status_text(p1base_status_t status)

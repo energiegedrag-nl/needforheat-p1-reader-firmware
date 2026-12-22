@@ -16,6 +16,9 @@
 #include <secure_upload.hpp>
 #include <measurements.hpp>
 #include <util/error.hpp>
+#ifdef NFH_BOARD_P1BASE_V3
+#include <specific_m5coreink/battery_voltage.hpp>
+#endif
 
 auto secureUploadQueue = SecureUpload::Queue::GetInstance();
 
@@ -126,17 +129,24 @@ namespace
 #endif
 	}
 
-	/**
-	 * Keep the CoreInk on to charge from the P1 port until 70 s before the next read; the scheduler only switches
-	 * the CoreInk off after all tasks have finished. The 70 s make sure the scheduler still tries to power off: if
-	 * that fails, the CoreInk is on USB (see p1base_read_done()). The extra boot costs about 0.1 mAh, a charge window
-	 * gains about 10 mAh.
-	 */
-	void P1ChargeWindow(uint16_t interval__s)
+	/** What the P1-BASE saw and set, to follow the charging on the server; also in a round without a telegram. */
+	void AddP1BaseMeasurements()
 	{
-		time_t now = time(nullptr);
-		time_t nextRead = (now / interval__s + 1) * interval__s;
-		p1base_charge_window(nextRead - 70);
+		Measurements::Measurement::AddFormatter("p1_meter__V", "%.2f");
+		Measurements::Measurement::AddFormatter("p1_charge_set__A", "%.2f");
+		Measurements::Measurement meter("p1_meter__V", p1base_meter_voltage());
+		secureUploadQueue.AddMeasurement(meter);
+		Measurements::Measurement charge("p1_charge_set__A", p1base_charge_current());
+		secureUploadQueue.AddMeasurement(charge);
+	}
+
+	/** After a read attempt: charging level, the generic firmware's power state, the screen and the measurements. */
+	void AfterRead(bool telegramOk, float dsmrVersion, const P1Data *data)
+	{
+		auto status = p1base_after_read(telegramOk, dsmrVersion);
+		M5CoreInkSpecific::SetOtherCharger(p1base_meter_can_charge());
+		ShowP1Status(status, data);
+		AddP1BaseMeasurements();
 		p1base_read_done();
 	}
 } // namespace
@@ -171,8 +181,7 @@ void readP1Task(void *taskInfo)
 		GenericESP32Firmware::BlinkLED(RED_LED_D1_ERROR, 2);
 #endif
 #ifdef NFH_BOARD_P1BASE_V3
-		ShowP1Status(p1base_after_read(false, P1_UNKNOWN), nullptr);
-		p1base_read_done();
+		AfterRead(false, P1_UNKNOWN, nullptr);
 #endif
 		// Exit the function early since there is no good data
         return;
@@ -263,7 +272,34 @@ void readP1Task(void *taskInfo)
 	GenericESP32Firmware::BlinkLED(GREEN_LED_D2_STATUS, 2);
 #endif
 #ifdef NFH_BOARD_P1BASE_V3
-	ShowP1Status(p1base_after_read(true, result.dsmrVersion), &result);
-	P1ChargeWindow(parse_interval__s);
+	AfterRead(true, result.dsmrVersion, &result);
 #endif
 }
+
+#ifdef NFH_BOARD_P1BASE_V3
+/**
+ * Keep the CoreInk on to charge from the P1 port until 70 s before the next round. Runs after the upload (a hook of
+ * the scheduler): in the P1 task it held the upload back for almost 9 minutes, also the first one after provisioning.
+ * The 70 s make sure the scheduler still tries to power off: if that fails, the CoreInk is on USB (see
+ * p1base_read_done()). The result goes with the next upload.
+ */
+bool P1ChargeWindow(time_t nextRound)
+{
+	if (p1base_charge_current() <= 0)
+		return false;
+	const time_t start = time(nullptr);
+	const bool stopped = p1base_charge_window(nextRound - 70, [](uint32_t ms) { return Scheduler::DelayOrRunNow(pdMS_TO_TICKS(ms)); });
+	p1base_read_done();
+	const int seconds = static_cast<int>(time(nullptr) - start);
+	if (seconds > 0)
+	{
+		Measurements::Measurement::AddFormatter("p1_charge_window__s", "%d");
+		Measurements::Measurement::AddFormatter("p1_charge_end__V", "%.2f");
+		Measurements::Measurement duration("p1_charge_window__s", seconds);
+		secureUploadQueue.AddMeasurement(duration);
+		Measurements::Measurement cell("p1_charge_end__V", p1base_cell_voltage()); // still charging: above the resting voltage
+		secureUploadQueue.AddMeasurement(cell);
+	}
+	return stopped;
+}
+#endif
