@@ -80,7 +80,7 @@ Draai het wieltje aan de zijkant omhoog of omlaag: het menu gaat open. Gebeurt e
 
 - **Status**: naam en versie van de module, het wifinetwerk, wanneer er voor het laatst is verstuurd en hoeveel metingen nog wachten.
 - **Batterij**: spanning, lading, of er voeding is en hoe lang de batterij nog meegaat. Met een batterijhouder ook de spanning van de AAA-batterijen.
-- **Batterijpiep**: zet een piep aan of uit voor als de batterij bijna leeg is. U moet dit bevestigen.
+- **Batterijpiep**: zet een piep aan of uit voor als de batterij bijna leeg is. De module piept dan bij elke meting drie keer kort, alleen tussen 8 en 21 uur. U moet dit bevestigen.
 - **Nu meten**: de module meet en verstuurt meteen, bijvoorbeeld na het omsteken van een kabel.
 - **Scherm verversen**: tekent het scherm volledig opnieuw, tegen vlekken door fel licht.
 - **Info**: een QR-code naar deze handleiding.
