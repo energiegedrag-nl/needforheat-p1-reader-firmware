@@ -85,13 +85,20 @@ p1base_charge_t p1base_charging(void);
  */
 p1base_status_t p1base_after_read(bool telegram_ok, float dsmr_version);
 
+/** Charge current that was set: 0, 0.06 or 0.12 A. */
+float p1base_charge_current(void);
+
+/** After p1base_after_read(): the meter can charge the cell (it does, or the cell is full), so AAA cells need not. */
+bool p1base_meter_can_charge(void);
+
 /**
  * Keeps charging until the cell is full, the meter supply sags, or `deadline` (system time) is reached; returns
- * at once when no charge is useful. Blocks the calling task, so the scheduler keeps the CoreInk on meanwhile.
+ * at once when no charge is useful. `wait` waits the given ms and returns true to stop early (a round has to start).
+ * Returns true when stopped early.
  */
-void p1base_charge_window(time_t deadline);
+bool p1base_charge_window(time_t deadline, bool (*wait)(uint32_t ms));
 
-/** Call at the end of every P1 task (after the charge window): used to detect USB power. */
+/** Call at the end of every P1 task and after the charge window: used to detect USB power. */
 void p1base_read_done(void);
 
 /** Short Dutch text for the screen and log, e.g. "geen data". */
