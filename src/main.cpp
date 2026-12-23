@@ -4,7 +4,7 @@
 #include <scheduler.hpp>
 #include <p1.hpp>
 #include <p1base_v3.h>
-#ifdef NFH_BOARD_P1BASE_V3
+#ifdef M5STACK_COREINK
 #include <specific_m5coreink/battery_voltage.hpp>
 #endif
 #include <util/buttons.hpp>
@@ -18,6 +18,29 @@ constexpr const char *DEVICE_TYPE_NAME = "nfh-p1-reader-firmware";
 
 constexpr const gpio_num_t BUTTON_WIFI_RESET = GPIO_NUM_12;
 constexpr const gpio_num_t LED_WIFI_RESET = GPIO_NUM_14;
+
+/** Name of the task that reads the meter, in the scheduler. */
+constexpr const char *P1_TASK_NAME = "uart_read_p1";
+
+#ifndef CONFIG_NFH_STRESS_TEST
+/**
+ * Every 5 minutes with power from outside (the meter or USB): readings at each quarter of an hour, for the dynamic
+ * tariffs per quarter. On battery every 10 minutes. The CoreInk starts again for each round, so it follows a change of
+ * power in the next round. After Initialize(), which reads the battery and whether the meter charged it last time.
+ */
+static void SetReadInterval()
+{
+#ifdef M5STACK_COREINK
+	BatteryMonitor::Reading battery;
+	const bool power = !M5CoreInkSpecific::GetBatteryReading(battery) || battery.usb;
+#else
+	const bool power = true; // always on USB power
+#endif
+	Scheduler::Task *task = Scheduler::GetTask(P1_TASK_NAME);
+	if (task != nullptr && power)
+		task->interval_s = Scheduler::Interval::MINUTES_5;
+}
+#endif
 
 extern "C" void app_main(void)
 {
@@ -62,9 +85,9 @@ extern "C" void app_main(void)
 #endif
 
 #ifdef CONFIG_NFH_STRESS_TEST
-	Scheduler::AddTask(readP1Task, "uart_read_p1", 16384, NULL, 10, Scheduler::Interval::MINUTES_2);
+	Scheduler::AddTask(readP1Task, P1_TASK_NAME, 16384, NULL, 10, Scheduler::Interval::MINUTES_2);
 #else
-	Scheduler::AddTask(readP1Task, "uart_read_p1", 16384, NULL, 10, Scheduler::Interval::MINUTES_10);
+	Scheduler::AddTask(readP1Task, P1_TASK_NAME, 16384, NULL, 10, Scheduler::Interval::MINUTES_10); // see SetReadInterval()
 #endif
 
 	// Add the generic tasks to the scheduler,
@@ -79,6 +102,9 @@ extern "C" void app_main(void)
 #endif
 
 	GenericESP32Firmware::Initialize(DEVICE_TYPE_NAME);
+#ifndef CONFIG_NFH_STRESS_TEST
+	SetReadInterval();
+#endif
 
 #ifdef NFH_BOARD_P1BASE_V3
 	// The generic firmware set up I2C for the CoreInk's RTC: now detect a BatteryBASE and dim the P1-BASE LEDs.

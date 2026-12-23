@@ -2,7 +2,7 @@
 
 ## 1. What does the smart meter module measure?
 
-Every 10 minutes the module reads through the P1 port of your smart meter:
+Every 5 minutes (on its battery every 10 minutes) the module reads through the P1 port of your smart meter:
 
 - the readings of your electricity meter: use and return, at the off-peak and the normal rate;
 - the reading of your gas meter;
@@ -46,7 +46,7 @@ When your device asks for data, the screen shows **aan** at **lezer**, and the g
 
 Next to each socket there is a green light. It blinks when data goes over that cable:
 
-- **upper light**: the meter sends data. That happens when the module or your other device asks for it, so for the module only briefly every 10 minutes.
+- **upper light**: the meter sends data. That happens when the module or your other device asks for it, so for the module only briefly every 5 or 10 minutes.
 - **lower light**: your other device gets data.
 
 If the upper light stays on while the module is on, there is probably no cable in the upper socket, or the meter sends nothing (question 3).
@@ -109,7 +109,7 @@ Normally you do not need to: the module switches itself off between two measurem
 
 Your other device in the lower socket keeps getting data.
 
-To switch it on again: briefly press the power button. The module switches on, opens the menu and measures every 10 minutes again. There are no measurements for the time it was off.
+To switch it on again: briefly press the power button. The module switches on, opens the menu and measures again as before. There are no measurements for the time it was off.
 
 ## 11. I have the older smart meter module: a black box with a K button
 

@@ -62,18 +62,18 @@ static std::string MeterText(time_t utc, bool flag)
     return std::string(text) + (flag ? (t.tm_isdst ? "S" : "W") : "");
 }
 
-/** A round every 10 minutes for 8 hours around a change of the clock; the meter shows a new reading lag_s late. */
-static void Around(const char *what, time_t change, int meterInterval_s, int lag_s, bool flag, bool offBetweenRounds, int8_t key)
+/** A round every round_s for 8 hours around a change of the clock; the meter shows a new reading lag_s late. */
+static void Around(const char *what, time_t change, int meterInterval_s, int lag_s, bool flag, bool offBetweenRounds, int8_t key, int round_s)
 {
     g_nvs.clear();
     PowerCycle();
     int wrong = 0;
-    for (time_t now = change - 4 * 3600; now < change + 4 * 3600; now += 600)
+    for (time_t now = change - 4 * 3600; now < change + 4 * 3600; now += round_s)
     {
         if (offBetweenRounds)
             PowerCycle();
         const time_t reading = (now - lag_s) / meterInterval_s * meterInterval_s;
-        const time_t parsed = parseDsmrTimestamp(key, MeterText(reading, flag), now, meterInterval_s, 600);
+        const time_t parsed = parseDsmrTimestamp(key, MeterText(reading, flag), now, meterInterval_s, round_s);
         if (parsed != reading)
         {
             wrong++;
@@ -91,16 +91,17 @@ int main()
     const time_t autumn = 1792890000; // 25-10-2026 01:00 UTC: 03:00 becomes 02:00
     const time_t spring = 1774746000; // 29-03-2026 01:00 UTC: 02:00 becomes 03:00
 
+    for (int round : {300, 600}) // with power from outside, on battery
     for (bool off : {false, true})
         for (time_t change : {autumn, spring})
         {
-            const std::string where = std::string(change == autumn ? "autumn" : "spring") + (off ? ", off between rounds" : ", stays on");
+            const std::string where = std::string(change == autumn ? "autumn" : "spring") + (off ? ", off between rounds" : ", stays on") + ", every " + std::to_string(round) + " s";
             for (int lag : {0, 300})
-                Around(("DSMR 2/3 gas, " + where + ", lag " + std::to_string(lag)).c_str(), change, 3600, lag, false, off, LATEST_G_TIMESTAMP);
-            Around(("DSMR 4 gas, " + where).c_str(), change, 3600, 300, true, off, LATEST_G_TIMESTAMP);
-            Around(("DSMR 5 gas, " + where).c_str(), change, 300, 60, true, off, LATEST_G_TIMESTAMP);
-            Around(("DSMR 4 electricity, " + where).c_str(), change, 10, 0, true, off, LATEST_E_TIMESTAMP);
-            Around(("DSMR 5 electricity, " + where).c_str(), change, 1, 0, true, off, LATEST_E_TIMESTAMP);
+                Around(("DSMR 2/3 gas, " + where + ", lag " + std::to_string(lag)).c_str(), change, 3600, lag, false, off, LATEST_G_TIMESTAMP, round);
+            Around(("DSMR 4 gas, " + where).c_str(), change, 3600, 300, true, off, LATEST_G_TIMESTAMP, round);
+            Around(("DSMR 5 gas, " + where).c_str(), change, 300, 60, true, off, LATEST_G_TIMESTAMP, round);
+            Around(("DSMR 4 electricity, " + where).c_str(), change, 10, 0, true, off, LATEST_E_TIMESTAMP, round);
+            Around(("DSMR 5 electricity, " + where).c_str(), change, 1, 0, true, off, LATEST_E_TIMESTAMP, round);
         }
     Check(g_nvsErrors == 0, "every key fits in NVS (15 characters)");
 

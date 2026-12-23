@@ -2,7 +2,7 @@
 
 ## 1. Wat meet de slimmemetermodule?
 
-Elke 10 minuten leest de module via de P1-poort van uw slimme meter:
+Elke 5 minuten (op zijn batterij elke 10 minuten) leest de module via de P1-poort van uw slimme meter:
 
 - de standen van uw elektriciteitsmeter: verbruik en teruglevering, in het dal- en het normaaltarief;
 - de stand van uw gasmeter;
@@ -46,7 +46,7 @@ Vraagt uw apparaat gegevens, dan staat op het scherm bij **lezer** het woord **a
 
 Naast elke aansluiting zit een groen lampje. Het knippert als er gegevens over die kabel gaan:
 
-- **bovenste lampje**: de meter stuurt gegevens. Dat gebeurt als de module of uw andere apparaat erom vraagt, dus bij de module alleen om de 10 minuten even.
+- **bovenste lampje**: de meter stuurt gegevens. Dat gebeurt als de module of uw andere apparaat erom vraagt, dus bij de module alleen om de 5 of 10 minuten even.
 - **onderste lampje**: uw andere apparaat krijgt gegevens.
 
 Brandt het bovenste lampje continu terwijl de module aan staat, dan zit er waarschijnlijk geen kabel in de bovenste aansluiting, of stuurt de meter niets (vraag 3).
@@ -109,7 +109,7 @@ Normaal hoeft dat niet: de module zet zichzelf tussen twee metingen uit. Vraagt 
 
 Uw andere apparaat in de onderste aansluiting blijft gewoon gegevens krijgen.
 
-Weer aanzetten: druk kort op de aan/uit-knop. De module gaat aan, opent het menu en meet weer elke 10 minuten. Voor de tijd dat hij uit stond, zijn er geen metingen.
+Weer aanzetten: druk kort op de aan/uit-knop. De module gaat aan, opent het menu en meet weer zoals daarvoor. Voor de tijd dat hij uit stond, zijn er geen metingen.
 
 ## 11. Ik heb de oudere slimmemetermodule: een zwart kastje met een K-knop
 

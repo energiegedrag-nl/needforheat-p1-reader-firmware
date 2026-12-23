@@ -29,17 +29,19 @@ The NeedForHeat P1 Reader, in addition to [generic data sent by any NeedForHeat 
 
 | Sensor | Property           | Unit | [Printf format](https://en.wikipedia.org/wiki/Printf_format_string) | Default measurement interval \[h:mm:ss\] | Description                            |
 |--------|--------------------|------|--------|-------------------|----------------------------------------|
-| P1 port   | `e_use_lo_cum__kWh`         | kWh   | %.3f   | 0:10:00           | electricity meter reading                        |
-| P1 port   | `e_use_hi_cum__kWh`         | kWh   | %.3f   | 0:10:00           | electricity meter reading                        |
-| P1 port   | `e_ret_lo_cum__kWh`         | kWh   | %.3f   | 0:10:00           | electricity meter reading                        |
-| P1 port   | `e_ret_hi_cum__kWh`         | kWh   | %.3f   | 0:10:00           | electricity meter reading                        |
-| P1 port   | `g_use_cum__m3`             |  m<sup>3</sup> | %.3f  | 0:10:00   | gas meter reading                                |
-| P1 port   | `dsmr_version__cat`           | [-]     | %.1f   | 0:10:00           | DSMR version, a category (`2.2`, `4.2`, `5.0`); `dsmr_version__0` up to v2.0.0-rc.5 |
-| P1 port   | `meter_code__str`           | [-]     | %s     | 0:10:00           | [smart meter code](https://github.com/energiegedrag-nl/dsmr-info/blob/main/dsmr-e-meters.csv) (the type, not the unique identifier)      |
-| P1 port   | `e_meter_time__str`         | [-]     | %s     | 0:10:00           | time of the telegram as the meter sent it (DSMR 4 and later): `YYMMDDhhmmssX`, Europe/Amsterdam, `S` summer or `W` winter time |
-| P1 port   | `g_meter_time__str`         | [-]     | %s     | 0:10:00           | time of the gas reading as the meter sent it; DSMR 2 and 3 without `S` or `W` |
+| P1 port   | `e_use_lo_cum__kWh`         | kWh   | %.3f   | 0:05:00           | electricity meter reading                        |
+| P1 port   | `e_use_hi_cum__kWh`         | kWh   | %.3f   | 0:05:00           | electricity meter reading                        |
+| P1 port   | `e_ret_lo_cum__kWh`         | kWh   | %.3f   | 0:05:00           | electricity meter reading                        |
+| P1 port   | `e_ret_hi_cum__kWh`         | kWh   | %.3f   | 0:05:00           | electricity meter reading                        |
+| P1 port   | `g_use_cum__m3`             |  m<sup>3</sup> | %.3f  | 0:05:00   | gas meter reading                                |
+| P1 port   | `dsmr_version__cat`           | [-]     | %.1f   | 0:05:00           | DSMR version, a category (`2.2`, `4.2`, `5.0`); `dsmr_version__0` up to v2.0.0-rc.5 |
+| P1 port   | `meter_code__str`           | [-]     | %s     | 0:05:00           | [smart meter code](https://github.com/energiegedrag-nl/dsmr-info/blob/main/dsmr-e-meters.csv) (the type, not the unique identifier)      |
+| P1 port   | `e_meter_time__str`         | [-]     | %s     | 0:05:00           | time of the telegram as the meter sent it (DSMR 4 and later): `YYMMDDhhmmssX`, Europe/Amsterdam, `S` summer or `W` winter time |
+| P1 port   | `g_meter_time__str`         | [-]     | %s     | 0:05:00           | time of the gas reading as the meter sent it; DSMR 2 and 3 without `S` or `W` |
 | P1 port   | `meter_clock_skew__s`       | s       | %.2f   | once per NTP sync (about daily on a CoreInk) | how far the meter's clock is off (DSMR 4 and later; positive: behind); the meter counts whole seconds, so 0 to 1 s is right |
 | Bluetooth  | `occupancy__p`         | [-]   | %u   | 0:10:00           | number of smartphones responding to Bluetooth name request (only if enabled compile time)                       |
+
+The P1 port is read every 5 minutes with power from outside (the meter or USB), so there is a reading at each quarter of an hour, and every 10 minutes on battery. The device reports the interval it uses as `measurement_interval__s`.
 
 In the NeedForHeat app, electricity (use above and return below the zero line, off-peak and peak stacked) and gas are the main charts; DSMR version and meter code are not charted. This is set in [docs/manuals/charts.json](docs/manuals/charts.json), served by the manual server with the manuals (format: [needforheat-manual-server](https://github.com/energiegedrag-nl/needforheat-manual-server/blob/main/docs/device-repo-manuals.md)).
 
