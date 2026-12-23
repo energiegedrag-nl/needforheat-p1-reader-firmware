@@ -12,6 +12,8 @@ Daarnaast de batterijspanning van de module, om te zien of hij genoeg stroom kri
 
 ## 2. Wat staat er op het scherm?
 
+![Scherm met de metingen](../assets/measurements.jpg)
+
 - **Bovenaan**: wifi, de dag en tijd van de meting op het scherm, en de batterij van de module:
   - balkjes: de module werkt op zijn batterij; hoe meer balkjes, hoe voller;
   - een bliksem: de module krijgt stroom van de slimme meter of van de USB-adapter, en de batterij wordt opgeladen of is vol;
@@ -20,7 +22,7 @@ Daarnaast de batterijspanning van de module, om te zien of hij genoeg stroom kri
 - **Vakjes eronder**:
   - **DSMR**: de versie van uw slimme meter;
   - **2e lezer**: **ja** als een ander apparaat in de onderste aansluiting op dat moment gegevens vraagt, anders **nee**. Heeft u geen ander apparaat, dan staat er dus altijd **nee**;
-- **Onderaan**: links een wolkje met vinkje en de tijd waarop de laatste metingen zijn verstuurd. Een doorgestreept wolkje met *N metingen* betekent dat die metingen nog niet verstuurd zijn; de module bewaart ze en verstuurt ze later.
+- **Onderaan**: een wolkje met vinkje en **verstuurd**: alle metingen zijn verstuurd. Staat er een tijd, dan is er toen voor het laatst verstuurd en gaan de nieuwere metingen met de volgende keer mee. Een doorgestreept wolkje met *N metingen* betekent dat die metingen nog niet verstuurd zijn; de module bewaart ze en verstuurt ze later.
 
 Het scherm ververst bij elke meting, dus de getallen zijn hooguit een kwartier oud.
 

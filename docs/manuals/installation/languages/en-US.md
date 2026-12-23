@@ -98,7 +98,11 @@ Scan the pairing code on the screen **in the NeedForHeat app** (not with your ph
 
 - As soon as the app is connected, you hear a beep. The screen then shows **Koppelen** with the same steps as the app: Bluetooth, Server, Wifi and Eerste meting.
 - Choose a Wi-Fi network on **2.4 GHz**. Most routers offer it next to 5 GHz. Networks with WPA3 only do not work; mixed WPA2/WPA3 does.
-- Keep the app open until it reports that the first measurement has arrived. After that the screen shows the measurements.
+- Keep the app open until it reports that the first measurement has arrived. After that the screen shows the measurements:
+
+![Module that measures: the screen shows the electricity use](../assets/measurements.jpg)
+
+The [frequently asked questions](../../../faq/), question 2, explain everything on the screen.
 
 ## 6. Check that the module gets enough power
 
