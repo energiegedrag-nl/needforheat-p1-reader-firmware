@@ -275,7 +275,7 @@ void readP1Task(void *taskInfo)
 		// for smart meters with version DSMR 2 and 3, no timestamps are available for the electricity meter readings;
 		// also, if for some reason, timestamp parsing for DSMR4 and up is not going ok, then upload with device timestamps (second best for accuracy)
 		// so, make the Measurement use the device timestamp by NOT specifying a timestamp: the scheduled time of the round
-		// (RTC, whole 10 minutes), as every NeedForHeat device does for what it measures itself; not the exact second
+		// (RTC, whole minutes), as every NeedForHeat device does for what it measures itself; not the exact second
 		Measurements::Measurement e_use_lo_cum__kWh("e_use_lo_cum__kWh", result.e_use_lo_cum__kWh);
 		Measurements::Measurement e_use_hi_cum__kWh("e_use_hi_cum__kWh", result.e_use_hi_cum__kWh);
 		Measurements::Measurement e_ret_lo_cum__kWh("e_ret_lo_cum__kWh", result.e_ret_lo_cum__kWh);
