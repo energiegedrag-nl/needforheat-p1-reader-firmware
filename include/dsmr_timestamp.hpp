@@ -10,12 +10,13 @@
 constexpr int32_t TIME_UNKNOWN = -1;
 constexpr int32_t UNKNOWN_VALUE = -1;
 
-// Keys for storing timestamp data NVS
-constexpr const char* NVS_KEY_LATEST_E_TIMESTAMP = "latestElecTimestamp";
-constexpr const char* NVS_KEY_LATEST_G_TIMESTAMP = "latestGasTimestamp";
+// Keys for storing timestamp data NVS: at most 15 characters. Until 23-12-2026 they were longer, so nothing was stored:
+// unnoticed on the P1 gateway, which stays on, but a CoreInk is off between rounds.
+constexpr const char* NVS_KEY_LATEST_E_TIMESTAMP = "e_time";
+constexpr const char* NVS_KEY_LATEST_G_TIMESTAMP = "g_time";
 
-constexpr const char* NVS_KEY_LATEST_E_TIMESTAMP_REPEAT = "latestElecTimestampRepeat";
-constexpr const char* NVS_KEY_LATEST_G_TIMESTAMP_REPEAT = "latestGasTimestampRepeat";
+constexpr const char* NVS_KEY_LATEST_E_TIMESTAMP_REPEAT = "e_time_rep";
+constexpr const char* NVS_KEY_LATEST_G_TIMESTAMP_REPEAT = "g_time_rep";
 
 const int8_t LATEST_E_TIMESTAMP = 0;
 const int8_t LATEST_G_TIMESTAMP = 1;

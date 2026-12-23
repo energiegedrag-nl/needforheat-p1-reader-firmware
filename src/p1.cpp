@@ -11,16 +11,67 @@
 #include <dsmr_timestampTest.hpp>
 
 // ESP-IDF drivers:
+#include <esp_timer.h>
+#include <sys/time.h>
 #include <generic_esp_32.hpp>
 #include <scheduler.hpp>
 #include <secure_upload.hpp>
 #include <measurements.hpp>
+#include <util/nvs.hpp>
 #include <util/error.hpp>
 #ifdef NFH_BOARD_P1BASE_V3
 #include <specific_m5coreink/battery_voltage.hpp>
 #endif
 
 auto secureUploadQueue = SecureUpload::Queue::GetInstance();
+
+namespace
+{
+	int64_t s_telegramAt_us = 0;	// esp_timer time at which the last telegram with a meter time came in; 0: none
+	time_t s_telegramMeterTime = 0; // what the meter's clock said in it
+	uint32_t s_skewReportedFor = 0; // the NTP sync (UTC s) the last meter_clock_skew__s was about
+
+	/**
+	 * Upload how far the meter's clock is off, once per NTP sync: on battery the CoreInk syncs about once a day, and
+	 * between syncs its RTC only counts whole seconds. The sync may come after the telegram in the same round: the
+	 * telegram's arrival is kept on the monotonic clock and converted with the wall clock as it is now. Positive: the
+	 * meter is behind, as clock_skew__s. The meter counts whole seconds, so expect 0 to 1 s for a meter that is right.
+	 */
+	void ReportMeterClockSkew()
+	{
+		if (s_telegramAt_us == 0)
+			return;
+		uint32_t syncedAt = 0;
+		if (NVS::Get("nfh_storage", "ntp_at", syncedAt) != ESP_OK || syncedAt == s_skewReportedFor)
+			return;
+		struct timeval now = {};
+		gettimeofday(&now, nullptr);
+		const int64_t now_us = static_cast<int64_t>(now.tv_sec) * 1000000 + now.tv_usec;
+		const int64_t mono_us = esp_timer_get_time();
+		if ((static_cast<int64_t>(syncedAt) + 1) * 1000000 < now_us - mono_us)
+			return; // synced before this start: the clock has run on the RTC since
+		const int64_t arrival_us = now_us - (mono_us - s_telegramAt_us);
+		const double skew_s = (arrival_us - static_cast<int64_t>(s_telegramMeterTime) * 1000000) / 1e6;
+		Measurements::Measurement::AddFormatter("meter_clock_skew__s", "%.2f");
+		Measurements::Measurement skew("meter_clock_skew__s", skew_s);
+		secureUploadQueue.AddMeasurement(skew);
+		s_skewReportedFor = syncedAt;
+		s_telegramAt_us = 0;
+	}
+
+	/**
+	 * The time string as the meter sent it (Europe/Amsterdam; DSMR 4 and later end in S or W for summer or winter
+	 * time), so a conversion can be checked or done again later. With the converted time, or the round's when that failed.
+	 */
+	void AddMeterTime(const char *property, const std::string &text, time_t converted)
+	{
+		if (text.empty())
+			return;
+		Measurements::Measurement::AddFormatter(property, "%s");
+		Measurements::Measurement measurement(property, text.c_str(), converted == TIME_UNKNOWN ? 0 : converted);
+		secureUploadQueue.AddMeasurement(measurement);
+	}
+} // namespace
 
 std::string hexToNormalString(const char *hexString)
 {
@@ -198,6 +249,14 @@ void readP1Task(void *taskInfo)
 		}
 		e_time_t = parseDsmrTimestamp(LATEST_E_TIMESTAMP, eTimestampStr, deviceTime(), e_meter_interval__s, parse_interval__s);
 	}
+	if (result.dsmrVersion >= 4.0)
+		AddMeterTime("e_meter_time__str", result.dsmrTimestamp_e, e_time_t);
+	if (e_time_t != TIME_UNKNOWN && result.arrival_us != 0)
+	{
+		s_telegramAt_us = result.arrival_us;
+		s_telegramMeterTime = e_time_t;
+		ReportMeterClockSkew();
+	}
 	std::string gTimestampStr(result.dsmrTimestamp_g);
 	ESP_LOGD("P1", "gTimestampStr: %s", gTimestampStr.c_str());
 	if (result.dsmrVersion >= 5.0)
@@ -205,6 +264,7 @@ void readP1Task(void *taskInfo)
 		g_meter_interval__s = 5 * 60; // 5 [min] * 60 [s/min]
 	}
 	time_t g_time_t = parseDsmrTimestamp(LATEST_G_TIMESTAMP, gTimestampStr, deviceTime(), g_meter_interval__s, parse_interval__s);
+	AddMeterTime("g_meter_time__str", gTimestampStr, g_time_t);
 
 	ESP_LOGD("P1", "meter code (hex-encoded): %s", result.meter_code__hex);
 
@@ -222,7 +282,8 @@ void readP1Task(void *taskInfo)
 	{
 		// for smart meters with version DSMR 2 and 3, no timestamps are available for the electricity meter readings;
 		// also, if for some reason, timestamp parsing for DSMR4 and up is not going ok, then upload with device timestamps (second best for accuracy)
-		// so, make the Measurement use the device timetamp by NOT specifying a timestamp
+		// so, make the Measurement use the device timestamp by NOT specifying a timestamp: the scheduled time of the round
+		// (RTC, whole 10 minutes), as every NeedForHeat device does for what it measures itself; not the exact second
 		Measurements::Measurement e_use_lo_cum__kWh("e_use_lo_cum__kWh", result.e_use_lo_cum__kWh);
 		Measurements::Measurement e_use_hi_cum__kWh("e_use_hi_cum__kWh", result.e_use_hi_cum__kWh);
 		Measurements::Measurement e_ret_lo_cum__kWh("e_ret_lo_cum__kWh", result.e_ret_lo_cum__kWh);
@@ -285,6 +346,7 @@ void readP1Task(void *taskInfo)
  */
 bool P1ChargeWindow(time_t nextRound)
 {
+	ReportMeterClockSkew(); // when the NTP sync of this round came after the telegram
 	if (p1base_charge_current() <= 0)
 		return false;
 	const time_t start = time(nullptr);

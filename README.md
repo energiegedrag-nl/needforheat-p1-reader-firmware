@@ -36,6 +36,9 @@ The NeedForHeat P1 Reader, in addition to [generic data sent by any NeedForHeat 
 | P1 port   | `g_use_cum__m3`             |  m<sup>3</sup> | %.3f  | 0:10:00   | gas meter reading                                |
 | P1 port   | `dsmr_version__0`           | [-]     | %.1f   | 0:10:00           | DSMR version                                     |
 | P1 port   | `meter_code__str`           | [-]     | %s     | 0:10:00           | [smart meter code](https://github.com/energiegedrag-nl/dsmr-info/blob/main/dsmr-e-meters.csv) (the type, not the unique identifier)      |
+| P1 port   | `e_meter_time__str`         | [-]     | %s     | 0:10:00           | time of the telegram as the meter sent it (DSMR 4 and later): `YYMMDDhhmmssX`, Europe/Amsterdam, `S` summer or `W` winter time |
+| P1 port   | `g_meter_time__str`         | [-]     | %s     | 0:10:00           | time of the gas reading as the meter sent it; DSMR 2 and 3 without `S` or `W` |
+| P1 port   | `meter_clock_skew__s`       | s       | %.2f   | once per NTP sync (about daily on a CoreInk) | how far the meter's clock is off (DSMR 4 and later; positive: behind); the meter counts whole seconds, so 0 to 1 s is right |
 | Bluetooth  | `occupancy__p`         | [-]   | %u   | 0:10:00           | number of smartphones responding to Bluetooth name request (only if enabled compile time)                       |
 
 In the NeedForHeat app, electricity (use above and return below the zero line, off-peak and peak stacked) and gas are the main charts; DSMR version and meter code are not charted. This is set in [docs/manuals/charts.json](docs/manuals/charts.json), served by the manual server with the manuals (format: [needforheat-manual-server](https://github.com/energiegedrag-nl/needforheat-manual-server/blob/main/docs/device-repo-manuals.md)).
@@ -106,6 +109,7 @@ Prepared, but not yet tested on hardware:
 
   With no cable in the meter socket and the CoreInk on, the data line is pulled high on the BASE: its LED1 lights steadily and the UART sees a break. On a DSMR 2/3 meter with the CoreInk off, an existing reader's request reaches the meter only passively (about 3.5 V with a weak reader); the active request path needs the CoreInk on.
 * **Screens.** Screen 8 (P1 overview): main value `stroom` in kW (delivered minus returned, OBIS 1-0:1.7.0 and 1-0:2.7.0), tiles `DSMR`, `lezer` (existing reader requesting) and `laden` (charge current, or `USB!` on a DSMR 2/3 meter without USB). Screen 9 (P1 cable diagnosis): the status text as label, the meter's 5 V as main value, tiles `lezer` and `laden`. Supply indicator `USB` / `P1` / `accu` on the right of the footer.
+* **Buttons and buzzer.** Set up by the generic firmware (no `CONFIG_NFH_CUSTOM_GPIO` in this environment). Before pairing, holding the power button for 10 s switches the module off, with a long beep, and the screen shows `Uit` / `Zet aan`; once paired the buttons open the menu, which has `Uitzetten`.
 * **HAT conflict.** A HAT on the CoreInk's top header shares G25, G26 and G36 with the P1-BASE: do not use both.
 * **USB detection.** The CoreInk cannot sense USB, but it cannot switch itself off on USB either (the scheduler then waits instead). So when the CoreInk is still on at a read, at least 60 s after the previous read in the same boot, it is on USB: P1 charging is limited to 60 mA and the supply indicator shows `USB`. The charge window ends 70 s before the next read so that the scheduler always tries to power off. Unplugging USB lets the next power-off succeed and clears the flag. A very long upload after a read can give a false `USB` until the next power-off; the only effect is 60 mA instead of 120 mA.
 * **Later:** the charging logic belongs in a power manager in the generic library, together with the BatteryBASE.
@@ -119,7 +123,7 @@ Ready:
 * Automatically identifies the appropriate serial port configurations aand OBIS codes for [all DSMR versions (2-5)](https://github.com/energiegedrag-nl/dsmr-info/blob/main/dsmr-p1-specs.csv).
 * Retrieves information from all current smart meters from [all DSMR versions (2-5)](https://github.com/energiegedrag-nl/dsmr-info/blob/main/dsmr-p1-specs.csv).
 * Utilizes timestamps provided by the P1 port whenever available for measurement timestamps, assumiong `Europe/Amsterdam` timezone.
-  * For [DSMR3 and older](https://github.com/energiegedrag-nl/dsmr-info), `YYMMDDhhmmss` timestamps are processed properly, even during the transition from summertime to wintertime.
+  * For [DSMR3 and older](https://github.com/energiegedrag-nl/dsmr-info), `YYMMDDhhmmss` timestamps are processed properly, even during the transition from summertime to wintertime. These timestamps only come with gas meter readings: electricity meter readings get the scheduled time of the measurement round (whole 10 minutes), like the measurements of other NeedForHeat devices.
   *  For [DSMR4 and newer](https://github.com/energiegedrag-nl/dsmr-info), `YYMMDDhhmmssX` timestamps are processed properly, X=`S` means summertime. and X=`W` means wintertime.
 * Discards inaccurate measurements (e.g., sporadic errors exhibited by [Sagemcom XS210 ESMR5 - E0047](https://github.com/energiegedrag-nl/dsmr-info))
 * Support Wi-Fi provisioning reset by holding down the K button (labeled as GPIO12 (SW3) on the PCB) for more than 10 seconds.

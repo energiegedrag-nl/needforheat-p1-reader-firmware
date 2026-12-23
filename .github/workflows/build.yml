@@ -13,6 +13,14 @@ on:
     - cron: '0 8 * * 1'
 
 jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Host tests
+        run: sh test/host/run.sh
+
   build:
     runs-on: ubuntu-latest
     strategy:
