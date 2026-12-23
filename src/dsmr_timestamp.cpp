@@ -5,6 +5,44 @@
 #include <sstream>
 #include <string>
 #include <ctime> // Include this header for standard time functions
+#include <cstdlib>
+
+namespace
+{
+    /**
+     * Dutch time as long as this object exists, then the time zone from before. TZ holds for the whole firmware, and the
+     * generic firmware keeps the CoreInk's RTC in UTC: left on Dutch time after a read, the RTC alarm for the next round
+     * was set an hour late (two in summer), so the module stayed off after its first round (23-12-2026, v2.0.0-rc.4,
+     * prev_round_stage 11).
+     */
+    class DutchTimeZone
+    {
+    public:
+        DutchTimeZone()
+        {
+            const char *current = getenv("TZ");
+            m_wasSet = current != nullptr;
+            if (m_wasSet)
+                m_previous = current;
+            setenv("TZ", TIMEZONE_DEFINITION, 1); // 1 for overwrite
+            tzset();
+        }
+        ~DutchTimeZone()
+        {
+            if (m_wasSet)
+                setenv("TZ", m_previous.c_str(), 1);
+            else
+                unsetenv("TZ");
+            tzset();
+        }
+        DutchTimeZone(const DutchTimeZone &) = delete;
+        DutchTimeZone &operator=(const DutchTimeZone &) = delete;
+
+    private:
+        std::string m_previous;
+        bool m_wasSet = false;
+    };
+} // namespace
 
 static int32_t latestCorrectUnixTime[2] = {TIME_UNKNOWN, TIME_UNKNOWN};   // Initialize to a default values
 static bool initializedLatestCorrectUnixTime[2] = {false, false};
@@ -30,8 +68,7 @@ std::string formatTimeISO8601(std::tm timeInfo) {
 
 std::string formatTimeISO8601(time_t unixTime) {
     // Set the specified time zone
-    setenv("TZ", TIMEZONE_DEFINITION, 1); // 1 for overwrite
-    tzset();
+    DutchTimeZone dutchTime;
     std::tm* timeInfo = std::localtime(&unixTime); // Convert to local time
 
     return formatTimeISO8601(*timeInfo); // Pass by value (copy) of the tm struct
@@ -211,8 +248,7 @@ bool isAmbiguous(const struct tm& timeStruct) {
 
 bool isApproachingAmbiguity(time_t givenTimestamp, int margin__s) {
     // Set the specified time zone
-    setenv("TZ", TIMEZONE_DEFINITION, 1); // 1 for overwrite
-    tzset();
+    DutchTimeZone dutchTime;
     // Convert the given time to a Unix timestamp
     // Add the specified number of seconds to the Unix timestamp
     ESP_LOGD("isApproachingAmbiguity", "Checking for ambiguity of %ld (%s) with margin %i seconds", givenTimestamp, formatTimeISO8601(givenTimestamp).c_str(), margin__s);
@@ -277,9 +313,7 @@ time_t parseDsmrTimestamp(int8_t timestamp_key, const std::string& timestampStr,
 
     // TODO: consider moving this to another place
     // Set the time zone using the provided time zone string
-    const char* timeZone = TIMEZONE_DEFINITION; // DSMR alsways uses Europe/Amsterdam time zone
-    setenv("TZ", timeZone, 1); // 1 for overwrite
-    tzset();
+    DutchTimeZone dutchTime; // DSMR always uses the Europe/Amsterdam time zone
 
     // Use mktime() to create a Unix timestamp based on the time struct.
     // A negative value of time->tm_isdst causes mktime to attempt to determine if Daylight Saving Time was in effect.
