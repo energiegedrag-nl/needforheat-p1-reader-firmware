@@ -109,7 +109,7 @@ Normaal hoeft dat niet: de module zet zichzelf tussen twee metingen uit. Vraagt 
 
 Uw andere apparaat in de onderste aansluiting blijft gewoon gegevens krijgen.
 
-Weer aanzetten: druk kort op de aan/uit-knop. De module gaat aan, opent het menu en meet weer zoals daarvoor. Voor de tijd dat hij uit stond, zijn er geen metingen.
+Weer aanzetten: druk kort op de aan/uit-knop. De module gaat aan en meet weer zoals daarvoor. Zit hij in een slimme meter die stroom levert (DSMR 4 of 5), dan meet hij meteen. Voor de tijd dat hij uit stond, zijn er geen metingen.
 
 ## 11. Ik heb de oudere slimmemetermodule: een zwart kastje met een K-knop
 

@@ -109,7 +109,7 @@ Normally you do not need to: the module switches itself off between two measurem
 
 Your other device in the lower socket keeps getting data.
 
-To switch it on again: briefly press the power button. The module switches on, opens the menu and measures again as before. There are no measurements for the time it was off.
+To switch it on again: briefly press the power button. The module switches on and measures again as before. In a smart meter that gives power (DSMR 4 or 5) it measures at once. There are no measurements for the time it was off.
 
 ## 11. I have the older smart meter module: a black box with a K button
 

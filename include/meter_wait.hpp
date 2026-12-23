@@ -10,11 +10,16 @@ namespace MeterWait
 {
 	constexpr int64_t WAIT_S = 10 * 60;
 
+	// Values of storedUntil that are no time.
+	constexpr int64_t UNKNOWN = -1;			  // never stored: the first start with this firmware
+	constexpr int64_t ANSWERED = 0;			  // the meter answered last time, and gave power
+	constexpr int64_t ANSWERED_NO_POWER = 1; // ... and gave no power (DSMR 2/3): the cable cannot tell when it is back
+
 	/** What is known at the end of a round. */
 	struct Round
 	{
 		int64_t now;		 // system time (s)
-		int64_t storedUntil; // kept over power-offs: 0 while the meter answers, else the end of the last wait
+		int64_t storedUntil; // kept over power-offs: one of the values above, else the end of the last wait
 		bool readTried;		 // the meter was read in this start (a start by hand opens the menu instead)
 		bool telegramOk;	 // ... and it answered
 		bool newStartByHand; // first round of a start by the power button, a reset or flashing
@@ -37,16 +42,16 @@ namespace MeterWait
 		until = round.storedUntil;
 		if (round.telegramOk)
 		{
-			until = 0;
+			until = round.meterPower ? ANSWERED : ANSWERED_NO_POWER;
 			return Action::NONE;
 		}
-		if (!round.readTried && round.storedUntil == 0)
-			return Action::NONE; // only the menu, and the meter answered last time
+		if (!round.readTried && (round.storedUntil == ANSWERED_NO_POWER || (round.storedUntil == ANSWERED && round.meterPower)))
+			return Action::NONE; // a start by hand for the menu, with nothing wrong with the meter
 		if (round.meterPower)
 			return round.readTried ? Action::NONE : Action::READ_NOW;
 		// The clock went back: do not wait for hours.
 		const bool implausible = round.storedUntil > round.now + WAIT_S;
-		if (round.storedUntil == 0 || round.newStartByHand || implausible)
+		if (round.storedUntil <= ANSWERED_NO_POWER || round.newStartByHand || implausible)
 			until = round.now + WAIT_S;
 		return round.now < until ? Action::WAIT : Action::NONE;
 	}
