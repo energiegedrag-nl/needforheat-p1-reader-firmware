@@ -2,7 +2,7 @@
 
 ## 1. Wat meet de slimmemetermodule?
 
-Elke 5 minuten (op zijn batterij elke 10 minuten) leest de module via de P1-poort van uw slimme meter:
+Elke 5 minuten (op zijn batterij elk kwartier) leest de module via de P1-poort van uw slimme meter:
 
 - de standen van uw elektriciteitsmeter: verbruik en teruglevering, in het dal- en het normaaltarief;
 - de stand van uw gasmeter;
@@ -22,7 +22,7 @@ Daarnaast de batterijspanning van de module, om te zien of hij genoeg stroom kri
   - **lezer**: **aan** als een ander apparaat in de onderste aansluiting op dat moment gegevens vraagt, anders **uit**;
 - **Onderaan**: links een wolkje met vinkje en de tijd waarop de laatste metingen zijn verstuurd. Een doorgestreept wolkje met *N metingen* betekent dat die metingen nog niet verstuurd zijn; de module bewaart ze en verstuurt ze later.
 
-Het scherm ververst bij elke meting, dus de getallen zijn hooguit 10 minuten oud.
+Het scherm ververst bij elke meting, dus de getallen zijn hooguit een kwartier oud.
 
 ## 3. Het scherm toont een melding in plaats van de metingen
 
@@ -34,7 +34,7 @@ Dan leest de module geen gegevens uit de meter. Groot op het scherm staat wat er
 - **P1 overbelast**: de meter levert stroom aan de module en aan uw andere apparaat, en dat is samen te veel. De module laadt dan langzamer of niet; hij meet wel gewoon. Blijft de melding, gebruik dan de USB-adapter.
 - **DSMR 2/3: USB nodig**: uw meter is ouder en levert geen stroom. Gebruik de USB-adapter (vraag 6).
 
-Kijk na de volgende meting, hooguit 10 minuten later, of de melding weg is. Wilt u niet wachten: open het menu en kies **Nu meten**. Helpt het niet, neem dan contact op.
+Kijk na de volgende meting, hooguit een kwartier later, of de melding weg is. Wilt u niet wachten: open het menu en kies **Nu meten**. Helpt het niet, neem dan contact op.
 
 ## 4. Ik had al een ander apparaat op de P1-poort
 
@@ -46,7 +46,7 @@ Vraagt uw apparaat gegevens, dan staat op het scherm bij **lezer** het woord **a
 
 Naast elke aansluiting zit een groen lampje. Het knippert als er gegevens over die kabel gaan:
 
-- **bovenste lampje**: de meter stuurt gegevens. Dat gebeurt als de module of uw andere apparaat erom vraagt, dus bij de module alleen om de 5 of 10 minuten even.
+- **bovenste lampje**: de meter stuurt gegevens. Dat gebeurt als de module of uw andere apparaat erom vraagt, dus bij de module alleen om de 5 of 15 minuten even.
 - **onderste lampje**: uw andere apparaat krijgt gegevens.
 
 Brandt het bovenste lampje continu terwijl de module aan staat, dan zit er waarschijnlijk geen kabel in de bovenste aansluiting, of stuurt de meter niets (vraag 3).

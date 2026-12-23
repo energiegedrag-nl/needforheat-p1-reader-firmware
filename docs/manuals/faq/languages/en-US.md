@@ -2,7 +2,7 @@
 
 ## 1. What does the smart meter module measure?
 
-Every 5 minutes (on its battery every 10 minutes) the module reads through the P1 port of your smart meter:
+Every 5 minutes (on its battery every 15 minutes) the module reads through the P1 port of your smart meter:
 
 - the readings of your electricity meter: use and return, at the off-peak and the normal rate;
 - the reading of your gas meter;
@@ -22,7 +22,7 @@ Besides that the battery voltage of the module, to see whether it gets enough po
   - **lezer** (reader): **aan** (on) when another device in the lower socket asks for data at that moment, otherwise **uit** (off);
 - **Bottom**: on the left a cloud with a check mark and the time the last measurements were sent. A crossed-out cloud with *N metingen* means those measurements have not been sent yet; the module keeps them and sends them later.
 
-The screen refreshes with every measurement, so the numbers are at most 10 minutes old.
+The screen refreshes with every measurement, so the numbers are at most 15 minutes old.
 
 ## 3. The screen shows a message instead of the measurements
 
@@ -34,7 +34,7 @@ Then the module reads no data from the meter. In large letters the screen says w
 - **P1 overbelast** (P1 overloaded): the meter powers the module and your other device, and together that is too much. The module then charges more slowly or not at all; it still measures. If the message stays, use the USB adapter.
 - **DSMR 2/3: USB nodig** (USB needed): your meter is older and gives no power. Use the USB adapter (question 6).
 
-Check after the next measurement, at most 10 minutes later, whether the message is gone. If you do not want to wait: open the menu and choose **Nu meten**. If it does not help, please contact us.
+Check after the next measurement, at most 15 minutes later, whether the message is gone. If you do not want to wait: open the menu and choose **Nu meten**. If it does not help, please contact us.
 
 ## 4. I already had another device on the P1 port
 
@@ -46,7 +46,7 @@ When your device asks for data, the screen shows **aan** at **lezer**, and the g
 
 Next to each socket there is a green light. It blinks when data goes over that cable:
 
-- **upper light**: the meter sends data. That happens when the module or your other device asks for it, so for the module only briefly every 5 or 10 minutes.
+- **upper light**: the meter sends data. That happens when the module or your other device asks for it, so for the module only briefly every 5 or 15 minutes.
 - **lower light**: your other device gets data.
 
 If the upper light stays on while the module is on, there is probably no cable in the upper socket, or the meter sends nothing (question 3).

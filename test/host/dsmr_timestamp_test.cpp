@@ -91,7 +91,7 @@ int main()
     const time_t autumn = 1792890000; // 25-10-2026 01:00 UTC: 03:00 becomes 02:00
     const time_t spring = 1774746000; // 29-03-2026 01:00 UTC: 02:00 becomes 03:00
 
-    for (int round : {300, 600}) // with power from outside, on battery
+    for (int round : {300, 600, 900}) // with power from outside, up to v2.0.0-rc.7, on battery
     for (bool off : {false, true})
         for (time_t change : {autumn, spring})
         {

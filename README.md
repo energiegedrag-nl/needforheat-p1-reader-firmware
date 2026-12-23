@@ -41,7 +41,7 @@ The NeedForHeat P1 Reader, in addition to [generic data sent by any NeedForHeat 
 | P1 port   | `meter_clock_skew__s`       | s       | %.2f   | once per NTP sync (about daily on a CoreInk) | how far the meter's clock is off (DSMR 4 and later; positive: behind); the meter counts whole seconds, so 0 to 1 s is right |
 | Bluetooth  | `occupancy__p`         | [-]   | %u   | 0:10:00           | number of smartphones responding to Bluetooth name request (only if enabled compile time)                       |
 
-The P1 port is read every 5 minutes with power from outside (the meter or USB), so there is a reading at each quarter of an hour, and every 10 minutes on battery. The device reports the interval it uses as `measurement_interval__s`.
+The P1 port is read every 5 minutes with power from outside (the meter or USB), so there is a reading at each quarter of an hour, and every 15 minutes on battery. The heartbeat and the battery voltage are measured every 15 minutes. The device reports the interval it uses as `measurement_interval__s`.
 
 In the NeedForHeat app, electricity (use above and return below the zero line, off-peak and peak stacked) and gas are the main charts; DSMR version and meter code are not charted. This is set in [docs/manuals/charts.json](docs/manuals/charts.json), served by the manual server with the manuals (format: [needforheat-manual-server](https://github.com/energiegedrag-nl/needforheat-manual-server/blob/main/docs/device-repo-manuals.md)).
 

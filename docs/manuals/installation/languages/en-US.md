@@ -69,7 +69,7 @@ _This is how the module hangs below the meter: the short cable in the upper sock
 
 _The cable in the P1 port of the meter; the green light is on when the meter sends data._
 
-Next to each socket there is a green light. It blinks when data goes over that cable: the upper one when the meter sends data, the lower one when your other device gets data. That does not happen all the time: the module asks for the data every 5 or 10 minutes.
+Next to each socket there is a green light. It blinks when data goes over that cable: the upper one when the meter sends data, the lower one when your other device gets data. That does not happen all the time: the module asks for the data every 5 or 15 minutes.
 
 ## 4. Switch the module on
 
@@ -113,7 +113,7 @@ Does the screen show a message instead of the measurements, such as **geen meter
 
 ## 7. After that
 
-- The module is mostly off between measurements: the screen keeps showing the last one. When your meter or the USB adapter gives power, it measures every 5 minutes and sends each measurement right away. On its battery it measures every 10 minutes and sends the measurements every 3 hours, all at once. The app shows which of the two applies to your module.
+- The module is mostly off between measurements: the screen keeps showing the last one. When your meter or the USB adapter gives power, it measures every 5 minutes and sends each measurement right away. On its battery it measures every 15 minutes and sends the measurements every 3 hours, all at once. The app shows which of the two applies to your module.
 - **The menu** opens when you turn the dial. If the module is off, first briefly press the power button: it switches on and opens the menu.
 - Your other device in the lower socket keeps getting data, also when the module is off.
 

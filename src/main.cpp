@@ -23,12 +23,22 @@ constexpr const gpio_num_t LED_WIFI_RESET = GPIO_NUM_14;
 constexpr const char *P1_TASK_NAME = "uart_read_p1";
 
 #ifndef CONFIG_NFH_STRESS_TEST
+// On the quarters of an hour, for the dynamic tariffs per quarter: every 15 minutes on battery, every 5 minutes with power
+// from outside (the meter or USB). The CoreInk starts again for each round, so it follows a change of power in the next.
+
 /**
- * Every 5 minutes with power from outside (the meter or USB): readings at each quarter of an hour, for the dynamic
- * tariffs per quarter. On battery every 10 minutes. The CoreInk starts again for each round, so it follows a change of
- * power in the next round. After Initialize(), which reads the battery and whether the meter charged it last time.
+ * The generic tasks on the quarters too: at their own 10 minutes they would wake the CoreInk in between. Before
+ * Initialize(), which compares the intervals with those last reported to the server.
  */
-static void SetReadInterval()
+static void SetGenericIntervals()
+{
+	for (const char *name : {"Heartbeat task", "Battery voltage task"})
+		if (Scheduler::Task *task = Scheduler::GetTask(name))
+			task->interval_s = Scheduler::Interval::MINUTES_15;
+}
+
+/** After Initialize(), which reads the battery and whether the meter charged it last time. */
+static void ReadMoreOftenWithPower()
 {
 #ifdef M5STACK_COREINK
 	BatteryMonitor::Reading battery;
@@ -87,12 +97,15 @@ extern "C" void app_main(void)
 #ifdef CONFIG_NFH_STRESS_TEST
 	Scheduler::AddTask(readP1Task, P1_TASK_NAME, 16384, NULL, 10, Scheduler::Interval::MINUTES_2);
 #else
-	Scheduler::AddTask(readP1Task, P1_TASK_NAME, 16384, NULL, 10, Scheduler::Interval::MINUTES_10); // see SetReadInterval()
+	Scheduler::AddTask(readP1Task, P1_TASK_NAME, 16384, NULL, 10, Scheduler::Interval::MINUTES_15); // with power: see ReadMoreOftenWithPower()
 #endif
 
 	// Add the generic tasks to the scheduler,
 	// heartbeat, timesync and optionally presence detection and OTA updates.
 	GenericTasks::AddTasksToScheduler();
+#ifndef CONFIG_NFH_STRESS_TEST
+	SetGenericIntervals();
+#endif
 
 #ifdef NFH_BOARD_P1BASE_V3
 	// Header of the provisioning screen; without it that screen never shows "Uit / Zet aan" when switched off.
@@ -103,7 +116,7 @@ extern "C" void app_main(void)
 
 	GenericESP32Firmware::Initialize(DEVICE_TYPE_NAME);
 #ifndef CONFIG_NFH_STRESS_TEST
-	SetReadInterval();
+	ReadMoreOftenWithPower();
 #endif
 
 #ifdef NFH_BOARD_P1BASE_V3
