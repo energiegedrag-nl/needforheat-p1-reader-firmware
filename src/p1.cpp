@@ -161,11 +161,11 @@ namespace
 		}
 		else
 		{
-			// screen 9: P1 cable diagnosis; the main value is the meter's 5 V, the label says what it means
-			bigLabel = p1base_status_text(status);
-			bigValue = Decimal(p1base_meter_voltage(), 1);
-			bigUnit = "V";
-			tiles = {{"2e lezer", secondReader}};
+			// screen 9: what is wrong and what to do. No voltage: "geen meter 0,4 V" read as a measured value, and it means
+			// nothing to a user (23-12-2026); it is in the log and on the server (p1_meter__V).
+			bigLabel = "slimme meter";
+			bigValue = p1base_status_text(status);
+			tiles = {{p1base_advice_text(status), ""}}; // a tile without a value: a line of advice
 		}
 
 		ESP_LOGI("P1", "screen: %s %s %s; %u tiles; supply: %s", bigLabel.c_str(), bigValue.c_str(), bigUnit.c_str(),
@@ -357,8 +357,42 @@ static bool StartedByHand()
 	return esp_reset_reason() == ESP_RST_POWERON && !rtc_woken_by_alarm();
 }
 
+/**
+ * The wait for a meter (WaitForMeter) starts when the menu has closed. Plugged in while the menu is open: close it and
+ * read the meter now, but leave a submenu (e.g. switching off) alone until it is closed.
+ */
+static void WatchCableInMenu(void *)
+{
+	bool wasAbsent = !p1base_meter_power();
+	while (true)
+	{
+		vTaskDelay(pdMS_TO_TICKS(2000));
+		if (!p1base_meter_power())
+		{
+			wasAbsent = true;
+			continue;
+		}
+		if (!wasAbsent)
+			continue;
+		vTaskDelay(pdMS_TO_TICKS(1000)); // a plug that is being pushed in makes contact more than once
+		if (!p1base_meter_power())
+			continue;
+		if (DeviceMenu::IsOpen())
+		{
+			if (DeviceMenu::IdleBeforePowerOff_s() > 30)
+				continue; // in a submenu
+			ESP_LOGI("P1", "power on the P1 cable with the menu open: reading the meter now");
+			DeviceMenu::Close();
+			Scheduler::RequestRunNow();
+		}
+		wasAbsent = false;
+	}
+}
+
 void P1ReadAtStart()
 {
+	xTaskCreate(WatchCableInMenu, "p1_cable", 4096, nullptr, 2, nullptr);
+
 	const int64_t stored = StoredWait();
 	const bool meterWasGone = stored == MeterWait::UNKNOWN || stored > MeterWait::ANSWERED_NO_POWER;
 	// Switched off on purpose or with an empty battery, for example to send it to a participant: perhaps weeks ago.

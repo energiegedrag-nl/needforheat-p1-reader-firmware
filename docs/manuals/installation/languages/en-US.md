@@ -109,7 +109,7 @@ The module has a rechargeable battery of its own. Most smart meters from about 2
 
 **USB adapter.** Plug the USB-C cable into the module and the adapter into a socket near the meter. With the adapter the module works with any smart meter. One is in the box if your measurement campaign chose so; otherwise you can use a USB-C cable and USB adapter of your own.
 
-Does the screen show a message instead of the measurements, such as **geen meter** or **geen data**? See the [frequently asked questions](../../../faq/), question 3.
+Does the screen show a message instead of the measurements, such as **niet gevonden** or **stuurt niets**? See the [frequently asked questions](../../../faq/), question 3.
 
 ## 7. After that
 

@@ -361,23 +361,37 @@ bool p1base_charge_window(time_t deadline, bool (*wait)(uint32_t ms))
 
 const char *p1base_status_text(p1base_status_t status)
 {
-    // Short Dutch texts that fit a 200 px wide e-ink line in a 14 px bold font.
+    // The main text of the screen, below "slimme meter": Dutch, at most 14 characters.
     switch (status)
     {
     case P1BASE_OK:
         return "ok";
     case P1BASE_NO_DATA:
-        return "geen data";
+        return "stuurt niets";
     case P1BASE_DSMR23:
-        return "DSMR 2/3: USB nodig";
+        return "geen stroom";
     case P1BASE_NO_METER:
-        return "geen meter";
+        return "niet gevonden";
     case P1BASE_METER_VOLTAGE_LOW:
-        return "meter 5 V te laag";
+        return "slecht contact";
     case P1BASE_SUPPLY_SAGGING:
-        return "P1 overbelast";
+        return "overbelast";
     }
     return "?";
+}
+
+const char *p1base_advice_text(p1base_status_t status)
+{
+    switch (status)
+    {
+    case P1BASE_METER_VOLTAGE_LOW:
+        return "steek de kabel opnieuw in";
+    case P1BASE_DSMR23:
+    case P1BASE_SUPPLY_SAGGING:
+        return "sluit de USB-adapter aan";
+    default:
+        return "controleer de kabel";
+    }
 }
 
 const char *p1base_supply_text(void)

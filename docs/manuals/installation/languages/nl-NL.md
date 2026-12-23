@@ -109,7 +109,7 @@ De module heeft een eigen oplaadbare batterij. De meeste slimme meters vanaf ong
 
 **USB-adapter.** Steek de USB-C-kabel in de module en de adapter in een stopcontact in de buurt van de meter. Met de adapter werkt de module met elke slimme meter. Er zit er een bij als uw meetcampagne dat zo heeft gekozen; anders kunt u een eigen USB-C-kabel en USB-adapter gebruiken.
 
-Staat er een melding in plaats van de metingen, zoals **geen meter** of **geen data**? Zie de [veelgestelde vragen](../../../faq/), vraag 3.
+Staat er een melding in plaats van de metingen, zoals **niet gevonden** of **stuurt niets**? Zie de [veelgestelde vragen](../../../faq/), vraag 3.
 
 ## 7. Daarna
 
