@@ -4,6 +4,9 @@
 #include <scheduler.hpp>
 #include <p1.hpp>
 #include <p1base_v3.h>
+#ifdef NFH_BOARD_P1BASE_V3
+#include <specific_m5coreink/battery_voltage.hpp>
+#endif
 #include <util/buttons.hpp>
 #include <util/error.hpp>
 
@@ -71,6 +74,8 @@ extern "C" void app_main(void)
 #ifdef NFH_BOARD_P1BASE_V3
 	// Header of the provisioning screen; without it that screen never shows "Uit / Zet aan" when switched off.
 	GenericESP32Firmware::SetShortName("P1-lezer"); // as in needforheat-manuals short_names.json
+	// Until the first round has seen the meter: no hours left, which made the app ask to connect USB right after pairing.
+	M5CoreInkSpecific::ExpectOtherCharger();
 #endif
 
 	GenericESP32Firmware::Initialize(DEVICE_TYPE_NAME);
