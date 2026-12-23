@@ -23,11 +23,23 @@ Zitten de onderdelen al aan elkaar, ga dan naar stap 2. Anders:
 1. Klik het aansluitblok (P1-BASE) op de achterkant van de module met scherm. Het past maar op één manier: de pijl op het aansluitblok wijst naar de bovenkant van het scherm. Druk het recht en stevig aan.
 2. Heeft u een batterijhouder (BatteryBASE) gekregen? Klik die dan op dezelfde manier achter op het aansluitblok. De batterijen zitten er al in.
 
-![Aansluitblok met de pijl naar boven](../assets/p1-base-lid.jpg)
+![Aansluitblok met de pijl naar boven](../assets/assembled-back.jpg)
 
 _De achterkant van het aansluitblok: de pijl wijst naar boven, naar de meter._
 
+![Aansluitblok vlak voor het vastklikken](../assets/assemble.jpg)
+
+_Vlak voor het vastklikken: de pootjes en pennetjes van het aansluitblok passen in de achterkant van de module met scherm._
+
+![Module en aansluitblok aan elkaar](../assets/assembled.jpg)
+
+_Goed vastgeklikt: het aansluitblok sluit rondom aan._
+
 Het aansluitblok heeft twee aansluitingen: de **bovenste** is voor de kabel naar de slimme meter, de **onderste** voor een ander apparaat dat u misschien al op de meter had.
+
+![De onderste aansluiting, voor een ander apparaat](../assets/lower-socket.jpg)
+
+_De onderkant: onderaan de aansluiting voor een ander apparaat, daarboven de USB-C-aansluiting van de module._
 
 ## 2. Zoek de P1-poort van uw slimme meter
 
@@ -35,15 +47,27 @@ Het aansluitblok heeft twee aansluitingen: de **bovenste** is voor de kabel naar
 
 _De P1-poort zit aan de voorkant of onderkant van de slimme elektriciteitsmeter, soms achter een klepje. Het is een klein, vierkant gaatje, zoals voor een telefoonstekker._
 
+![P1-poort met het klepje open](../assets/p1-port-kaifa.jpg)
+
+_Een ander voorbeeld (Kaifa MA304), met het klepje open._
+
 ## 3. Sluit de module aan
 
 1. Zit er al een kabel van een ander apparaat in de P1-poort? Haal die eruit (druk op het lipje) en steek hem in de **onderste** aansluiting van de module.
 2. Steek de korte kabel uit de doos in de **bovenste** aansluiting van de module en in de P1-poort van de meter. U voelt een klik.
 3. Laat de module aan de kabel onder de meter hangen, of leg hem in de buurt neer.
 
-![Module onder de slimme meter](../assets/p1-base-in-meter-placeholder.jpg)
+![Korte kabel in de bovenste aansluiting](../assets/cable-top-socket.jpg)
 
-_Zo hangt de module onder de meter: de korte kabel van de P1-poort in de bovenste aansluiting. (Voorlopige foto, nog zonder de module met scherm.)_
+_De korte kabel in de bovenste aansluiting: de kant waar de bovenkant van het scherm zit._
+
+![Module onder de slimme meter](../assets/module-in-meter.jpg)
+
+_Zo hangt de module onder de meter: de korte kabel in de bovenste aansluiting, en in de onderste de kabel van een ander apparaat, als u dat heeft._
+
+![Groen lampje naast de bovenste aansluiting](../assets/cable-in-meter.jpg)
+
+_De kabel in de P1-poort van de meter; het groene lampje brandt als de meter gegevens stuurt._
 
 Naast elke aansluiting zit een groen lampje. Het knippert als er gegevens over die kabel gaan: het bovenste als de meter gegevens stuurt, het onderste als uw andere apparaat gegevens krijgt. Dat gebeurt niet de hele tijd: de module vraagt de gegevens om de 10 minuten op.
 
@@ -51,7 +75,15 @@ Naast elke aansluiting zit een groen lampje. Het knippert als er gegevens over d
 
 De module wordt uitgeschakeld geleverd. Het scherm toont dan **Info? Scan!**, met onderaan **Uit** en **Zet aan**: een e-inkscherm houdt het beeld vast zonder stroom. Die QR-code scant u met de camera van uw telefoon; hij leidt naar deze handleiding en de app.
 
+![Module die uit staat, nog niet gekoppeld](../assets/device-off.jpg)
+
+_De module staat uit en is nog niet gekoppeld._
+
 Druk kort op de **aan-knop aan de zijkant** (niet op het wieltje). Het scherm ververst en toont een andere QR-code, de koppelcode, met onderaan **Scan met app** en **Aan**.
+
+![Module die aan staat en wacht op de app](../assets/device-on.jpg)
+
+_De module staat aan en wacht op de app. Op uw scherm staat in het midden de koppelcode; die is hier onleesbaar gemaakt._
 
 Zo ziet u op het scherm of de module uit of aan staat:
 
