@@ -21,7 +21,7 @@ static const char *TAG = "P1-BASE";
 #define V_ABSENT 0.5f   // below this the meter does not supply at all (DSMR 2/3, not connected)
 #define V_PRESENT 4.5f  // below this (and above V_ABSENT) the meter supply is unusable
 #define V_SAGGING 4.6f  // P1 supply overloaded: back off
-#define V_STEP_UP 4.75f // enough headroom to go to the next charge level
+#define V_START 4.75f   // enough headroom to start charging
 
 #define CELL_FULL 4.10f   // stop charging: with the CoreInk load the TP4056 may never terminate
 #define CELL_RESUME 4.00f // charge again (and open a charge window) below this
@@ -230,17 +230,24 @@ static bool cell_allows_charging(float cell)
     return !cell_full;
 }
 
-/** One step up (60 → 120 mA at most), then back down at once when the meter voltage sags. */
-static void try_step_up(void)
+/**
+ * Start charging at the highest level allowed (120 mA; 60 mA next to a BatteryBASE or USB), and step down at once while
+ * the meter voltage sags. No step up later: every round starts again from off, because the CoreInk switches itself off.
+ */
+static void start_charging(void)
 {
-    if (charge_level == P1BASE_CHARGE_120MA || (charge_level == P1BASE_CHARGE_60MA && (other_charger || usb_power)))
+    if (charge_level != P1BASE_CHARGE_OFF)
     {
         return;
     }
-    p1base_set_charging(charge_level == P1BASE_CHARGE_OFF ? P1BASE_CHARGE_60MA : P1BASE_CHARGE_120MA);
-    vTaskDelay(pdMS_TO_TICKS(50));
-    if (p1base_meter_voltage() < V_SAGGING)
+    p1base_set_charging(P1BASE_CHARGE_120MA); // limited to 60 mA there when another source charges too
+    while (charge_level != P1BASE_CHARGE_OFF)
     {
+        vTaskDelay(pdMS_TO_TICKS(50));
+        if (p1base_meter_voltage() >= V_SAGGING)
+        {
+            return;
+        }
         p1base_set_charging(step_down(charge_level));
     }
 }
@@ -299,10 +306,9 @@ p1base_status_t p1base_after_read(bool telegram_ok, float dsmr_version)
         {
             p1base_set_charging(P1BASE_CHARGE_OFF);
         }
-        else if (v >= V_STEP_UP)
+        else if (v >= V_START)
         {
-            // step up one level per read, so a sagging supply is noticed before the next step
-            try_step_up();
+            start_charging();
         }
     }
     // Full counts too: the meter takes over again at CELL_RESUME, before the AAA cells would be needed.
@@ -336,10 +342,6 @@ bool p1base_charge_window(time_t deadline, bool (*wait)(uint32_t ms))
         else if (!cell_allows_charging(p1base_cell_voltage()))
         {
             p1base_set_charging(P1BASE_CHARGE_OFF);
-        }
-        else if (v >= V_STEP_UP)
-        {
-            try_step_up();
         }
         if (charge_level == P1BASE_CHARGE_OFF)
         {

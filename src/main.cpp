@@ -19,6 +19,24 @@ constexpr const char *DEVICE_TYPE_NAME = "nfh-p1-reader-firmware";
 constexpr const gpio_num_t BUTTON_WIFI_RESET = GPIO_NUM_12;
 constexpr const gpio_num_t LED_WIFI_RESET = GPIO_NUM_14;
 
+/** Name of the task that reads the meter, in the scheduler. */
+constexpr const char *P1_TASK_NAME = "uart_read_p1";
+
+#ifndef CONFIG_NFH_STRESS_TEST
+/**
+ * On the quarters of an hour, for the dynamic tariffs per quarter: the meter every 15 minutes on battery and every
+ * 5 minutes with power from outside (the meter or USB). The generic tasks every 15 minutes: at their own 10 minutes they
+ * would wake the CoreInk in between. Uploads: NFH_POWER_UPLOAD_INTERVAL_S in platformio.ini.
+ */
+static void SetIntervals()
+{
+	Scheduler::SetIntervalWithPower(P1_TASK_NAME, Scheduler::Interval::MINUTES_5);
+	for (const char *name : {"Heartbeat task", "Battery voltage task"})
+		if (Scheduler::Task *task = Scheduler::GetTask(name))
+			task->interval_s = Scheduler::Interval::MINUTES_15;
+}
+#endif
+
 extern "C" void app_main(void)
 {
 #ifdef NFH_BOARD_P1BASE_V3
@@ -62,14 +80,17 @@ extern "C" void app_main(void)
 #endif
 
 #ifdef CONFIG_NFH_STRESS_TEST
-	Scheduler::AddTask(readP1Task, "uart_read_p1", 16384, NULL, 10, Scheduler::Interval::MINUTES_2);
+	Scheduler::AddTask(readP1Task, P1_TASK_NAME, 16384, NULL, 10, Scheduler::Interval::MINUTES_2);
 #else
-	Scheduler::AddTask(readP1Task, "uart_read_p1", 16384, NULL, 10, Scheduler::Interval::MINUTES_10);
+	Scheduler::AddTask(readP1Task, P1_TASK_NAME, 16384, NULL, 10, Scheduler::Interval::MINUTES_15); // with power: see SetIntervals()
 #endif
 
 	// Add the generic tasks to the scheduler,
 	// heartbeat, timesync and optionally presence detection and OTA updates.
 	GenericTasks::AddTasksToScheduler();
+#ifndef CONFIG_NFH_STRESS_TEST
+	SetIntervals();
+#endif
 
 #ifdef NFH_BOARD_P1BASE_V3
 	// Header of the provisioning screen; without it that screen never shows "Uit / Zet aan" when switched off.

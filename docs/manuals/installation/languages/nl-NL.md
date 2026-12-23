@@ -1,6 +1,6 @@
 # Slimmemetermodule
 
-De slimmemetermodule leest elke 10 minuten de standen van uw elektriciteitsmeter en gasmeter uit via de P1-poort van uw slimme meter, en stuurt ze naar de onderzoeksserver. Het scherm toont steeds hoeveel stroom u op dat moment gebruikt.
+De slimmemetermodule leest elke 5 minuten de standen van uw elektriciteitsmeter en gasmeter uit via de P1-poort van uw slimme meter, en stuurt ze naar de onderzoeksserver. Het scherm toont steeds hoeveel stroom u op dat moment gebruikt.
 
 Heeft u al een ander apparaat in de P1-poort, zoals een energiemonitor of een kastje van uw energieleverancier? Dat blijft werken: het krijgt dezelfde gegevens via de module (stap 3).
 
@@ -69,7 +69,7 @@ _Zo hangt de module onder de meter: de korte kabel in de bovenste aansluiting, e
 
 _De kabel in de P1-poort van de meter; het groene lampje brandt als de meter gegevens stuurt._
 
-Naast elke aansluiting zit een groen lampje. Het knippert als er gegevens over die kabel gaan: het bovenste als de meter gegevens stuurt, het onderste als uw andere apparaat gegevens krijgt. Dat gebeurt niet de hele tijd: de module vraagt de gegevens om de 10 minuten op.
+Naast elke aansluiting zit een groen lampje. Het knippert als er gegevens over die kabel gaan: het bovenste als de meter gegevens stuurt, het onderste als uw andere apparaat gegevens krijgt. Dat gebeurt niet de hele tijd: de module vraagt de gegevens om de 5 of 15 minuten op.
 
 ## 4. Zet de module aan
 
@@ -102,12 +102,10 @@ Scan de koppelcode op het scherm **in de NeedForHeat-app** (niet met de camera v
 
 ## 6. Kijk of de module genoeg stroom krijgt
 
-De module heeft een eigen oplaadbare batterij. Of die vanzelf vol blijft, hangt af van uw slimme meter. Kijk na de eerste meting op het scherm naar de vakjes **DSMR** (de versie van uw meter) en **laden**:
+De module heeft een eigen oplaadbare batterij. De meeste slimme meters vanaf ongeveer 2016 laden die vanzelf op. Kijk na de eerste meting naar het batterijtje rechtsboven op het scherm:
 
-- **60mA** of **120mA**: uw meter laadt de module op via de P1-poort. U hoeft niets te doen.
-- **uit**, met **DSMR 5**: de batterij is vol. U hoeft niets te doen.
-- **uit**, met **DSMR 4**: uw meter levert te weinig stroom om op te laden. Met een batterijhouder (BatteryBASE) werkt de module een paar weken op de batterijen; het scherm vraagt op tijd om nieuwe. Zonder batterijhouder: gebruik de USB-adapter.
-- **USB!**: uw meter is ouder en levert geen stroom. Gebruik de USB-adapter.
+- **een bliksem**: uw meter geeft de module stroom. U hoeft niets te doen.
+- **balkjes**: uw meter geeft geen of te weinig stroom, en de module werkt op zijn batterij. Met een batterijhouder (BatteryBASE) gaat dat een paar weken goed; het scherm vraagt op tijd om nieuwe batterijen. Zonder batterijhouder: gebruik de USB-adapter.
 
 **USB-adapter.** Steek de USB-C-kabel in de module en de adapter in een stopcontact in de buurt van de meter. Met de adapter werkt de module met elke slimme meter. Er zit er een bij als uw meetcampagne dat zo heeft gekozen; anders kunt u een eigen USB-C-kabel en USB-adapter gebruiken.
 
@@ -115,7 +113,7 @@ Staat er een melding in plaats van de metingen, zoals **geen meter** of **geen d
 
 ## 7. Daarna
 
-- De module meet elke 10 minuten en is daartussen meestal uit: het scherm blijft de laatste meting tonen. Hij verstuurt de metingen in blokken, meestal om de 3 uur; in de app verschijnen ze daarom per blok.
+- De module is tussen de metingen meestal uit: het scherm blijft de laatste meting tonen. Geeft uw meter of de USB-adapter stroom, dan meet hij elke 5 minuten en verstuurt hij de metingen elk kwartier. Werkt hij op zijn batterij, dan meet hij elk kwartier en verstuurt hij de metingen om de 3 uur, in één keer. In de app ziet u wat voor uw module geldt.
 - **Het menu** opent u door aan het wieltje te draaien. Staat de module uit, druk dan eerst kort op de aan/uit-knop: hij gaat aan en opent het menu.
 - Uw andere apparaat in de onderste aansluiting blijft gegevens krijgen, ook als de module uit staat.
 

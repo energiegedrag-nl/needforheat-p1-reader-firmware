@@ -2,7 +2,7 @@
 
 ## 1. What does the smart meter module measure?
 
-Every 10 minutes the module reads through the P1 port of your smart meter:
+Every 5 minutes (on its battery every 15 minutes) the module reads through the P1 port of your smart meter:
 
 - the readings of your electricity meter: use and return, at the off-peak and the normal rate;
 - the reading of your gas meter;
@@ -14,16 +14,15 @@ Besides that the battery voltage of the module, to see whether it gets enough po
 
 - **Top**: Wi-Fi, the day and time of the measurement on the screen, and the module's battery:
   - bars: the module runs on its battery; the more bars, the fuller;
-  - a lightning bolt: the module is on USB power;
+  - a lightning bolt: the module gets power from the smart meter or the USB adapter, and the battery is being charged or is full;
   - a plus: the battery holder (BatteryBASE) charges the battery from its AAA batteries.
 - **Middle**: **stroom** (electricity) in kW: what you take from the grid at that moment. A number with a minus means you return electricity, for example with solar panels.
 - **Boxes below it**:
   - **DSMR**: the version of your smart meter;
   - **lezer** (reader): **aan** (on) when another device in the lower socket asks for data at that moment, otherwise **uit** (off);
-  - **laden** (charging): whether the meter charges the module (**60mA** or **120mA**), not (**uit**), or whether the module needs a USB adapter (**USB!**); see question 6.
-- **Bottom**: on the left a cloud with a check mark and the time the last measurements were sent. A crossed-out cloud with *N metingen* means those measurements have not been sent yet; the module keeps them and sends them later. On the right where the module gets its power from at that moment: **P1** (the meter), **accu** (its own battery) or **USB**.
+- **Bottom**: on the left a cloud with a check mark and the time the last measurements were sent. A crossed-out cloud with *N metingen* means those measurements have not been sent yet; the module keeps them and sends them later.
 
-The screen refreshes with every measurement, so the numbers are at most 10 minutes old.
+The screen refreshes with every measurement, so the numbers are at most 15 minutes old.
 
 ## 3. The screen shows a message instead of the measurements
 
@@ -35,7 +34,7 @@ Then the module reads no data from the meter. In large letters the screen says w
 - **P1 overbelast** (P1 overloaded): the meter powers the module and your other device, and together that is too much. The module then charges more slowly or not at all; it still measures. If the message stays, use the USB adapter.
 - **DSMR 2/3: USB nodig** (USB needed): your meter is older and gives no power. Use the USB adapter (question 6).
 
-Check after the next measurement, at most 10 minutes later, whether the message is gone. If you do not want to wait: open the menu and choose **Nu meten**. If it does not help, please contact us.
+Check after the next measurement, at most 15 minutes later, whether the message is gone. If you do not want to wait: open the menu and choose **Nu meten**. If it does not help, please contact us.
 
 ## 4. I already had another device on the P1 port
 
@@ -47,7 +46,7 @@ When your device asks for data, the screen shows **aan** at **lezer**, and the g
 
 Next to each socket there is a green light. It blinks when data goes over that cable:
 
-- **upper light**: the meter sends data. That happens when the module or your other device asks for it, so for the module only briefly every 10 minutes.
+- **upper light**: the meter sends data. That happens when the module or your other device asks for it, so for the module only briefly every 5 or 15 minutes.
 - **lower light**: your other device gets data.
 
 If the upper light stays on while the module is on, there is probably no cable in the upper socket, or the meter sends nothing (question 3).
@@ -56,9 +55,9 @@ If the upper light stays on while the module is on, there is probably no cable i
 
 The module has a rechargeable battery of its own. How it is charged depends on your smart meter (see **DSMR** on the screen):
 
-- **DSMR 5** (most meters from about 2016): the meter charges the module through the P1 port. **laden** shows **60mA** or **120mA** while it charges, and **uit** when the battery is full. To charge, the module stays on for a few minutes after a measurement.
+- **DSMR 5** (most meters from about 2016): the meter charges the module through the P1 port. The battery icon at the top right then shows a lightning bolt. To charge, the module stays on for a few minutes after a measurement.
 - **DSMR 4**: the meter gives too little power to charge. With a battery holder (BatteryBASE) the module runs a few weeks on the AAA batteries; after that, or without a battery holder, the USB adapter is needed.
-- **DSMR 2 or 3**: the meter gives no power. **laden** shows **USB!**: the module needs the USB adapter.
+- **DSMR 2 or 3**: the meter gives no power. The module needs the USB adapter, or a battery holder (BatteryBASE).
 
 With the USB adapter in a socket the module works with any meter. In the menu under **Batterij** you see how full the battery is and how long it will last.
 
@@ -110,7 +109,7 @@ Normally you do not need to: the module switches itself off between two measurem
 
 Your other device in the lower socket keeps getting data.
 
-To switch it on again: briefly press the power button. The module switches on, opens the menu and measures every 10 minutes again. There are no measurements for the time it was off.
+To switch it on again: briefly press the power button. The module switches on, opens the menu and measures again as before. There are no measurements for the time it was off.
 
 ## 11. I have the older smart meter module: a black box with a K button
 

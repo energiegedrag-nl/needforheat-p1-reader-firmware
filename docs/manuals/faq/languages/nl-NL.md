@@ -2,7 +2,7 @@
 
 ## 1. Wat meet de slimmemetermodule?
 
-Elke 10 minuten leest de module via de P1-poort van uw slimme meter:
+Elke 5 minuten (op zijn batterij elk kwartier) leest de module via de P1-poort van uw slimme meter:
 
 - de standen van uw elektriciteitsmeter: verbruik en teruglevering, in het dal- en het normaaltarief;
 - de stand van uw gasmeter;
@@ -14,16 +14,15 @@ Daarnaast de batterijspanning van de module, om te zien of hij genoeg stroom kri
 
 - **Bovenaan**: wifi, de dag en tijd van de meting op het scherm, en de batterij van de module:
   - balkjes: de module werkt op zijn batterij; hoe meer balkjes, hoe voller;
-  - een bliksem: de module zit aan de USB-voeding;
+  - een bliksem: de module krijgt stroom van de slimme meter of van de USB-adapter, en de batterij wordt opgeladen of is vol;
   - een plusje: de batterijhouder (BatteryBASE) laadt de batterij op uit zijn AAA-batterijen.
 - **Midden**: **stroom** in kW: wat u op dat moment uit het net haalt. Een getal met een min ervoor betekent dat u terug levert, bijvoorbeeld met zonnepanelen.
 - **Vakjes eronder**:
   - **DSMR**: de versie van uw slimme meter;
   - **lezer**: **aan** als een ander apparaat in de onderste aansluiting op dat moment gegevens vraagt, anders **uit**;
-  - **laden**: of de meter de module oplaadt (**60mA** of **120mA**), niet (**uit**), of dat de module een USB-adapter nodig heeft (**USB!**); zie vraag 6.
-- **Onderaan**: links een wolkje met vinkje en de tijd waarop de laatste metingen zijn verstuurd. Een doorgestreept wolkje met *N metingen* betekent dat die metingen nog niet verstuurd zijn; de module bewaart ze en verstuurt ze later. Rechts waar de module op dat moment stroom vandaan haalt: **P1** (de meter), **accu** (zijn eigen batterij) of **USB**.
+- **Onderaan**: links een wolkje met vinkje en de tijd waarop de laatste metingen zijn verstuurd. Een doorgestreept wolkje met *N metingen* betekent dat die metingen nog niet verstuurd zijn; de module bewaart ze en verstuurt ze later.
 
-Het scherm ververst bij elke meting, dus de getallen zijn hooguit 10 minuten oud.
+Het scherm ververst bij elke meting, dus de getallen zijn hooguit een kwartier oud.
 
 ## 3. Het scherm toont een melding in plaats van de metingen
 
@@ -35,7 +34,7 @@ Dan leest de module geen gegevens uit de meter. Groot op het scherm staat wat er
 - **P1 overbelast**: de meter levert stroom aan de module en aan uw andere apparaat, en dat is samen te veel. De module laadt dan langzamer of niet; hij meet wel gewoon. Blijft de melding, gebruik dan de USB-adapter.
 - **DSMR 2/3: USB nodig**: uw meter is ouder en levert geen stroom. Gebruik de USB-adapter (vraag 6).
 
-Kijk na de volgende meting, hooguit 10 minuten later, of de melding weg is. Wilt u niet wachten: open het menu en kies **Nu meten**. Helpt het niet, neem dan contact op.
+Kijk na de volgende meting, hooguit een kwartier later, of de melding weg is. Wilt u niet wachten: open het menu en kies **Nu meten**. Helpt het niet, neem dan contact op.
 
 ## 4. Ik had al een ander apparaat op de P1-poort
 
@@ -47,7 +46,7 @@ Vraagt uw apparaat gegevens, dan staat op het scherm bij **lezer** het woord **a
 
 Naast elke aansluiting zit een groen lampje. Het knippert als er gegevens over die kabel gaan:
 
-- **bovenste lampje**: de meter stuurt gegevens. Dat gebeurt als de module of uw andere apparaat erom vraagt, dus bij de module alleen om de 10 minuten even.
+- **bovenste lampje**: de meter stuurt gegevens. Dat gebeurt als de module of uw andere apparaat erom vraagt, dus bij de module alleen om de 5 of 15 minuten even.
 - **onderste lampje**: uw andere apparaat krijgt gegevens.
 
 Brandt het bovenste lampje continu terwijl de module aan staat, dan zit er waarschijnlijk geen kabel in de bovenste aansluiting, of stuurt de meter niets (vraag 3).
@@ -56,9 +55,9 @@ Brandt het bovenste lampje continu terwijl de module aan staat, dan zit er waars
 
 De module heeft een eigen oplaadbare batterij. Hoe die geladen wordt, hangt af van uw slimme meter (zie **DSMR** op het scherm):
 
-- **DSMR 5** (de meeste meters vanaf ongeveer 2016): de meter laadt de module op via de P1-poort. Bij **laden** staat **60mA** of **120mA** zolang hij laadt, en **uit** als de batterij vol is. Om op te laden blijft de module na een meting een paar minuten aan.
+- **DSMR 5** (de meeste meters vanaf ongeveer 2016): de meter laadt de module op via de P1-poort. In het batterijtje rechtsboven staat dan een bliksem. Om op te laden blijft de module na een meting een paar minuten aan.
 - **DSMR 4**: de meter levert te weinig stroom om op te laden. Met een batterijhouder (BatteryBASE) werkt de module een paar weken op de AAA-batterijen; daarna, of zonder batterijhouder, is de USB-adapter nodig.
-- **DSMR 2 of 3**: de meter levert geen stroom. Bij **laden** staat **USB!**: de module heeft de USB-adapter nodig.
+- **DSMR 2 of 3**: de meter levert geen stroom. De module heeft de USB-adapter nodig, of een batterijhouder (BatteryBASE).
 
 Met de USB-adapter in een stopcontact werkt de module met elke meter. In het menu onder **Batterij** ziet u hoe vol de batterij is en hoe lang hij nog meegaat.
 
@@ -110,7 +109,7 @@ Normaal hoeft dat niet: de module zet zichzelf tussen twee metingen uit. Vraagt 
 
 Uw andere apparaat in de onderste aansluiting blijft gewoon gegevens krijgen.
 
-Weer aanzetten: druk kort op de aan/uit-knop. De module gaat aan, opent het menu en meet weer elke 10 minuten. Voor de tijd dat hij uit stond, zijn er geen metingen.
+Weer aanzetten: druk kort op de aan/uit-knop. De module gaat aan, opent het menu en meet weer zoals daarvoor. Voor de tijd dat hij uit stond, zijn er geen metingen.
 
 ## 11. Ik heb de oudere slimmemetermodule: een zwart kastje met een K-knop
 

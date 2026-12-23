@@ -128,13 +128,12 @@ namespace
 	/**
 	 * Screen 8 (P1 overview) when telegrams arrive, screen 9 (P1 cable diagnosis) otherwise. Sizes follow the
 	 * readable 1-bit layout of the generic e-ink GUI: a main value with its unit, at most three short tiles, and the
-	 * supply indicator (P1 / accu) on the right of the footer. Shown on the e-ink screen only with a generic library
+	 * battery icon in the header: the bolt while the meter gives power, as on USB (user, 23-12-2026: only that matters). Shown on the e-ink screen only with a generic library
 	 * that has GenericESP32Firmware::DisplayStatus (build flag NFH_EINK_STATUS); logged in any case.
 	 */
 	void ShowP1Status(p1base_status_t status, const P1Data *data)
 	{
 		const char *reader = p1base_external_reader_requests() ? "aan" : "uit";
-		const char *charging = p1base_charging() == P1BASE_CHARGE_OFF ? "uit" : p1base_charging() == P1BASE_CHARGE_60MA ? "60mA" : "120mA";
 		std::string bigLabel, bigValue, bigUnit;
 		std::vector<std::pair<std::string, std::string>> tiles;
 
@@ -151,11 +150,7 @@ namespace
 			{
 				bigValue = "-";
 			}
-			// DSMR 2/3 shows in the DSMR tile, a sagging supply in the charging tile. A DSMR 2/3 meter cannot charge
-			// the cell: on battery, ask for USB there.
-			if (status == P1BASE_DSMR23 && strcmp(p1base_supply_text(), "USB") != 0)
-				charging = "USB!";
-			tiles = {{"DSMR", DsmrVersion(data->dsmrVersion)}, {"lezer", reader}, {"laden", charging}};
+			tiles = {{"DSMR", DsmrVersion(data->dsmrVersion)}, {"lezer", reader}};
 		}
 		else
 		{
@@ -163,11 +158,11 @@ namespace
 			bigLabel = p1base_status_text(status);
 			bigValue = Decimal(p1base_meter_voltage(), 1);
 			bigUnit = "V";
-			tiles = {{"lezer", reader}, {"laden", charging}};
+			tiles = {{"lezer", reader}};
 		}
 
-		ESP_LOGI("P1", "screen: %s %s %s; tiles: %s=%s %s=%s; supply: %s", bigLabel.c_str(), bigValue.c_str(), bigUnit.c_str(),
-				 tiles[0].first.c_str(), tiles[0].second.c_str(), tiles[1].first.c_str(), tiles[1].second.c_str(), p1base_supply_text());
+		ESP_LOGI("P1", "screen: %s %s %s; %u tiles; supply: %s", bigLabel.c_str(), bigValue.c_str(), bigUnit.c_str(),
+				 static_cast<unsigned>(tiles.size()), p1base_supply_text());
 #ifdef NFH_EINK_STATUS
 		Screen::Status screen;
 		screen.device = "P1";
@@ -175,7 +170,8 @@ namespace
 		screen.bigValue = bigValue;
 		screen.bigUnit = bigUnit;
 		screen.tiles = tiles;
-		screen.footerRight = p1base_supply_text();
+		if (p1base_meter_can_charge())
+			screen.battery = 5; // bolt: power from outside; otherwise the generic firmware chooses (bars, USB, BatteryBASE)
 		GenericESP32Firmware::DisplayStatus(screen);
 #endif
 	}
@@ -217,11 +213,7 @@ void readP1Task(void *taskInfo)
 
 	uint16_t e_meter_interval__s = 10;			// 10 [s]
 	uint16_t g_meter_interval__s = 1 * 60 * 60; // 1 [h] * 60 [min/h] * 60 [s/min]
-#ifdef CONFIG_NFH_STRESS_TEST
-	uint16_t parse_interval__s = static_cast<int>(Scheduler::Interval::MINUTES_2);
-#else
-	uint16_t parse_interval__s = static_cast<int>(Scheduler::Interval::MINUTES_10);
-#endif
+	uint16_t parse_interval__s = static_cast<uint16_t>(Scheduler::ShortestInterval()); // 5 or 15 min: see main.cpp
 
 	P1Data result = p1Read();
 
@@ -283,7 +275,7 @@ void readP1Task(void *taskInfo)
 		// for smart meters with version DSMR 2 and 3, no timestamps are available for the electricity meter readings;
 		// also, if for some reason, timestamp parsing for DSMR4 and up is not going ok, then upload with device timestamps (second best for accuracy)
 		// so, make the Measurement use the device timestamp by NOT specifying a timestamp: the scheduled time of the round
-		// (RTC, whole 10 minutes), as every NeedForHeat device does for what it measures itself; not the exact second
+		// (RTC, whole minutes), as every NeedForHeat device does for what it measures itself; not the exact second
 		Measurements::Measurement e_use_lo_cum__kWh("e_use_lo_cum__kWh", result.e_use_lo_cum__kWh);
 		Measurements::Measurement e_use_hi_cum__kWh("e_use_hi_cum__kWh", result.e_use_hi_cum__kWh);
 		Measurements::Measurement e_ret_lo_cum__kWh("e_ret_lo_cum__kWh", result.e_ret_lo_cum__kWh);
