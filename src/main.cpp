@@ -68,6 +68,11 @@ extern "C" void app_main(void)
 	// heartbeat, timesync and optionally presence detection and OTA updates.
 	GenericTasks::AddTasksToScheduler();
 
+#ifdef NFH_BOARD_P1BASE_V3
+	// Header of the provisioning screen; without it that screen never shows "Uit / Zet aan" when switched off.
+	GenericESP32Firmware::SetShortName("P1-lezer"); // as in needforheat-manuals short_names.json
+#endif
+
 	GenericESP32Firmware::Initialize(DEVICE_TYPE_NAME);
 
 #ifdef NFH_BOARD_P1BASE_V3
