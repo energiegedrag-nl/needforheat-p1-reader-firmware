@@ -104,15 +104,16 @@ Prepared, but not yet tested on hardware:
   |---|---|---|---|
   | 4.6–5.5 V | yes | `ok` | DSMR 4 or 5 |
   | 4.6–5.5 V | no | `geen data` | the meter does not send: request not reaching it, cable in the wrong socket, or a meter that releases its data line |
-  | < 0.5 V | yes | `DSMR 2/3: USB nodig` | DSMR 2/3 meter without P1 supply: power the CoreInk from USB |
-  | < 0.5 V | no | `geen meter` | no meter, crossed cable, or the cable is in the wrong socket |
-  | 0.5–4.5 V | – | `meter 5 V te laag` | bad contact or a very weak supply |
+  | < 3.0 V | yes | `DSMR 2/3: USB nodig` | DSMR 2/3 meter without P1 supply: power the CoreInk from USB |
+  | < 3.0 V | no | `geen meter` | no meter, crossed cable, or the cable is in the wrong socket |
+  | 3.0–4.5 V | – | `meter 5 V te laag` | bad contact or a very weak supply |
   | 4.5–4.6 V | – | `P1 overbelast` | P1 supply overloaded: charging stepped down |
 
   With no cable in the meter socket and the CoreInk on, the data line is pulled high on the BASE: its LED1 lights steadily and the UART sees a break. On a DSMR 2/3 meter with the CoreInk off, an existing reader's request reaches the meter only passively (about 3.5 V with a weak reader); the active request path needs the CoreInk on.
-* **Screens.** Screen 8 (P1 overview): main value `stroom` in kW (delivered minus returned, OBIS 1-0:1.7.0 and 1-0:2.7.0), tiles `DSMR` and `2e lezer` (`ja` while the existing reader requests data). Screen 9 (P1 cable diagnosis): the status text as label, the meter's 5 V as main value, tile `lezer`. The battery icon in the header shows the bolt while the meter gives power (charging, or the cell is full), as on USB; otherwise bars.
+* **Screens.** Screen 8 (P1 overview): main value `stroom` in kW (delivered minus returned, OBIS 1-0:1.7.0 and 1-0:2.7.0), tiles `DSMR` and `2e lezer` (`ja` while the existing reader requests data). Screen 9 (P1 cable diagnosis): the status text as label, the meter's 5 V as main value, tile `2e lezer`. The battery icon in the header shows the bolt while the meter gives power (charging, or the cell is full), as on USB; otherwise bars.
 * **Buttons and buzzer.** Set up by the generic firmware (no `CONFIG_NFH_CUSTOM_GPIO` in this environment). Before pairing, holding the power button for 10 s switches the module off, with a long beep, and the screen shows a link to the manual and the app with `Uit` / `Zet aan` instead of the pairing code; once paired the buttons open the menu, which has `Uitzetten`.
 * **HAT conflict.** A HAT on the CoreInk's top header shares G25, G26 and G36 with the P1-BASE: do not use both.
+* **Waiting for the meter.** Power on the P1 cable cannot switch a CoreInk on. So when the meter disappears, and after a start by hand without a meter, the CoreInk stays on for 10 minutes and looks at the cable every 2 seconds: it reads the meter within seconds after there is power. Once each time, to spare the battery. A DSMR 2/3 meter gives no power, so it is read in the next round.
 * **USB detection.** The CoreInk cannot sense USB, but it cannot switch itself off on USB either (the scheduler then waits instead). So when the CoreInk is still on at a read, at least 60 s after the previous read in the same boot, it is on USB: P1 charging is limited to 60 mA and the supply indicator shows `USB`. The charge window ends 70 s before the next read so that the scheduler always tries to power off. Unplugging USB lets the next power-off succeed and clears the flag. A very long upload after a read can give a false `USB` until the next power-off; the only effect is 60 mA instead of 120 mA.
 * **Later:** the charging logic belongs in a power manager in the generic library, together with the BatteryBASE.
 
