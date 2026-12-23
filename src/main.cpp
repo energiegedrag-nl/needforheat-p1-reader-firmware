@@ -4,7 +4,7 @@
 #include <scheduler.hpp>
 #include <p1.hpp>
 #include <p1base_v3.h>
-#ifdef M5STACK_COREINK
+#ifdef NFH_BOARD_P1BASE_V3
 #include <specific_m5coreink/battery_voltage.hpp>
 #endif
 #include <util/buttons.hpp>
@@ -23,32 +23,17 @@ constexpr const gpio_num_t LED_WIFI_RESET = GPIO_NUM_14;
 constexpr const char *P1_TASK_NAME = "uart_read_p1";
 
 #ifndef CONFIG_NFH_STRESS_TEST
-// On the quarters of an hour, for the dynamic tariffs per quarter: every 15 minutes on battery, every 5 minutes with power
-// from outside (the meter or USB). The CoreInk starts again for each round, so it follows a change of power in the next.
-
 /**
- * The generic tasks on the quarters too: at their own 10 minutes they would wake the CoreInk in between. Before
- * Initialize(), which compares the intervals with those last reported to the server.
+ * On the quarters of an hour, for the dynamic tariffs per quarter: the meter every 15 minutes on battery and every
+ * 5 minutes with power from outside (the meter or USB). The generic tasks every 15 minutes: at their own 10 minutes they
+ * would wake the CoreInk in between. Uploads: NFH_POWER_UPLOAD_INTERVAL_S in platformio.ini.
  */
-static void SetGenericIntervals()
+static void SetIntervals()
 {
+	Scheduler::SetIntervalWithPower(P1_TASK_NAME, Scheduler::Interval::MINUTES_5);
 	for (const char *name : {"Heartbeat task", "Battery voltage task"})
 		if (Scheduler::Task *task = Scheduler::GetTask(name))
 			task->interval_s = Scheduler::Interval::MINUTES_15;
-}
-
-/** After Initialize(), which reads the battery and whether the meter charged it last time. */
-static void ReadMoreOftenWithPower()
-{
-#ifdef M5STACK_COREINK
-	BatteryMonitor::Reading battery;
-	const bool power = !M5CoreInkSpecific::GetBatteryReading(battery) || battery.usb;
-#else
-	const bool power = true; // always on USB power
-#endif
-	Scheduler::Task *task = Scheduler::GetTask(P1_TASK_NAME);
-	if (task != nullptr && power)
-		task->interval_s = Scheduler::Interval::MINUTES_5;
 }
 #endif
 
@@ -97,14 +82,14 @@ extern "C" void app_main(void)
 #ifdef CONFIG_NFH_STRESS_TEST
 	Scheduler::AddTask(readP1Task, P1_TASK_NAME, 16384, NULL, 10, Scheduler::Interval::MINUTES_2);
 #else
-	Scheduler::AddTask(readP1Task, P1_TASK_NAME, 16384, NULL, 10, Scheduler::Interval::MINUTES_15); // with power: see ReadMoreOftenWithPower()
+	Scheduler::AddTask(readP1Task, P1_TASK_NAME, 16384, NULL, 10, Scheduler::Interval::MINUTES_15); // with power: see SetIntervals()
 #endif
 
 	// Add the generic tasks to the scheduler,
 	// heartbeat, timesync and optionally presence detection and OTA updates.
 	GenericTasks::AddTasksToScheduler();
 #ifndef CONFIG_NFH_STRESS_TEST
-	SetGenericIntervals();
+	SetIntervals();
 #endif
 
 #ifdef NFH_BOARD_P1BASE_V3
@@ -115,9 +100,6 @@ extern "C" void app_main(void)
 #endif
 
 	GenericESP32Firmware::Initialize(DEVICE_TYPE_NAME);
-#ifndef CONFIG_NFH_STRESS_TEST
-	ReadMoreOftenWithPower();
-#endif
 
 #ifdef NFH_BOARD_P1BASE_V3
 	// The generic firmware set up I2C for the CoreInk's RTC: now detect a BatteryBASE and dim the P1-BASE LEDs.

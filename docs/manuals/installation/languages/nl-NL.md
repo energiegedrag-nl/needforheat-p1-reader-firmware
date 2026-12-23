@@ -113,7 +113,7 @@ Staat er een melding in plaats van de metingen, zoals **geen meter** of **geen d
 
 ## 7. Daarna
 
-- De module is tussen de metingen meestal uit: het scherm blijft de laatste meting tonen. Geeft uw meter of de USB-adapter stroom, dan meet hij elke 5 minuten en verstuurt hij elke meting meteen. Werkt hij op zijn batterij, dan meet hij elk kwartier en verstuurt hij de metingen om de 3 uur, in één keer. In de app ziet u wat voor uw module geldt.
+- De module is tussen de metingen meestal uit: het scherm blijft de laatste meting tonen. Geeft uw meter of de USB-adapter stroom, dan meet hij elke 5 minuten en verstuurt hij de metingen elk kwartier. Werkt hij op zijn batterij, dan meet hij elk kwartier en verstuurt hij de metingen om de 3 uur, in één keer. In de app ziet u wat voor uw module geldt.
 - **Het menu** opent u door aan het wieltje te draaien. Staat de module uit, druk dan eerst kort op de aan/uit-knop: hij gaat aan en opent het menu.
 - Uw andere apparaat in de onderste aansluiting blijft gegevens krijgen, ook als de module uit staat.
 
