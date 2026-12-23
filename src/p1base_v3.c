@@ -18,7 +18,9 @@ static const char *TAG = "P1-BASE";
 #define CELL_DIVIDER (25.1f / 5.1f)
 #define EXTREQ_THRESHOLD_MV 1500
 
-#define V_ABSENT 0.5f   // below this the meter does not supply at all (DSMR 2/3, not connected)
+// Below this the meter does not supply at all (DSMR 2/3, not connected). Not 0.5 V: while the CoreInk is on, the reverse
+// leakage of the P1-BASE's supply diode lifts the open input (1.68 MOhm to ground), 0.51 V on 23-12-2026, more when warm.
+#define V_ABSENT 3.0f
 #define V_PRESENT 4.5f  // below this (and above V_ABSENT) the meter supply is unusable
 #define V_SAGGING 4.6f  // P1 supply overloaded: back off
 #define V_START 4.75f   // enough headroom to start charging
@@ -165,6 +167,11 @@ float p1base_meter_voltage(void)
 float p1base_cell_voltage(void)
 {
     return read_mv(ADC_CELL) / 1000.0f * CELL_DIVIDER;
+}
+
+bool p1base_meter_power(void)
+{
+    return p1base_meter_voltage() >= V_PRESENT;
 }
 
 bool p1base_external_reader_requests(void)

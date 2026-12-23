@@ -41,7 +41,7 @@ typedef enum
     P1BASE_NO_DATA,          // meter 5 V present, no telegrams: request not reaching the meter, or wrong socket
     P1BASE_DSMR23,           // no meter 5 V, but telegrams: DSMR 2/3 meter (no P1 supply), needs mains power
     P1BASE_NO_METER,         // no meter 5 V and no telegrams: no meter, crossed cable, or wrong socket
-    P1BASE_METER_VOLTAGE_LOW, // meter 5 V between 0.5 V and 4.5 V: bad contact or a very weak supply
+    P1BASE_METER_VOLTAGE_LOW, // meter 5 V between 3.0 V and 4.5 V: bad contact or a very weak supply
     P1BASE_SUPPLY_SAGGING    // meter 5 V below 4.6 V: P1 supply overloaded, charging stepped down
 } p1base_status_t;
 
@@ -66,6 +66,9 @@ void p1base_init_i2c(void);
 
 /** Meter 5 V in volts, measured on G36. */
 float p1base_meter_voltage(void);
+
+/** There is power on the P1 cable now (DSMR 4 and later). */
+bool p1base_meter_power(void);
 
 /** CoreInk cell voltage in volts, measured on G35. */
 float p1base_cell_voltage(void);
