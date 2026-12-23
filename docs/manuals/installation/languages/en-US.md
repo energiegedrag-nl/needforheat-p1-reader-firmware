@@ -61,9 +61,9 @@ _Another example (Kaifa MA304), with the flap open._
 
 _The short cable in the upper socket: on the side of the top of the screen._
 
-![Module below the smart meter](../assets/p1-base-in-meter-placeholder.jpg)
+![Module below the smart meter](../assets/module-in-meter.jpg)
 
-_This is how the module hangs below the meter: the short cable from the P1 port in the upper socket. (Provisional photo, still without the module with the screen.)_
+_This is how the module hangs below the meter: the short cable in the upper socket, and in the lower one the cable of another device, if you have one._
 
 ![Green light next to the upper socket](../assets/cable-in-meter.jpg)
 
@@ -80,6 +80,10 @@ The module is delivered switched off. The screen shows **Info? Scan!**, with **U
 _The module is switched off and has not been paired yet._
 
 Briefly press the **power button on the side** (not the dial). The screen refreshes and shows another QR code, the pairing code, with **Scan met app** and **Aan** (on) at the bottom.
+
+![Module switched on, waiting for the app](../assets/device-on.jpg)
+
+_The module is on and waits for the app. Your screen shows the pairing code in the middle; it is made unreadable here._
 
 This is how the screen shows whether the module is off or on:
 

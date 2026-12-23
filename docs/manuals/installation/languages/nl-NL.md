@@ -61,9 +61,9 @@ _Een ander voorbeeld (Kaifa MA304), met het klepje open._
 
 _De korte kabel in de bovenste aansluiting: de kant waar de bovenkant van het scherm zit._
 
-![Module onder de slimme meter](../assets/p1-base-in-meter-placeholder.jpg)
+![Module onder de slimme meter](../assets/module-in-meter.jpg)
 
-_Zo hangt de module onder de meter: de korte kabel van de P1-poort in de bovenste aansluiting. (Voorlopige foto, nog zonder de module met scherm.)_
+_Zo hangt de module onder de meter: de korte kabel in de bovenste aansluiting, en in de onderste de kabel van een ander apparaat, als u dat heeft._
 
 ![Groen lampje naast de bovenste aansluiting](../assets/cable-in-meter.jpg)
 
@@ -80,6 +80,10 @@ De module wordt uitgeschakeld geleverd. Het scherm toont dan **Info? Scan!**, me
 _De module staat uit en is nog niet gekoppeld._
 
 Druk kort op de **aan-knop aan de zijkant** (niet op het wieltje). Het scherm ververst en toont een andere QR-code, de koppelcode, met onderaan **Scan met app** en **Aan**.
+
+![Module die aan staat en wacht op de app](../assets/device-on.jpg)
+
+_De module staat aan en wacht op de app. Op uw scherm staat in het midden de koppelcode; die is hier onleesbaar gemaakt._
 
 Zo ziet u op het scherm of de module uit of aan staat:
 
