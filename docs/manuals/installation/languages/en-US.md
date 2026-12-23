@@ -72,7 +72,7 @@ Scan the pairing code on the screen **in the NeedForHeat app** (not with your ph
 
 The module has a rechargeable battery of its own. Whether it stays charged by itself depends on your smart meter. After the first measurement, look at the boxes **DSMR** (the version of your meter) and **laden** (charging) on the screen:
 
-- **60mA** or **120mA**: your meter charges the module through the P1 port. Nothing to do.
+- **aan** (on): your meter charges the module through the P1 port. Nothing to do.
 - **uit** (off), with **DSMR 5**: the battery is full. Nothing to do.
 - **uit** (off), with **DSMR 4**: your meter gives too little power to charge. With a battery holder (BatteryBASE) the module runs a few weeks on the batteries; the screen asks for new ones in time. Without a battery holder: use the USB adapter.
 - **USB!**: your meter is older and gives no power. Use the USB adapter.

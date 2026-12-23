@@ -72,7 +72,7 @@ Scan de koppelcode op het scherm **in de NeedForHeat-app** (niet met de camera v
 
 De module heeft een eigen oplaadbare batterij. Of die vanzelf vol blijft, hangt af van uw slimme meter. Kijk na de eerste meting op het scherm naar de vakjes **DSMR** (de versie van uw meter) en **laden**:
 
-- **60mA** of **120mA**: uw meter laadt de module op via de P1-poort. U hoeft niets te doen.
+- **aan**: uw meter laadt de module op via de P1-poort. U hoeft niets te doen.
 - **uit**, met **DSMR 5**: de batterij is vol. U hoeft niets te doen.
 - **uit**, met **DSMR 4**: uw meter levert te weinig stroom om op te laden. Met een batterijhouder (BatteryBASE) werkt de module een paar weken op de batterijen; het scherm vraagt op tijd om nieuwe. Zonder batterijhouder: gebruik de USB-adapter.
 - **USB!**: uw meter is ouder en levert geen stroom. Gebruik de USB-adapter.

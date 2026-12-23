@@ -20,7 +20,7 @@ Daarnaast de batterijspanning van de module, om te zien of hij genoeg stroom kri
 - **Vakjes eronder**:
   - **DSMR**: de versie van uw slimme meter;
   - **lezer**: **aan** als een ander apparaat in de onderste aansluiting op dat moment gegevens vraagt, anders **uit**;
-  - **laden**: of de meter de module oplaadt (**60mA** of **120mA**), niet (**uit**), of dat de module een USB-adapter nodig heeft (**USB!**); zie vraag 6.
+  - **laden**: of de meter de module oplaadt (**aan**), niet (**uit**), of dat de module een USB-adapter nodig heeft (**USB!**); zie vraag 6.
 - **Onderaan**: links een wolkje met vinkje en de tijd waarop de laatste metingen zijn verstuurd. Een doorgestreept wolkje met *N metingen* betekent dat die metingen nog niet verstuurd zijn; de module bewaart ze en verstuurt ze later. Rechts waar de module op dat moment stroom vandaan haalt: **P1** (de meter), **accu** (zijn eigen batterij) of **USB**.
 
 Het scherm ververst bij elke meting, dus de getallen zijn hooguit 10 minuten oud.
@@ -56,7 +56,7 @@ Brandt het bovenste lampje continu terwijl de module aan staat, dan zit er waars
 
 De module heeft een eigen oplaadbare batterij. Hoe die geladen wordt, hangt af van uw slimme meter (zie **DSMR** op het scherm):
 
-- **DSMR 5** (de meeste meters vanaf ongeveer 2016): de meter laadt de module op via de P1-poort. Bij **laden** staat **60mA** of **120mA** zolang hij laadt, en **uit** als de batterij vol is. Om op te laden blijft de module na een meting een paar minuten aan.
+- **DSMR 5** (de meeste meters vanaf ongeveer 2016): de meter laadt de module op via de P1-poort. Bij **laden** staat **aan** zolang hij laadt, en **uit** als de batterij vol is. Om op te laden blijft de module na een meting een paar minuten aan.
 - **DSMR 4**: de meter levert te weinig stroom om op te laden. Met een batterijhouder (BatteryBASE) werkt de module een paar weken op de AAA-batterijen; daarna, of zonder batterijhouder, is de USB-adapter nodig.
 - **DSMR 2 of 3**: de meter levert geen stroom. Bij **laden** staat **USB!**: de module heeft de USB-adapter nodig.
 

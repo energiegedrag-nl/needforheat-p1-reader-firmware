@@ -134,7 +134,7 @@ namespace
 	void ShowP1Status(p1base_status_t status, const P1Data *data)
 	{
 		const char *reader = p1base_external_reader_requests() ? "aan" : "uit";
-		const char *charging = p1base_charging() == P1BASE_CHARGE_OFF ? "uit" : p1base_charging() == P1BASE_CHARGE_60MA ? "60mA" : "120mA";
+		const char *charging = p1base_charging() == P1BASE_CHARGE_OFF ? "uit" : "aan"; // the level is in p1_charge_set__A
 		std::string bigLabel, bigValue, bigUnit;
 		std::vector<std::pair<std::string, std::string>> tiles;
 
