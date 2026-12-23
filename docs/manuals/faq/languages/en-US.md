@@ -12,6 +12,8 @@ Besides that the battery voltage of the module, to see whether it gets enough po
 
 ## 2. What is on the screen?
 
+![Screen with the measurements](../assets/measurements.jpg)
+
 - **Top**: Wi-Fi, the day and time of the measurement on the screen, and the module's battery:
   - bars: the module runs on its battery; the more bars, the fuller;
   - a lightning bolt: the module gets power from the smart meter or the USB adapter, and the battery is being charged or is full;
@@ -20,13 +22,15 @@ Besides that the battery voltage of the module, to see whether it gets enough po
 - **Boxes below it**:
   - **DSMR**: the version of your smart meter;
   - **2e lezer** (second reader): **ja** (yes) when another device in the lower socket asks for data at that moment, otherwise **nee** (no). Without another device it always says **nee**;
-- **Bottom**: on the left a cloud with a check mark and the time the last measurements were sent. A crossed-out cloud with *N metingen* means those measurements have not been sent yet; the module keeps them and sends them later.
+- **Bottom**: a cloud with a check mark and **verstuurd** (sent): all measurements have been sent. If it shows a time, that is when measurements were last sent; the newer ones go along the next time. A crossed-out cloud with *N metingen* means those measurements have not been sent yet; the module keeps them and sends them later.
 
 The screen refreshes with every measurement, so the numbers are at most 15 minutes old.
 
 ## 3. The screen shows a message instead of the measurements
 
 Then the module reads no data from the meter. The screen shows **slimme meter** (smart meter), with what is wrong in large letters below it and what you can do at the bottom:
+
+![Screen with the message that the smart meter is not found](../assets/meter-not-found.jpg)
 
 - **niet gevonden** (not found): the module sees no meter. Is the short cable in the **upper** socket of the module and in the P1 port of the meter, both with a click? Use the cable from the box: another cable may be wired the other way round.
 - **stuurt niets** (sends nothing): the meter is connected but sends nothing. Unplug the cable at both ends for a moment and plug it in firmly again. Is the cable in the lower socket of the module? Then swap the cables: the cable to the meter belongs in the upper one.

@@ -12,6 +12,8 @@ Daarnaast de batterijspanning van de module, om te zien of hij genoeg stroom kri
 
 ## 2. Wat staat er op het scherm?
 
+![Scherm met de metingen](../assets/measurements.jpg)
+
 - **Bovenaan**: wifi, de dag en tijd van de meting op het scherm, en de batterij van de module:
   - balkjes: de module werkt op zijn batterij; hoe meer balkjes, hoe voller;
   - een bliksem: de module krijgt stroom van de slimme meter of van de USB-adapter, en de batterij wordt opgeladen of is vol;
@@ -20,13 +22,15 @@ Daarnaast de batterijspanning van de module, om te zien of hij genoeg stroom kri
 - **Vakjes eronder**:
   - **DSMR**: de versie van uw slimme meter;
   - **2e lezer**: **ja** als een ander apparaat in de onderste aansluiting op dat moment gegevens vraagt, anders **nee**. Heeft u geen ander apparaat, dan staat er dus altijd **nee**;
-- **Onderaan**: links een wolkje met vinkje en de tijd waarop de laatste metingen zijn verstuurd. Een doorgestreept wolkje met *N metingen* betekent dat die metingen nog niet verstuurd zijn; de module bewaart ze en verstuurt ze later.
+- **Onderaan**: een wolkje met vinkje en **verstuurd**: alle metingen zijn verstuurd. Staat er een tijd, dan is er toen voor het laatst verstuurd en gaan de nieuwere metingen met de volgende keer mee. Een doorgestreept wolkje met *N metingen* betekent dat die metingen nog niet verstuurd zijn; de module bewaart ze en verstuurt ze later.
 
 Het scherm ververst bij elke meting, dus de getallen zijn hooguit een kwartier oud.
 
 ## 3. Het scherm toont een melding in plaats van de metingen
 
 Dan leest de module geen gegevens uit de meter. Op het scherm staat **slimme meter**, met groot daaronder wat er mis is en onderaan wat u kunt doen:
+
+![Scherm met de melding dat de slimme meter niet gevonden is](../assets/meter-not-found.jpg)
 
 - **niet gevonden**: de module ziet geen meter. Zit de korte kabel in de **bovenste** aansluiting van de module en in de P1-poort van de meter, allebei met een klik? Gebruik de kabel uit de doos: een andere kabel kan verkeerd om bedraad zijn.
 - **stuurt niets**: de meter is aangesloten maar stuurt niets. Haal de kabel aan beide kanten even los en steek hem weer stevig in. Zit de kabel in de onderste aansluiting van de module? Wissel dan de kabels om: de kabel naar de meter hoort in de bovenste.

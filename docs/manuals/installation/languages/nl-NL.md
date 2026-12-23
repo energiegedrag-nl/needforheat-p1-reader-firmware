@@ -98,7 +98,11 @@ Scan de koppelcode op het scherm **in de NeedForHeat-app** (niet met de camera v
 
 - Zodra de app verbonden is, hoort u een piep. Het scherm toont dan **Koppelen** met dezelfde stappen als de app: Bluetooth, Server, Wifi en Eerste meting.
 - Kies een wifinetwerk op **2,4 GHz**. De meeste routers bieden dat naast 5 GHz. Netwerken met alleen WPA3 werken niet; WPA2/WPA3 gemengd wel.
-- Houd de app open tot die meldt dat de eerste meting binnen is. Daarna toont het scherm de metingen.
+- Houd de app open tot die meldt dat de eerste meting binnen is. Daarna toont het scherm de metingen:
+
+![Module die meet: het scherm toont het stroomverbruik](../assets/measurements.jpg)
+
+Wat alles op het scherm betekent, staat in de [veelgestelde vragen](../../../faq/), vraag 2.
 
 ## 6. Kijk of de module genoeg stroom krijgt
 
