@@ -94,8 +94,8 @@ Turn the dial on the side up or down: the menu opens. If nothing happens, the mo
 Between two measurements the module is mostly off, to save power. The e-ink screen keeps its last image, also without power: the module looks awake, also when it is not.
 
 - **The screen shows the measurements**: briefly press the **power button on the side**. The module switches on and opens the menu.
-- **The screen shows a QR code with *Info? Scan!***: the module has been switched off (question 10). Briefly press the power button.
-- **The screen shows a QR code with *Uit* and *Zet aan* at the bottom**: the module has not been paired yet and is off. Briefly press the power button and pair it with the app (see the installation manual).
+- **The screen shows a QR code with *Info? Scan!*, without *Uit* and *Zet aan***: the module has been switched off (question 10). Briefly press the power button.
+- **The screen shows *Info? Scan!* with *Uit* and *Zet aan* at the bottom**: the module has not been paired yet and is off. Briefly press the power button and pair it with the app (see the installation manual).
 - **The screen no longer changes**: hold the dial pressed for 10 seconds. After two beeps the module restarts and the screen is redrawn completely.
 
 If the module still does not respond, the battery is probably empty: connect the USB adapter (question 6). If that does not help, please contact us.

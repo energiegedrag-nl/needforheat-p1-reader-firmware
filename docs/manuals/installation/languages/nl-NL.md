@@ -49,15 +49,15 @@ Naast elke aansluiting zit een groen lampje. Het knippert als er gegevens over d
 
 ## 4. Zet de module aan
 
-De module wordt uitgeschakeld geleverd. Het scherm toont dan al een QR-code, met onderaan **Uit** en **Zet aan**: een e-inkscherm houdt het beeld vast zonder stroom.
+De module wordt uitgeschakeld geleverd. Het scherm toont dan **Info? Scan!**, met onderaan **Uit** en **Zet aan**: een e-inkscherm houdt het beeld vast zonder stroom. Die QR-code scant u met de camera van uw telefoon; hij leidt naar deze handleiding en de app.
 
-Druk kort op de **aan-knop aan de zijkant** (niet op het wieltje). Het scherm ververst: onderaan staat nu **Scan met app** en **Aan**.
+Druk kort op de **aan-knop aan de zijkant** (niet op het wieltje). Het scherm ververst en toont een andere QR-code, de koppelcode, met onderaan **Scan met app** en **Aan**.
 
 Koppel binnen 15 minuten (stap 5). Lukt dat niet, dan schakelt de module zichzelf weer uit en staat er **Uit** onderaan; druk dan opnieuw op de aan-knop.
 
 ## 5. Koppel de module met de app
 
-Scan in de NeedForHeat-app de QR-code op het scherm en volg de app.
+Scan de koppelcode op het scherm **in de NeedForHeat-app** (niet met de camera van uw telefoon) en volg de app.
 
 - Zodra de app verbonden is, hoort u een piep. Het scherm toont dan **Koppelen** met dezelfde stappen als de app: Bluetooth, Server, Wifi en Eerste meting.
 - Kies een wifinetwerk op **2,4 GHz**. De meeste routers bieden dat naast 5 GHz. Netwerken met alleen WPA3 werken niet; WPA2/WPA3 gemengd wel.
