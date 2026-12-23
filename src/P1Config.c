@@ -369,7 +369,7 @@ int p1StringToStruct(const char *p1String, P1Data *p1Struct) {
  */
 void printP1Data(P1Data *p1Struct) {
     ESP_LOGI("P1 Print", "meter_code__hex: %s", p1Struct->meter_code__hex);
-    ESP_LOGI("P1 Print", "dsmr_version__0: %.1f", p1Struct->dsmrVersion);
+    ESP_LOGI("P1 Print", "dsmr_version__cat: %.1f", p1Struct->dsmrVersion);
     if(getBaudrate__b_s_1() == 9600) {
         //dsmr2/3 smart meters
         ESP_LOGI("P1 Print", "DSMR2/3: no ELEC TIMESTAMP");

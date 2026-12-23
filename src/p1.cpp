@@ -212,7 +212,7 @@ void readP1Task(void *taskInfo)
 	Measurements::Measurement::AddFormatter("e_ret_lo_cum__kWh", "%.3f");
 	Measurements::Measurement::AddFormatter("e_ret_hi_cum__kWh", "%.3f");
 	Measurements::Measurement::AddFormatter("g_use_cum__m3", "%.3f");
-	Measurements::Measurement::AddFormatter("dsmr_version__0", "%.1f");
+	Measurements::Measurement::AddFormatter("dsmr_version__cat", "%.1f");
 	Measurements::Measurement::AddFormatter("meter_code__str", "%s");
 
 	uint16_t e_meter_interval__s = 10;			// 10 [s]
@@ -288,13 +288,13 @@ void readP1Task(void *taskInfo)
 		Measurements::Measurement e_use_hi_cum__kWh("e_use_hi_cum__kWh", result.e_use_hi_cum__kWh);
 		Measurements::Measurement e_ret_lo_cum__kWh("e_ret_lo_cum__kWh", result.e_ret_lo_cum__kWh);
 		Measurements::Measurement e_ret_hi_cum__kWh("e_ret_hi_cum__kWh", result.e_ret_hi_cum__kWh);
-		Measurements::Measurement dsmr_version__0("dsmr_version__0", result.dsmrVersion);
+		Measurements::Measurement dsmr_version__cat("dsmr_version__cat", result.dsmrVersion);
 
 		secureUploadQueue.AddMeasurement(e_use_lo_cum__kWh);
 		secureUploadQueue.AddMeasurement(e_use_hi_cum__kWh);
 		secureUploadQueue.AddMeasurement(e_ret_lo_cum__kWh);
 		secureUploadQueue.AddMeasurement(e_ret_hi_cum__kWh);
-		secureUploadQueue.AddMeasurement(dsmr_version__0);
+		secureUploadQueue.AddMeasurement(dsmr_version__cat);
 
 		if (!meter_code.empty())
 		{
@@ -310,13 +310,13 @@ void readP1Task(void *taskInfo)
 		Measurements::Measurement e_use_hi_cum__kWh("e_use_hi_cum__kWh", result.e_use_hi_cum__kWh, e_time_t);
 		Measurements::Measurement e_ret_lo_cum__kWh("e_ret_lo_cum__kWh", result.e_ret_lo_cum__kWh, e_time_t);
 		Measurements::Measurement e_ret_hi_cum__kWh("e_ret_hi_cum__kWh", result.e_ret_hi_cum__kWh, e_time_t);
-		Measurements::Measurement dsmr_version__0("dsmr_version__0", result.dsmrVersion, e_time_t);
+		Measurements::Measurement dsmr_version__cat("dsmr_version__cat", result.dsmrVersion, e_time_t);
 
 		secureUploadQueue.AddMeasurement(e_use_lo_cum__kWh);
 		secureUploadQueue.AddMeasurement(e_use_hi_cum__kWh);
 		secureUploadQueue.AddMeasurement(e_ret_lo_cum__kWh);
 		secureUploadQueue.AddMeasurement(e_ret_hi_cum__kWh);
-		secureUploadQueue.AddMeasurement(dsmr_version__0);
+		secureUploadQueue.AddMeasurement(dsmr_version__cat);
 		if (!meter_code.empty())
 		{
 			Measurements::Measurement meter_code__str("meter_code__str", meter_code.c_str(), e_time_t);
