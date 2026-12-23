@@ -14,14 +14,13 @@ Besides that the battery voltage of the module, to see whether it gets enough po
 
 - **Top**: Wi-Fi, the day and time of the measurement on the screen, and the module's battery:
   - bars: the module runs on its battery; the more bars, the fuller;
-  - a lightning bolt: the module is on USB power;
+  - a lightning bolt: the module gets power from the smart meter or the USB adapter, and the battery is being charged or is full;
   - a plus: the battery holder (BatteryBASE) charges the battery from its AAA batteries.
 - **Middle**: **stroom** (electricity) in kW: what you take from the grid at that moment. A number with a minus means you return electricity, for example with solar panels.
 - **Boxes below it**:
   - **DSMR**: the version of your smart meter;
   - **lezer** (reader): **aan** (on) when another device in the lower socket asks for data at that moment, otherwise **uit** (off);
-  - **laden** (charging): whether the meter charges the module (**aan**, on), not (**uit**), or whether the module needs a USB adapter (**USB!**); see question 6.
-- **Bottom**: on the left a cloud with a check mark and the time the last measurements were sent. A crossed-out cloud with *N metingen* means those measurements have not been sent yet; the module keeps them and sends them later. On the right where the module gets its power from at that moment: **P1** (the meter), **accu** (its own battery) or **USB**.
+- **Bottom**: on the left a cloud with a check mark and the time the last measurements were sent. A crossed-out cloud with *N metingen* means those measurements have not been sent yet; the module keeps them and sends them later.
 
 The screen refreshes with every measurement, so the numbers are at most 10 minutes old.
 
@@ -56,9 +55,9 @@ If the upper light stays on while the module is on, there is probably no cable i
 
 The module has a rechargeable battery of its own. How it is charged depends on your smart meter (see **DSMR** on the screen):
 
-- **DSMR 5** (most meters from about 2016): the meter charges the module through the P1 port. **laden** shows **aan** (on) while it charges, and **uit** when the battery is full. To charge, the module stays on for a few minutes after a measurement.
+- **DSMR 5** (most meters from about 2016): the meter charges the module through the P1 port. The battery icon at the top right then shows a lightning bolt. To charge, the module stays on for a few minutes after a measurement.
 - **DSMR 4**: the meter gives too little power to charge. With a battery holder (BatteryBASE) the module runs a few weeks on the AAA batteries; after that, or without a battery holder, the USB adapter is needed.
-- **DSMR 2 or 3**: the meter gives no power. **laden** shows **USB!**: the module needs the USB adapter.
+- **DSMR 2 or 3**: the meter gives no power. The module needs the USB adapter, or a battery holder (BatteryBASE).
 
 With the USB adapter in a socket the module works with any meter. In the menu under **Batterij** you see how full the battery is and how long it will last.
 

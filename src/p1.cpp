@@ -128,13 +128,12 @@ namespace
 	/**
 	 * Screen 8 (P1 overview) when telegrams arrive, screen 9 (P1 cable diagnosis) otherwise. Sizes follow the
 	 * readable 1-bit layout of the generic e-ink GUI: a main value with its unit, at most three short tiles, and the
-	 * supply indicator (P1 / accu) on the right of the footer. Shown on the e-ink screen only with a generic library
+	 * battery icon in the header: the bolt while the meter gives power, as on USB (user, 23-12-2026: only that matters). Shown on the e-ink screen only with a generic library
 	 * that has GenericESP32Firmware::DisplayStatus (build flag NFH_EINK_STATUS); logged in any case.
 	 */
 	void ShowP1Status(p1base_status_t status, const P1Data *data)
 	{
 		const char *reader = p1base_external_reader_requests() ? "aan" : "uit";
-		const char *charging = p1base_charging() == P1BASE_CHARGE_OFF ? "uit" : "aan"; // the level is in p1_charge_set__A
 		std::string bigLabel, bigValue, bigUnit;
 		std::vector<std::pair<std::string, std::string>> tiles;
 
@@ -151,11 +150,7 @@ namespace
 			{
 				bigValue = "-";
 			}
-			// DSMR 2/3 shows in the DSMR tile, a sagging supply in the charging tile. A DSMR 2/3 meter cannot charge
-			// the cell: on battery, ask for USB there.
-			if (status == P1BASE_DSMR23 && strcmp(p1base_supply_text(), "USB") != 0)
-				charging = "USB!";
-			tiles = {{"DSMR", DsmrVersion(data->dsmrVersion)}, {"lezer", reader}, {"laden", charging}};
+			tiles = {{"DSMR", DsmrVersion(data->dsmrVersion)}, {"lezer", reader}};
 		}
 		else
 		{
@@ -163,11 +158,11 @@ namespace
 			bigLabel = p1base_status_text(status);
 			bigValue = Decimal(p1base_meter_voltage(), 1);
 			bigUnit = "V";
-			tiles = {{"lezer", reader}, {"laden", charging}};
+			tiles = {{"lezer", reader}};
 		}
 
-		ESP_LOGI("P1", "screen: %s %s %s; tiles: %s=%s %s=%s; supply: %s", bigLabel.c_str(), bigValue.c_str(), bigUnit.c_str(),
-				 tiles[0].first.c_str(), tiles[0].second.c_str(), tiles[1].first.c_str(), tiles[1].second.c_str(), p1base_supply_text());
+		ESP_LOGI("P1", "screen: %s %s %s; %u tiles; supply: %s", bigLabel.c_str(), bigValue.c_str(), bigUnit.c_str(),
+				 static_cast<unsigned>(tiles.size()), p1base_supply_text());
 #ifdef NFH_EINK_STATUS
 		Screen::Status screen;
 		screen.device = "P1";
@@ -175,7 +170,8 @@ namespace
 		screen.bigValue = bigValue;
 		screen.bigUnit = bigUnit;
 		screen.tiles = tiles;
-		screen.footerRight = p1base_supply_text();
+		if (p1base_meter_can_charge())
+			screen.battery = 5; // bolt: power from outside; otherwise the generic firmware chooses (bars, USB, BatteryBASE)
 		GenericESP32Firmware::DisplayStatus(screen);
 #endif
 	}
