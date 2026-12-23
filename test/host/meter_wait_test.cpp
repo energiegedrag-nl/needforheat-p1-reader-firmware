@@ -22,7 +22,8 @@ int main()
 
 	Check(Decide({t, 0, true, true, false, true}, until) == Action::NONE && until == 0, "the meter answers");
 	Check(Decide({t, t - 50, true, true, false, true}, until) == Action::NONE && until == 0, "the meter answers again: forget the wait");
-	Check(Decide({t, 0, true, true, false, false}, until) == Action::NONE, "DSMR 2/3: answers without power");
+	Check(Decide({t, 0, true, true, false, false}, until) == Action::NONE && until == ANSWERED_NO_POWER, "DSMR 2/3: answers without power");
+	Check(Decide({t, ANSWERED_NO_POWER, true, false, false, false}, until) == Action::WAIT && until == t + WAIT_S, "a DSMR 2/3 meter disappeared");
 
 	Check(Decide({t, 0, true, false, false, false}, until) == Action::WAIT && until == t + WAIT_S, "the meter disappeared");
 	const int64_t stored = until;
@@ -32,7 +33,11 @@ int main()
 	Check(Decide({t + 900, stored, true, false, true, false}, until) == Action::WAIT && until == t + 900 + WAIT_S, "a start by hand waits again");
 	Check(Decide({t + 900, stored, true, false, false, true}, until) == Action::NONE, "power but no data: rounds as usual");
 
-	Check(Decide({t, 0, false, false, true, false}, until) == Action::NONE, "menu only, DSMR 2/3 answered last time");
+	Check(Decide({t, ANSWERED_NO_POWER, false, false, true, false}, until) == Action::NONE, "menu only, DSMR 2/3 answered last time");
+	// 23-12-2026, v2.0.0-rc.9: flashed on the desk, so the start opened the menu and read nothing; it then switched off.
+	Check(Decide({t, UNKNOWN, false, false, true, false}, until) == Action::WAIT && until == t + WAIT_S, "first start after flashing, on the desk: wait");
+	Check(Decide({t, UNKNOWN, false, false, true, true}, until) == Action::READ_NOW, "first start after flashing, on the meter: read");
+	Check(Decide({t, 0, false, false, true, false}, until) == Action::WAIT && until == t + WAIT_S, "button, meter gone since the last round: wait");
 	Check(Decide({t, 0, false, false, true, true}, until) == Action::NONE, "menu only, meter answered last time");
 	Check(Decide({t + 900, stored, false, false, true, true}, until) == Action::READ_NOW, "button after plugging in: read now");
 	Check(Decide({t + 900, stored, false, false, true, false}, until) == Action::WAIT, "button before plugging in: wait");

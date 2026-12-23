@@ -107,6 +107,10 @@ extern "C" void app_main(void)
 	Scheduler::SetBeforePowerOff(P1ChargeWindow); // after the round and its upload: wait for a meter, or charge from it
 #endif
 
+#ifdef NFH_BOARD_P1BASE_V3
+	P1ReadAtStart();
+#endif
+
 	// Start the scheduler.
 	Scheduler::Start();
 }

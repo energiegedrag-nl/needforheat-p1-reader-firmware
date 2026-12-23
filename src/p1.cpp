@@ -19,8 +19,10 @@
 #include <secure_upload.hpp>
 #include <measurements.hpp>
 #include <util/nvs.hpp>
+#include <util/round_trace.hpp>
 #include <util/error.hpp>
 #ifdef NFH_BOARD_P1BASE_V3
+#include <device_menu.hpp>
 #include <esp_system.h>
 #include <meter_wait.hpp>
 #include <specific_m5coreink/battery_voltage.hpp>
@@ -340,31 +342,56 @@ void readP1Task(void *taskInfo)
 }
 
 #ifdef NFH_BOARD_P1BASE_V3
+static constexpr const char *NVS_WAIT_UNTIL = "p1_wait_until";
+
+/** What is stored about the last wait for a meter (see MeterWait). */
+static int64_t StoredWait()
+{
+	uint32_t stored = 0;
+	return NVS::Get("nfh_storage", NVS_WAIT_UNTIL, stored) == ESP_OK ? static_cast<int64_t>(stored) : MeterWait::UNKNOWN;
+}
+
+/** The power button, plugging in USB, a reset or flashing: such a start opens the menu instead of reading the meter. */
+static bool StartedByHand()
+{
+	return esp_reset_reason() == ESP_RST_POWERON && !rtc_woken_by_alarm();
+}
+
+void P1ReadAtStart()
+{
+	const int64_t stored = StoredWait();
+	const bool meterWasGone = stored == MeterWait::UNKNOWN || stored > MeterWait::ANSWERED_NO_POWER;
+	// Switched off on purpose or with an empty battery, for example to send it to a participant: perhaps weeks ago.
+	const bool wasSwitchedOff = RoundTrace::Previous() == RoundTrace::SwitchedOff;
+	if (!StartedByHand() || !(meterWasGone || wasSwitchedOff) || !p1base_meter_power())
+		return;
+	ESP_LOGI("P1", "started by hand on the meter after a time without: reading it now instead of the menu");
+	DeviceMenu::Close();
+	Scheduler::RequestRunNow();
+}
+
 /**
  * Without a meter: stay on for 10 minutes and read it as soon as there is power on the P1 cable (see MeterWait). A DSMR 2/3
  * meter gives no power: that one is read in the next round. Returns true when a round has to start now.
  */
 static bool WaitForMeter(time_t nextRound)
 {
-	constexpr const char *NVS_WAIT_UNTIL = "p1_wait_until";
 	constexpr uint32_t STEP_MS = 2000;
 	static bool newStart = true;
 
-	uint32_t stored = 0;
-	if (NVS::Get("nfh_storage", NVS_WAIT_UNTIL, stored) != ESP_OK)
-		stored = 0;
+	const int64_t stored = StoredWait();
 	MeterWait::Round round = {};
 	round.now = time(nullptr);
 	round.storedUntil = stored;
 	round.readTried = s_readTried;
 	round.telegramOk = s_telegramOk;
-	round.newStartByHand = newStart && esp_reset_reason() == ESP_RST_POWERON && !rtc_woken_by_alarm();
+	round.newStartByHand = newStart && StartedByHand();
 	round.meterPower = p1base_meter_power();
 	newStart = false;
 
 	int64_t until = 0;
 	const auto action = MeterWait::Decide(round, until);
-	if (until != static_cast<int64_t>(stored))
+	if (until != stored && until >= 0)
 		NVS::Set("nfh_storage", NVS_WAIT_UNTIL, static_cast<uint32_t>(until));
 	if (action == MeterWait::Action::NONE)
 		return false;
