@@ -23,7 +23,7 @@ If the parts are already together, go to step 2. Otherwise:
 1. Click the connector block (P1-BASE) onto the back of the module with the screen. It fits only one way: the arrow on the connector block points to the top of the screen. Press it on straight and firmly.
 2. Did you get a battery holder (BatteryBASE)? Click it onto the back of the connector block in the same way. The batteries are already in it.
 
-![Connector block with the arrow pointing up](../assets/p1-base-lid.jpg)
+![Connector block with the arrow pointing up](../assets/assembled-back.jpg)
 
 _The back of the connector block: the arrow points up, to the meter._
 
@@ -37,11 +37,19 @@ _Properly clicked on: the connector block fits closely all round._
 
 The connector block has two sockets: the **upper** one is for the cable to the smart meter, the **lower** one for another device you may already have had on the meter.
 
+![The lower socket, for another device](../assets/lower-socket.jpg)
+
+_The bottom: below, the socket for another device; above it, the USB-C port of the module._
+
 ## 2. Find the P1 port of your smart meter
 
 ![P1 port on a smart meter](../assets/P1MeterEnexis.png)
 
 _The P1 port is on the front or bottom of the smart electricity meter, sometimes behind a flap. It is a small square opening, like one for a telephone plug._
+
+![P1 port with the flap open](../assets/p1-port-kaifa.jpg)
+
+_Another example (Kaifa MA304), with the flap open._
 
 ## 3. Connect the module
 
@@ -56,6 +64,10 @@ _The short cable in the upper socket: on the side of the top of the screen._
 ![Module below the smart meter](../assets/p1-base-in-meter-placeholder.jpg)
 
 _This is how the module hangs below the meter: the short cable from the P1 port in the upper socket. (Provisional photo, still without the module with the screen.)_
+
+![Green light next to the upper socket](../assets/cable-in-meter.jpg)
+
+_The cable in the P1 port of the meter; the green light is on when the meter sends data._
 
 Next to each socket there is a green light. It blinks when data goes over that cable: the upper one when the meter sends data, the lower one when your other device gets data. That does not happen all the time: the module asks for the data every 10 minutes.
 

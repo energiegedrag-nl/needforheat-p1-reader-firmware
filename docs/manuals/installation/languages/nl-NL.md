@@ -23,7 +23,7 @@ Zitten de onderdelen al aan elkaar, ga dan naar stap 2. Anders:
 1. Klik het aansluitblok (P1-BASE) op de achterkant van de module met scherm. Het past maar op één manier: de pijl op het aansluitblok wijst naar de bovenkant van het scherm. Druk het recht en stevig aan.
 2. Heeft u een batterijhouder (BatteryBASE) gekregen? Klik die dan op dezelfde manier achter op het aansluitblok. De batterijen zitten er al in.
 
-![Aansluitblok met de pijl naar boven](../assets/p1-base-lid.jpg)
+![Aansluitblok met de pijl naar boven](../assets/assembled-back.jpg)
 
 _De achterkant van het aansluitblok: de pijl wijst naar boven, naar de meter._
 
@@ -37,11 +37,19 @@ _Goed vastgeklikt: het aansluitblok sluit rondom aan._
 
 Het aansluitblok heeft twee aansluitingen: de **bovenste** is voor de kabel naar de slimme meter, de **onderste** voor een ander apparaat dat u misschien al op de meter had.
 
+![De onderste aansluiting, voor een ander apparaat](../assets/lower-socket.jpg)
+
+_De onderkant: onderaan de aansluiting voor een ander apparaat, daarboven de USB-C-aansluiting van de module._
+
 ## 2. Zoek de P1-poort van uw slimme meter
 
 ![P1-poort op een slimme meter](../assets/P1MeterEnexis.png)
 
 _De P1-poort zit aan de voorkant of onderkant van de slimme elektriciteitsmeter, soms achter een klepje. Het is een klein, vierkant gaatje, zoals voor een telefoonstekker._
+
+![P1-poort met het klepje open](../assets/p1-port-kaifa.jpg)
+
+_Een ander voorbeeld (Kaifa MA304), met het klepje open._
 
 ## 3. Sluit de module aan
 
@@ -56,6 +64,10 @@ _De korte kabel in de bovenste aansluiting: de kant waar de bovenkant van het sc
 ![Module onder de slimme meter](../assets/p1-base-in-meter-placeholder.jpg)
 
 _Zo hangt de module onder de meter: de korte kabel van de P1-poort in de bovenste aansluiting. (Voorlopige foto, nog zonder de module met scherm.)_
+
+![Groen lampje naast de bovenste aansluiting](../assets/cable-in-meter.jpg)
+
+_De kabel in de P1-poort van de meter; het groene lampje brandt als de meter gegevens stuurt._
 
 Naast elke aansluiting zit een groen lampje. Het knippert als er gegevens over die kabel gaan: het bovenste als de meter gegevens stuurt, het onderste als uw andere apparaat gegevens krijgt. Dat gebeurt niet de hele tijd: de module vraagt de gegevens om de 10 minuten op.
 
