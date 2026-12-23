@@ -27,13 +27,13 @@ If the parts are already together, go to step 2. Otherwise:
 
 _The back of the connector block: the arrow points up, to the meter._
 
-![Connection block just before clicking it on](../assets/assemble.jpg)
+![Connector block just before clicking it on](../assets/assemble.jpg)
 
-_Just before clicking it on: the posts and pins of the connection block fit into the back of the module with the screen._
+_Just before clicking it on: the posts and pins of the connector block fit into the back of the module with the screen._
 
-![Module and connection block together](../assets/assembled.jpg)
+![Module and connector block together](../assets/assembled.jpg)
 
-_Properly clicked on: the connection block fits closely all round._
+_Properly clicked on: the connector block fits closely all round._
 
 The connector block has two sockets: the **upper** one is for the cable to the smart meter, the **lower** one for another device you may already have had on the meter.
 
