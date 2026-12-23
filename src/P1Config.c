@@ -1,5 +1,7 @@
 #include "P1Config.h"
 #include "abr.h"
+#include "telegram_arrival.h"
+#include <esp_timer.h>
 
 #define P1_MEASUREMENT_INTERVAL_MS 5 * 60 * 1000 //milliseconds (5 min * 60  s/min * 1000 ms/s)
 
@@ -168,6 +170,7 @@ void initializeP1Data(P1Data* data) {
     data->e_ret_lo_cum__kWh = P1_UNKNOWN;
     data->e_ret_hi_cum__kWh = P1_UNKNOWN;
     data->g_use_cum__m3 = P1_UNKNOWN;
+    data->arrival_us = 0;
     ESP_LOGD("initializeP1Data", "numbers done");
 
     // Set character arrays to an empty string value
@@ -416,6 +419,19 @@ void printP1Error(int errorType) {
     }
 }
 
+/** Wait while telegrams come in, and note when. */
+static void waitForTelegrams(int duration_ms, TelegramArrival *arrival)
+{
+    const int64_t end_us = esp_timer_get_time() + (int64_t)duration_ms * 1000;
+    while (esp_timer_get_time() < end_us)
+    {
+        size_t length = 0;
+        if (uart_get_buffered_data_len(P1PORT_UART_NUM, &length) == ESP_OK)
+            telegram_arrival_note(arrival, length, esp_timer_get_time());
+        vTaskDelay(1);
+    }
+}
+
 P1Data p1Read()
 {
     //little init check to prevent unnecessery loops.
@@ -447,6 +463,8 @@ P1Data p1Read()
     }
     else
     {
+        static TelegramArrival arrival; // static: too large for the stack
+        arrival.count = 0;
         //Empty the buffer before requesting data to clear it of junk
         uart_flush(P1PORT_UART_NUM);
 
@@ -459,13 +477,13 @@ P1Data p1Read()
         {
             //Wait for 2 seconds to ensure a message is read  on a DSMR5.x device:
             ESP_LOGI("P1", "reading for 2 seconds");
-            vTaskDelay(2*1000 / portTICK_PERIOD_MS);
+            waitForTelegrams(2 * 1000, &arrival);
         }
         else 
         {
             //Wait for 18 seconds to ensure a message is read even on a DSMR4.x device:
             ESP_LOGI("P1", "reading for 18 seconds");
-            vTaskDelay(18*1000 / portTICK_PERIOD_MS);
+            waitForTelegrams(18 * 1000, &arrival);
         }
         
     
@@ -518,6 +536,8 @@ P1Data p1Read()
                     ESP_LOGI("P1", "Parsing message into struct:");
                     //extract the necessary data from the P1 payload into the struct and check for errors while decoding
                     int result = p1StringToStruct((const char *)p1Message, &p1Measurements);
+
+                    p1Measurements.arrival_us = telegram_arrival_at(&arrival, (size_t)(p1MessageStart - (char *)data));
 
                     //Print the data from the struct to monitor for debugging:
                     printP1Data(&p1Measurements);              

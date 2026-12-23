@@ -97,6 +97,7 @@ typedef struct P1Data {
     char meter_code__hex[11];  // hex-encoded meter code string [11 positions needed for 5 characters * 2 hex characters per character and '\0' terminator]
     double e_use__kW;          // Actual power delivered to the home, OBIS 1-0:1.7.0 [kW]; P1_UNKNOWN when absent (screen only, not uploaded)
     double e_ret__kW;          // Actual power returned by the home, OBIS 1-0:2.7.0 [kW]; P1_UNKNOWN when absent (screen only, not uploaded)
+    int64_t arrival_us;        // esp_timer time at which the telegram started to come in; 0 when unknown
 } P1Data;
 
 

@@ -50,7 +50,7 @@ static std::string nvs_timestamp_key[2] = {NVS_KEY_LATEST_E_TIMESTAMP, NVS_KEY_L
 
 static int32_t latestCorrectTimeRepeats[2] = {UNKNOWN_VALUE, UNKNOWN_VALUE};   // Initialize to a default value
 static bool initializedLatestCorrectTimeRepeats[2] = {false, false};
-static std::string nvs_timestamp_repeat_key[2] = {NVS_KEY_LATEST_E_TIMESTAMP_REPEAT, NVS_KEY_LATEST_E_TIMESTAMP_REPEAT};
+static std::string nvs_timestamp_repeat_key[2] = {NVS_KEY_LATEST_E_TIMESTAMP_REPEAT, NVS_KEY_LATEST_G_TIMESTAMP_REPEAT};
 
 
 
@@ -140,6 +140,9 @@ void storeLatestCorrectUnixTime(const int8_t timestamp_key, time_t newCorrectUni
                 ESP_LOGD("NVS","For key %s value %ld (%s) is stored in nvs", nvs_timestamp_key[timestamp_key].c_str(), newCorrectUnixTime, formatTimeISO8601(newCorrectUnixTime).c_str());
             }
 
+            if (err != ESP_OK && err != ESP_ERR_NVS_NOT_FOUND) // not found: erased a key that was not there
+                ESP_LOGE("NVS", "Could not store the timestamp history: %s", esp_err_to_name(err));
+
             // Commit written value.
             // After setting any values, nvs_commit() must be called to ensure changes are written
             // to flash storage. Implementations may write to storage at other times,
@@ -222,6 +225,9 @@ void storeLatestCorrectTimeRepeats(const int8_t timestamp_key, int32_t newCorrec
                 err = nvs_set_i32(nvsStorage, nvs_timestamp_repeat_key[timestamp_key].c_str(), newCorrectTimeRepeats);
                 ESP_LOGD("NVS", "For key %s value %d is stored in NVS", nvs_timestamp_repeat_key[timestamp_key].c_str(), newCorrectTimeRepeats);
             }
+
+            if (err != ESP_OK && err != ESP_ERR_NVS_NOT_FOUND) // not found: erased a key that was not there
+                ESP_LOGE("NVS", "Could not store the timestamp history: %s", esp_err_to_name(err));
 
             // Commit written value
             // After setting any values, nvs_commit() must be called to ensure changes are written
