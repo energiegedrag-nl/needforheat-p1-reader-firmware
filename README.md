@@ -34,7 +34,7 @@ The NeedForHeat P1 Reader, in addition to [generic data sent by any NeedForHeat 
 | P1 port   | `e_ret_lo_cum__kWh`         | kWh   | %.3f   | 0:10:00           | electricity meter reading                        |
 | P1 port   | `e_ret_hi_cum__kWh`         | kWh   | %.3f   | 0:10:00           | electricity meter reading                        |
 | P1 port   | `g_use_cum__m3`             |  m<sup>3</sup> | %.3f  | 0:10:00   | gas meter reading                                |
-| P1 port   | `dsmr_version__0`           | [-]     | %.1f   | 0:10:00           | DSMR version                                     |
+| P1 port   | `dsmr_version__cat`           | [-]     | %.1f   | 0:10:00           | DSMR version, a category (`2.2`, `4.2`, `5.0`); `dsmr_version__0` up to v2.0.0-rc.5 |
 | P1 port   | `meter_code__str`           | [-]     | %s     | 0:10:00           | [smart meter code](https://github.com/energiegedrag-nl/dsmr-info/blob/main/dsmr-e-meters.csv) (the type, not the unique identifier)      |
 | P1 port   | `e_meter_time__str`         | [-]     | %s     | 0:10:00           | time of the telegram as the meter sent it (DSMR 4 and later): `YYMMDDhhmmssX`, Europe/Amsterdam, `S` summer or `W` winter time |
 | P1 port   | `g_meter_time__str`         | [-]     | %s     | 0:10:00           | time of the gas reading as the meter sent it; DSMR 2 and 3 without `S` or `W` |
