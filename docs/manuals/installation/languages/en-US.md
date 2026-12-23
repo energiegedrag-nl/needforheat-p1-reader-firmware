@@ -25,7 +25,7 @@ If the parts are already together, go to step 2. Otherwise:
 
 ![Connector block with the arrow pointing up](../assets/assembled-back.jpg)
 
-_The back of the connector block: the arrow points up, to the meter._
+_The back of the connector block: the arrow points up._
 
 ![Connector block just before clicking it on](../assets/assemble.jpg)
 
@@ -45,7 +45,7 @@ _The bottom: below, the socket for another device; above it, the USB-C port of t
 
 ![P1 port on a smart meter](../assets/P1MeterEnexis.png)
 
-_The P1 port is on the front or bottom of the smart electricity meter, sometimes behind a flap. It is a small square opening, like one for a telephone plug._
+_Where the P1 port is differs per smart electricity meter: at the top, in the middle or at the bottom, sometimes behind a flap. It is a small square opening, like one for a telephone plug._
 
 ![P1 port with the flap open](../assets/p1-port-kaifa.jpg)
 
@@ -55,21 +55,21 @@ _Another example (Kaifa MA304), with the flap open._
 
 1. Is there already a cable of another device in the P1 port? Unplug it (press the latch) and plug it into the **lower** socket of the module.
 2. Plug the short cable from the box into the **upper** socket of the module and into the P1 port of the meter. You feel a click.
-3. Let the module hang from the cable below the meter, or put it down nearby.
+3. Let the module hang from the cable, or put it down nearby.
 
 ![Short cable in the upper socket](../assets/cable-top-socket.jpg)
 
 _The short cable in the upper socket: on the side of the top of the screen._
 
-![Module below the smart meter](../assets/module-in-meter.jpg)
+![Module on the smart meter](../assets/module-in-meter.jpg)
 
-_This is how the module hangs below the meter: the short cable in the upper socket, and in the lower one the cable of another device, if you have one._
+_This is how the module hangs from the meter: the short cable in the upper socket, and in the lower one the cable of another device, if you have one._
 
 ![Green light next to the upper socket](../assets/cable-in-meter.jpg)
 
-_The cable in the P1 port of the meter; the green light is on when the meter sends data._
+_The cable in the P1 port of the meter; the green light blinks when the meter sends data._
 
-Next to each socket there is a green light. It blinks when data goes over that cable: the upper one when the meter sends data, the lower one when your other device gets data. That does not happen all the time: the module asks for the data every 5 or 15 minutes.
+Next to each socket there is a green light. It blinks when data goes over that cable: the upper one when the meter sends data, the lower one when your other device gets data. If you connected another device, they usually blink all the time: every second, or every 10 seconds with older meters. Without another device only the upper light blinks, and only when the module measures: every 5 or 15 minutes.
 
 ## 4. Switch the module on
 

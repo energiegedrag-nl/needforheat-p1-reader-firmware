@@ -46,8 +46,8 @@ When your device asks for data, the screen shows **aan** at **lezer**, and the g
 
 Next to each socket there is a green light. It blinks when data goes over that cable:
 
-- **upper light**: the meter sends data. That happens when the module or your other device asks for it, so for the module only briefly every 5 or 15 minutes.
-- **lower light**: your other device gets data.
+- **upper light**: the meter sends data, because your other device or the module asks for it. Most other devices ask all the time: then the light blinks every second (DSMR 5) or every 10 seconds (older meters). The module itself only asks briefly every 5 or 15 minutes.
+- **lower light**: your other device gets data. This does not go through the module with the screen, so it also works while that is off (with DSMR 2 and 3 the light then stays dark).
 
 If the upper light stays on while the module is on, there is probably no cable in the upper socket, or the meter sends nothing (question 3).
 

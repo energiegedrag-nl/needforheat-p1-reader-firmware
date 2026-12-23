@@ -25,7 +25,7 @@ Zitten de onderdelen al aan elkaar, ga dan naar stap 2. Anders:
 
 ![Aansluitblok met de pijl naar boven](../assets/assembled-back.jpg)
 
-_De achterkant van het aansluitblok: de pijl wijst naar boven, naar de meter._
+_De achterkant van het aansluitblok: de pijl wijst naar boven._
 
 ![Aansluitblok vlak voor het vastklikken](../assets/assemble.jpg)
 
@@ -45,7 +45,7 @@ _De onderkant: onderaan de aansluiting voor een ander apparaat, daarboven de USB
 
 ![P1-poort op een slimme meter](../assets/P1MeterEnexis.png)
 
-_De P1-poort zit aan de voorkant of onderkant van de slimme elektriciteitsmeter, soms achter een klepje. Het is een klein, vierkant gaatje, zoals voor een telefoonstekker._
+_Waar de P1-poort zit, verschilt per slimme elektriciteitsmeter: bovenaan, in het midden of onderaan, soms achter een klepje. Het is een klein, vierkant gaatje, zoals voor een telefoonstekker._
 
 ![P1-poort met het klepje open](../assets/p1-port-kaifa.jpg)
 
@@ -55,21 +55,21 @@ _Een ander voorbeeld (Kaifa MA304), met het klepje open._
 
 1. Zit er al een kabel van een ander apparaat in de P1-poort? Haal die eruit (druk op het lipje) en steek hem in de **onderste** aansluiting van de module.
 2. Steek de korte kabel uit de doos in de **bovenste** aansluiting van de module en in de P1-poort van de meter. U voelt een klik.
-3. Laat de module aan de kabel onder de meter hangen, of leg hem in de buurt neer.
+3. Laat de module aan de kabel hangen, of leg hem in de buurt neer.
 
 ![Korte kabel in de bovenste aansluiting](../assets/cable-top-socket.jpg)
 
 _De korte kabel in de bovenste aansluiting: de kant waar de bovenkant van het scherm zit._
 
-![Module onder de slimme meter](../assets/module-in-meter.jpg)
+![Module aan de slimme meter](../assets/module-in-meter.jpg)
 
-_Zo hangt de module onder de meter: de korte kabel in de bovenste aansluiting, en in de onderste de kabel van een ander apparaat, als u dat heeft._
+_Zo hangt de module aan de meter: de korte kabel in de bovenste aansluiting, en in de onderste de kabel van een ander apparaat, als u dat heeft._
 
 ![Groen lampje naast de bovenste aansluiting](../assets/cable-in-meter.jpg)
 
-_De kabel in de P1-poort van de meter; het groene lampje brandt als de meter gegevens stuurt._
+_De kabel in de P1-poort van de meter; het groene lampje knippert als de meter gegevens stuurt._
 
-Naast elke aansluiting zit een groen lampje. Het knippert als er gegevens over die kabel gaan: het bovenste als de meter gegevens stuurt, het onderste als uw andere apparaat gegevens krijgt. Dat gebeurt niet de hele tijd: de module vraagt de gegevens om de 5 of 15 minuten op.
+Naast elke aansluiting zit een groen lampje. Het knippert als er gegevens over die kabel gaan: het bovenste als de meter gegevens stuurt, het onderste als uw andere apparaat gegevens krijgt. Heeft u een ander apparaat aangesloten, dan knipperen ze meestal de hele tijd: elke seconde, of bij oudere meters elke 10 seconden. Zonder ander apparaat knippert alleen het bovenste lampje, en alleen als de module meet: om de 5 of 15 minuten.
 
 ## 4. Zet de module aan
 

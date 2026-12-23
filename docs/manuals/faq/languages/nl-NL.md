@@ -46,8 +46,8 @@ Vraagt uw apparaat gegevens, dan staat op het scherm bij **lezer** het woord **a
 
 Naast elke aansluiting zit een groen lampje. Het knippert als er gegevens over die kabel gaan:
 
-- **bovenste lampje**: de meter stuurt gegevens. Dat gebeurt als de module of uw andere apparaat erom vraagt, dus bij de module alleen om de 5 of 15 minuten even.
-- **onderste lampje**: uw andere apparaat krijgt gegevens.
+- **bovenste lampje**: de meter stuurt gegevens, omdat uw andere apparaat of de module erom vraagt. De meeste andere apparaten vragen doorlopend: dan knippert het lampje elke seconde (DSMR 5) of elke 10 seconden (oudere meters). De module zelf vraagt alleen om de 5 of 15 minuten even.
+- **onderste lampje**: uw andere apparaat krijgt gegevens. Dat gaat buiten de module met scherm om, dus ook als die uit staat (bij DSMR 2 en 3 blijft het lampje dan donker).
 
 Brandt het bovenste lampje continu terwijl de module aan staat, dan zit er waarschijnlijk geen kabel in de bovenste aansluiting, of stuurt de meter niets (vraag 3).
 
