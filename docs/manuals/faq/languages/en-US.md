@@ -19,7 +19,7 @@ Besides that the battery voltage of the module, to see whether it gets enough po
 - **Middle**: **stroom** (electricity) in kW: what you take from the grid at that moment. A number with a minus means you return electricity, for example with solar panels.
 - **Boxes below it**:
   - **DSMR**: the version of your smart meter;
-  - **lezer** (reader): **aan** (on) when another device in the lower socket asks for data at that moment, otherwise **uit** (off);
+  - **2e lezer** (second reader): **ja** (yes) when another device in the lower socket asks for data at that moment, otherwise **nee** (no). Without another device it always says **nee**;
 - **Bottom**: on the left a cloud with a check mark and the time the last measurements were sent. A crossed-out cloud with *N metingen* means those measurements have not been sent yet; the module keeps them and sends them later.
 
 The screen refreshes with every measurement, so the numbers are at most 15 minutes old.
@@ -34,13 +34,13 @@ Then the module reads no data from the meter. In large letters the screen says w
 - **P1 overbelast** (P1 overloaded): the meter powers the module and your other device, and together that is too much. The module then charges more slowly or not at all; it still measures. If the message stays, use the USB adapter.
 - **DSMR 2/3: USB nodig** (USB needed): your meter is older and gives no power. Use the USB adapter (question 6).
 
-Check after the next measurement, at most 15 minutes later, whether the message is gone. If you do not want to wait: open the menu and choose **Nu meten**. If it does not help, please contact us.
+If you plug the cable into a smart meter that gives power (DSMR 4 or 5) within 10 minutes after **geen meter** appeared, the module measures within seconds. Otherwise check after the next measurement, at most 15 minutes later, whether the message is gone. If you do not want to wait: open the menu and choose **Nu meten**. If it does not help, please contact us.
 
 ## 4. I already had another device on the P1 port
 
 For example an energy monitor, a smart thermostat or a box from your energy supplier. Plug the cable of that device into the **lower** socket of the module. It then gets the same data as straight from the meter, also when the module is off or asleep.
 
-When your device asks for data, the screen shows **aan** at **lezer**, and the green light next to the lower socket blinks.
+When your device asks for data, the screen shows **ja** at **2e lezer**, and the green light next to the lower socket blinks.
 
 ## 5. What do the green lights mean?
 

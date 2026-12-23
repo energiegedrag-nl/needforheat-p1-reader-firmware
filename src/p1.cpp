@@ -1,4 +1,5 @@
 // To create the JSON and read the P1 port
+#include <algorithm>
 #include <string.h>
 #include <sstream>
 #include <utility>
@@ -20,7 +21,10 @@
 #include <util/nvs.hpp>
 #include <util/error.hpp>
 #ifdef NFH_BOARD_P1BASE_V3
+#include <esp_system.h>
+#include <meter_wait.hpp>
 #include <specific_m5coreink/battery_voltage.hpp>
+#include <specific_m5coreink/rtc.h>
 #endif
 
 auto secureUploadQueue = SecureUpload::Queue::GetInstance();
@@ -133,7 +137,8 @@ namespace
 	 */
 	void ShowP1Status(p1base_status_t status, const P1Data *data)
 	{
-		const char *reader = p1base_external_reader_requests() ? "aan" : "uit";
+		// The other device in the lower socket, not this module: "lezer uit" read as if this P1 reader were off.
+		const char *secondReader = p1base_external_reader_requests() ? "ja" : "nee";
 		std::string bigLabel, bigValue, bigUnit;
 		std::vector<std::pair<std::string, std::string>> tiles;
 
@@ -150,7 +155,7 @@ namespace
 			{
 				bigValue = "-";
 			}
-			tiles = {{"DSMR", DsmrVersion(data->dsmrVersion)}, {"lezer", reader}};
+			tiles = {{"DSMR", DsmrVersion(data->dsmrVersion)}, {"2e lezer", secondReader}};
 		}
 		else
 		{
@@ -158,7 +163,7 @@ namespace
 			bigLabel = p1base_status_text(status);
 			bigValue = Decimal(p1base_meter_voltage(), 1);
 			bigUnit = "V";
-			tiles = {{"lezer", reader}};
+			tiles = {{"2e lezer", secondReader}};
 		}
 
 		ESP_LOGI("P1", "screen: %s %s %s; %u tiles; supply: %s", bigLabel.c_str(), bigValue.c_str(), bigUnit.c_str(),
@@ -187,9 +192,14 @@ namespace
 		secureUploadQueue.AddMeasurement(charge);
 	}
 
+	bool s_readTried = false;  // the meter was read in this start
+	bool s_telegramOk = false; // ... and it answered the last time
+
 	/** After a read attempt: charging level, the generic firmware's power state, the screen and the measurements. */
 	void AfterRead(bool telegramOk, float dsmrVersion, const P1Data *data)
 	{
+		s_readTried = true;
+		s_telegramOk = telegramOk;
 		auto status = p1base_after_read(telegramOk, dsmrVersion);
 		M5CoreInkSpecific::SetOtherCharger(p1base_meter_can_charge());
 		ShowP1Status(status, data);
@@ -331,6 +341,64 @@ void readP1Task(void *taskInfo)
 
 #ifdef NFH_BOARD_P1BASE_V3
 /**
+ * Without a meter: stay on for 10 minutes and read it as soon as there is power on the P1 cable (see MeterWait). A DSMR 2/3
+ * meter gives no power: that one is read in the next round. Returns true when a round has to start now.
+ */
+static bool WaitForMeter(time_t nextRound)
+{
+	constexpr const char *NVS_WAIT_UNTIL = "p1_wait_until";
+	constexpr uint32_t STEP_MS = 2000;
+	static bool newStart = true;
+
+	uint32_t stored = 0;
+	if (NVS::Get("nfh_storage", NVS_WAIT_UNTIL, stored) != ESP_OK)
+		stored = 0;
+	MeterWait::Round round = {};
+	round.now = time(nullptr);
+	round.storedUntil = stored;
+	round.readTried = s_readTried;
+	round.telegramOk = s_telegramOk;
+	round.newStartByHand = newStart && esp_reset_reason() == ESP_RST_POWERON && !rtc_woken_by_alarm();
+	round.meterPower = p1base_meter_power();
+	newStart = false;
+
+	int64_t until = 0;
+	const auto action = MeterWait::Decide(round, until);
+	if (until != static_cast<int64_t>(stored))
+		NVS::Set("nfh_storage", NVS_WAIT_UNTIL, static_cast<uint32_t>(until));
+	if (action == MeterWait::Action::NONE)
+		return false;
+
+	bool startRound = action == MeterWait::Action::READ_NOW;
+	if (!startRound)
+	{
+		const int64_t end = std::min<int64_t>(until, static_cast<int64_t>(nextRound) - 5);
+		ESP_LOGI("P1", "no meter: staying on for up to %d s", static_cast<int>(end - round.now));
+		while (!startRound && time(nullptr) < end)
+		{
+			if (Scheduler::DelayOrRunNow(pdMS_TO_TICKS(STEP_MS)))
+			{
+				p1base_read_done();
+				return true; // "Nu meten"
+			}
+			// Twice: a plug that is being pushed in makes contact more than once.
+			if (p1base_meter_power())
+			{
+				vTaskDelay(pdMS_TO_TICKS(1000));
+				startRound = p1base_meter_power();
+			}
+		}
+		p1base_read_done(); // stayed on for this, not because of USB
+	}
+	if (startRound)
+	{
+		ESP_LOGI("P1", "power on the P1 cable: reading the meter now");
+		Scheduler::RequestRunNow();
+	}
+	return startRound;
+}
+
+/**
  * Keep the CoreInk on to charge from the P1 port until 70 s before the next round. Runs after the upload (a hook of
  * the scheduler): in the P1 task it held the upload back for almost 9 minutes, also the first one after provisioning.
  * The 70 s make sure the scheduler still tries to power off: if that fails, the CoreInk is on USB (see
@@ -339,6 +407,8 @@ void readP1Task(void *taskInfo)
 bool P1ChargeWindow(time_t nextRound)
 {
 	ReportMeterClockSkew(); // when the NTP sync of this round came after the telegram
+	if (WaitForMeter(nextRound))
+		return true;
 	if (p1base_charge_current() <= 0)
 		return false;
 	const time_t start = time(nullptr);

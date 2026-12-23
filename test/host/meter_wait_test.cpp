@@ -1,0 +1,44 @@
+// Host test of MeterWait (include/meter_wait.hpp): see run.sh.
+#include <cstdio>
+#include <meter_wait.hpp>
+
+using namespace MeterWait;
+
+static int s_failed = 0;
+
+static void Check(bool ok, const char *what)
+{
+	if (!ok)
+	{
+		s_failed++;
+		printf("FAILED: %s\n", what);
+	}
+}
+
+int main()
+{
+	const int64_t t = 1798051200;
+	int64_t until = -1;
+
+	Check(Decide({t, 0, true, true, false, true}, until) == Action::NONE && until == 0, "the meter answers");
+	Check(Decide({t, t - 50, true, true, false, true}, until) == Action::NONE && until == 0, "the meter answers again: forget the wait");
+	Check(Decide({t, 0, true, true, false, false}, until) == Action::NONE, "DSMR 2/3: answers without power");
+
+	Check(Decide({t, 0, true, false, false, false}, until) == Action::WAIT && until == t + WAIT_S, "the meter disappeared");
+	const int64_t stored = until;
+	Check(Decide({t + 300, stored, true, false, false, false}, until) == Action::WAIT && until == stored, "next round: the rest of the wait");
+	Check(Decide({t + 900, stored, true, false, false, false}, until) == Action::NONE && until == stored, "no second wait");
+	Check(Decide({t + 90000, stored, true, false, false, false}, until) == Action::NONE, "nor a day later");
+	Check(Decide({t + 900, stored, true, false, true, false}, until) == Action::WAIT && until == t + 900 + WAIT_S, "a start by hand waits again");
+	Check(Decide({t + 900, stored, true, false, false, true}, until) == Action::NONE, "power but no data: rounds as usual");
+
+	Check(Decide({t, 0, false, false, true, false}, until) == Action::NONE, "menu only, DSMR 2/3 answered last time");
+	Check(Decide({t, 0, false, false, true, true}, until) == Action::NONE, "menu only, meter answered last time");
+	Check(Decide({t + 900, stored, false, false, true, true}, until) == Action::READ_NOW, "button after plugging in: read now");
+	Check(Decide({t + 900, stored, false, false, true, false}, until) == Action::WAIT, "button before plugging in: wait");
+
+	Check(Decide({t - 90000, stored, true, false, false, false}, until) == Action::WAIT && until == t - 90000 + WAIT_S, "the clock went back: at most one wait");
+
+	printf(s_failed ? "%d checks failed\n" : "meter_wait_test: all passed\n", s_failed);
+	return s_failed ? 1 : 0;
+}

@@ -19,7 +19,7 @@ Daarnaast de batterijspanning van de module, om te zien of hij genoeg stroom kri
 - **Midden**: **stroom** in kW: wat u op dat moment uit het net haalt. Een getal met een min ervoor betekent dat u terug levert, bijvoorbeeld met zonnepanelen.
 - **Vakjes eronder**:
   - **DSMR**: de versie van uw slimme meter;
-  - **lezer**: **aan** als een ander apparaat in de onderste aansluiting op dat moment gegevens vraagt, anders **uit**;
+  - **2e lezer**: **ja** als een ander apparaat in de onderste aansluiting op dat moment gegevens vraagt, anders **nee**. Heeft u geen ander apparaat, dan staat er dus altijd **nee**;
 - **Onderaan**: links een wolkje met vinkje en de tijd waarop de laatste metingen zijn verstuurd. Een doorgestreept wolkje met *N metingen* betekent dat die metingen nog niet verstuurd zijn; de module bewaart ze en verstuurt ze later.
 
 Het scherm ververst bij elke meting, dus de getallen zijn hooguit een kwartier oud.
@@ -34,13 +34,13 @@ Dan leest de module geen gegevens uit de meter. Groot op het scherm staat wat er
 - **P1 overbelast**: de meter levert stroom aan de module en aan uw andere apparaat, en dat is samen te veel. De module laadt dan langzamer of niet; hij meet wel gewoon. Blijft de melding, gebruik dan de USB-adapter.
 - **DSMR 2/3: USB nodig**: uw meter is ouder en levert geen stroom. Gebruik de USB-adapter (vraag 6).
 
-Kijk na de volgende meting, hooguit een kwartier later, of de melding weg is. Wilt u niet wachten: open het menu en kies **Nu meten**. Helpt het niet, neem dan contact op.
+Steekt u de kabel in een slimme meter die stroom levert (DSMR 4 of 5) binnen 10 minuten nadat **geen meter** verscheen, dan meet de module binnen enkele seconden. Kijk anders na de volgende meting, hooguit een kwartier later, of de melding weg is. Wilt u niet wachten: open het menu en kies **Nu meten**. Helpt het niet, neem dan contact op.
 
 ## 4. Ik had al een ander apparaat op de P1-poort
 
 Bijvoorbeeld een energiemonitor, een slimme thermostaat of een kastje van uw energieleverancier. Steek de kabel van dat apparaat in de **onderste** aansluiting van de module. Het krijgt dan dezelfde gegevens als rechtstreeks uit de meter, ook als de module uit staat of slaapt.
 
-Vraagt uw apparaat gegevens, dan staat op het scherm bij **lezer** het woord **aan**, en knippert het groene lampje naast de onderste aansluiting.
+Vraagt uw apparaat gegevens, dan staat op het scherm bij **2e lezer** het woord **ja**, en knippert het groene lampje naast de onderste aansluiting.
 
 ## 5. Wat betekenen de groene lampjes?
 

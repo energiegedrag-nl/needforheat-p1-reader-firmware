@@ -104,7 +104,7 @@ extern "C" void app_main(void)
 #ifdef NFH_BOARD_P1BASE_V3
 	// The generic firmware set up I2C for the CoreInk's RTC: now detect a BatteryBASE and dim the P1-BASE LEDs.
 	p1base_init_i2c();
-	Scheduler::SetBeforePowerOff(P1ChargeWindow); // charge from the meter after the round, when it is uploaded
+	Scheduler::SetBeforePowerOff(P1ChargeWindow); // after the round and its upload: wait for a meter, or charge from it
 #endif
 
 	// Start the scheduler.
