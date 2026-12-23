@@ -27,6 +27,14 @@ Zitten de onderdelen al aan elkaar, ga dan naar stap 2. Anders:
 
 _De achterkant van het aansluitblok: de pijl wijst naar boven, naar de meter._
 
+![Aansluitblok vlak voor het vastklikken](../assets/assemble.jpg)
+
+_Vlak voor het vastklikken: de pootjes en pennetjes van het aansluitblok passen in de achterkant van de module met scherm._
+
+![Module en aansluitblok aan elkaar](../assets/assembled.jpg)
+
+_Goed vastgeklikt: het aansluitblok sluit rondom aan._
+
 Het aansluitblok heeft twee aansluitingen: de **bovenste** is voor de kabel naar de slimme meter, de **onderste** voor een ander apparaat dat u misschien al op de meter had.
 
 ## 2. Zoek de P1-poort van uw slimme meter
@@ -41,6 +49,10 @@ _De P1-poort zit aan de voorkant of onderkant van de slimme elektriciteitsmeter,
 2. Steek de korte kabel uit de doos in de **bovenste** aansluiting van de module en in de P1-poort van de meter. U voelt een klik.
 3. Laat de module aan de kabel onder de meter hangen, of leg hem in de buurt neer.
 
+![Korte kabel in de bovenste aansluiting](../assets/cable-top-socket.jpg)
+
+_De korte kabel in de bovenste aansluiting: de kant waar de bovenkant van het scherm zit._
+
 ![Module onder de slimme meter](../assets/p1-base-in-meter-placeholder.jpg)
 
 _Zo hangt de module onder de meter: de korte kabel van de P1-poort in de bovenste aansluiting. (Voorlopige foto, nog zonder de module met scherm.)_
@@ -50,6 +62,10 @@ Naast elke aansluiting zit een groen lampje. Het knippert als er gegevens over d
 ## 4. Zet de module aan
 
 De module wordt uitgeschakeld geleverd. Het scherm toont dan **Info? Scan!**, met onderaan **Uit** en **Zet aan**: een e-inkscherm houdt het beeld vast zonder stroom. Die QR-code scant u met de camera van uw telefoon; hij leidt naar deze handleiding en de app.
+
+![Module die uit staat, nog niet gekoppeld](../assets/device-off.jpg)
+
+_De module staat uit en is nog niet gekoppeld._
 
 Druk kort op de **aan-knop aan de zijkant** (niet op het wieltje). Het scherm ververst en toont een andere QR-code, de koppelcode, met onderaan **Scan met app** en **Aan**.
 

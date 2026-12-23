@@ -27,6 +27,14 @@ If the parts are already together, go to step 2. Otherwise:
 
 _The back of the connector block: the arrow points up, to the meter._
 
+![Connection block just before clicking it on](../assets/assemble.jpg)
+
+_Just before clicking it on: the posts and pins of the connection block fit into the back of the module with the screen._
+
+![Module and connection block together](../assets/assembled.jpg)
+
+_Properly clicked on: the connection block fits closely all round._
+
 The connector block has two sockets: the **upper** one is for the cable to the smart meter, the **lower** one for another device you may already have had on the meter.
 
 ## 2. Find the P1 port of your smart meter
@@ -41,6 +49,10 @@ _The P1 port is on the front or bottom of the smart electricity meter, sometimes
 2. Plug the short cable from the box into the **upper** socket of the module and into the P1 port of the meter. You feel a click.
 3. Let the module hang from the cable below the meter, or put it down nearby.
 
+![Short cable in the upper socket](../assets/cable-top-socket.jpg)
+
+_The short cable in the upper socket: on the side of the top of the screen._
+
 ![Module below the smart meter](../assets/p1-base-in-meter-placeholder.jpg)
 
 _This is how the module hangs below the meter: the short cable from the P1 port in the upper socket. (Provisional photo, still without the module with the screen.)_
@@ -50,6 +62,10 @@ Next to each socket there is a green light. It blinks when data goes over that c
 ## 4. Switch the module on
 
 The module is delivered switched off. The screen shows **Info? Scan!**, with **Uit** (off) and **Zet aan** (switch on) at the bottom: an e-ink screen keeps its image without power. Scan that QR code with your phone's camera; it leads to this manual and the app.
+
+![Module switched off, not paired yet](../assets/device-off.jpg)
+
+_The module is switched off and has not been paired yet._
 
 Briefly press the **power button on the side** (not the dial). The screen refreshes and shows another QR code, the pairing code, with **Scan met app** and **Aan** (on) at the bottom.
 
