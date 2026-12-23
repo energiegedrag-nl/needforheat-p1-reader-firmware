@@ -107,6 +107,9 @@ void p1base_read_done(void);
 /** Short Dutch text for the screen and log, e.g. "geen data". */
 const char *p1base_status_text(p1base_status_t status);
 
+/** What the user can do about it, in Dutch: the line below the main text. */
+const char *p1base_advice_text(p1base_status_t status);
+
 /** Supply indicator text: "USB" when the CoreInk stays on between reads, "P1" while the meter charges the cell, else "accu". */
 const char *p1base_supply_text(void);
 

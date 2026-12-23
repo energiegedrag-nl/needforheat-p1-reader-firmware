@@ -103,11 +103,11 @@ Prepared, but not yet tested on hardware:
   | Meter 5 V (G36) | Telegrams | Status text | Meaning |
   |---|---|---|---|
   | 4.6–5.5 V | yes | `ok` | DSMR 4 or 5 |
-  | 4.6–5.5 V | no | `geen data` | the meter does not send: request not reaching it, cable in the wrong socket, or a meter that releases its data line |
-  | < 3.0 V | yes | `DSMR 2/3: USB nodig` | DSMR 2/3 meter without P1 supply: power the CoreInk from USB |
-  | < 3.0 V | no | `geen meter` | no meter, crossed cable, or the cable is in the wrong socket |
-  | 3.0–4.5 V | – | `meter 5 V te laag` | bad contact or a very weak supply |
-  | 4.5–4.6 V | – | `P1 overbelast` | P1 supply overloaded: charging stepped down |
+  | 4.6–5.5 V | no | `stuurt niets` | the meter does not send: request not reaching it, cable in the wrong socket, or a meter that releases its data line |
+  | < 3.0 V | yes | `geen stroom` | DSMR 2/3 meter without P1 supply: power the CoreInk from USB |
+  | < 3.0 V | no | `niet gevonden` | no meter, crossed cable, or the cable is in the wrong socket |
+  | 3.0–4.5 V | – | `slecht contact` | bad contact or a very weak supply |
+  | 4.5–4.6 V | – | `overbelast` | P1 supply overloaded: charging stepped down |
 
   With no cable in the meter socket and the CoreInk on, the data line is pulled high on the BASE: its LED1 lights steadily and the UART sees a break. On a DSMR 2/3 meter with the CoreInk off, an existing reader's request reaches the meter only passively (about 3.5 V with a weak reader); the active request path needs the CoreInk on.
 * **Screens.** Screen 8 (P1 overview): main value `stroom` in kW (delivered minus returned, OBIS 1-0:1.7.0 and 1-0:2.7.0), tiles `DSMR` and `2e lezer` (`ja` while the existing reader requests data). Screen 9 (P1 cable diagnosis): the status text as label, the meter's 5 V as main value, tile `2e lezer`. The battery icon in the header shows the bolt while the meter gives power (charging, or the cell is full), as on USB; otherwise bars.

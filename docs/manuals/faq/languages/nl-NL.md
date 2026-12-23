@@ -26,15 +26,15 @@ Het scherm ververst bij elke meting, dus de getallen zijn hooguit een kwartier o
 
 ## 3. Het scherm toont een melding in plaats van de metingen
 
-Dan leest de module geen gegevens uit de meter. Groot op het scherm staat wat er mis is, met daaronder de spanning die de meter levert:
+Dan leest de module geen gegevens uit de meter. Op het scherm staat **slimme meter**, met groot daaronder wat er mis is en onderaan wat u kunt doen:
 
-- **geen meter**: de module ziet geen meter. Zit de korte kabel in de **bovenste** aansluiting van de module en in de P1-poort van de meter, allebei met een klik? Gebruik de kabel uit de doos: een andere kabel kan verkeerd om bedraad zijn.
-- **geen data**: de meter is aangesloten maar stuurt niets. Haal de kabel aan beide kanten even los en steek hem weer stevig in. Zit de kabel in de onderste aansluiting van de module? Wissel dan de kabels om: de kabel naar de meter hoort in de bovenste.
-- **meter 5 V te laag**: de meter levert te weinig stroom, meestal door een stekker die niet goed contact maakt. Steek de kabel aan beide kanten opnieuw in.
-- **P1 overbelast**: de meter levert stroom aan de module en aan uw andere apparaat, en dat is samen te veel. De module laadt dan langzamer of niet; hij meet wel gewoon. Blijft de melding, gebruik dan de USB-adapter.
+- **niet gevonden**: de module ziet geen meter. Zit de korte kabel in de **bovenste** aansluiting van de module en in de P1-poort van de meter, allebei met een klik? Gebruik de kabel uit de doos: een andere kabel kan verkeerd om bedraad zijn.
+- **stuurt niets**: de meter is aangesloten maar stuurt niets. Haal de kabel aan beide kanten even los en steek hem weer stevig in. Zit de kabel in de onderste aansluiting van de module? Wissel dan de kabels om: de kabel naar de meter hoort in de bovenste.
+- **slecht contact**: de meter levert te weinig stroom, meestal door een stekker die niet goed contact maakt. Steek de kabel aan beide kanten opnieuw in.
+- **overbelast**: de meter levert stroom aan de module en aan uw andere apparaat, en dat is samen te veel. De module laadt dan langzamer of niet; hij meet wel gewoon. Blijft de melding, gebruik dan de USB-adapter.
 - **DSMR 2/3: USB nodig**: uw meter is ouder en levert geen stroom. Gebruik de USB-adapter (vraag 6).
 
-Steekt u de kabel in een slimme meter die stroom levert (DSMR 4 of 5) binnen 10 minuten nadat **geen meter** verscheen, dan meet de module binnen enkele seconden. Kijk anders na de volgende meting, hooguit een kwartier later, of de melding weg is. Wilt u niet wachten: open het menu en kies **Nu meten**. Helpt het niet, neem dan contact op.
+Steekt u de kabel in een slimme meter die stroom levert (DSMR 4 of 5) binnen 10 minuten nadat **niet gevonden** verscheen, dan meet de module binnen enkele seconden. Kijk anders na de volgende meting, hooguit een kwartier later, of de melding weg is. Wilt u niet wachten: open het menu en kies **Nu meten**. Helpt het niet, neem dan contact op.
 
 ## 4. Ik had al een ander apparaat op de P1-poort
 
