@@ -53,7 +53,7 @@ namespace
 		const int64_t arrival_us = now_us - (mono_us - s_telegramAt_us);
 		const double skew_s = (arrival_us - static_cast<int64_t>(s_telegramMeterTime) * 1000000) / 1e6;
 		Measurements::Measurement::AddFormatter("meter_clock_skew__s", "%.2f");
-		Measurements::Measurement skew("meter_clock_skew__s", skew_s, static_cast<time_t>(arrival_us / 1000000));
+		Measurements::Measurement skew("meter_clock_skew__s", skew_s);
 		secureUploadQueue.AddMeasurement(skew);
 		s_skewReportedFor = syncedAt;
 		s_telegramAt_us = 0;
@@ -282,7 +282,8 @@ void readP1Task(void *taskInfo)
 	{
 		// for smart meters with version DSMR 2 and 3, no timestamps are available for the electricity meter readings;
 		// also, if for some reason, timestamp parsing for DSMR4 and up is not going ok, then upload with device timestamps (second best for accuracy)
-		// so, make the Measurement use the device timetamp by NOT specifying a timestamp
+		// so, make the Measurement use the device timestamp by NOT specifying a timestamp: the scheduled time of the round
+		// (RTC, whole 10 minutes), as every NeedForHeat device does for what it measures itself; not the exact second
 		Measurements::Measurement e_use_lo_cum__kWh("e_use_lo_cum__kWh", result.e_use_lo_cum__kWh);
 		Measurements::Measurement e_use_hi_cum__kWh("e_use_hi_cum__kWh", result.e_use_hi_cum__kWh);
 		Measurements::Measurement e_ret_lo_cum__kWh("e_ret_lo_cum__kWh", result.e_ret_lo_cum__kWh);

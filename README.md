@@ -123,7 +123,7 @@ Ready:
 * Automatically identifies the appropriate serial port configurations aand OBIS codes for [all DSMR versions (2-5)](https://github.com/energiegedrag-nl/dsmr-info/blob/main/dsmr-p1-specs.csv).
 * Retrieves information from all current smart meters from [all DSMR versions (2-5)](https://github.com/energiegedrag-nl/dsmr-info/blob/main/dsmr-p1-specs.csv).
 * Utilizes timestamps provided by the P1 port whenever available for measurement timestamps, assumiong `Europe/Amsterdam` timezone.
-  * For [DSMR3 and older](https://github.com/energiegedrag-nl/dsmr-info), `YYMMDDhhmmss` timestamps are processed properly, even during the transition from summertime to wintertime.
+  * For [DSMR3 and older](https://github.com/energiegedrag-nl/dsmr-info), `YYMMDDhhmmss` timestamps are processed properly, even during the transition from summertime to wintertime. These timestamps only come with gas meter readings: electricity meter readings get the scheduled time of the measurement round (whole 10 minutes), like the measurements of other NeedForHeat devices.
   *  For [DSMR4 and newer](https://github.com/energiegedrag-nl/dsmr-info), `YYMMDDhhmmssX` timestamps are processed properly, X=`S` means summertime. and X=`W` means wintertime.
 * Discards inaccurate measurements (e.g., sporadic errors exhibited by [Sagemcom XS210 ESMR5 - E0047](https://github.com/energiegedrag-nl/dsmr-info))
 * Support Wi-Fi provisioning reset by holding down the K button (labeled as GPIO12 (SW3) on the PCB) for more than 10 seconds.
