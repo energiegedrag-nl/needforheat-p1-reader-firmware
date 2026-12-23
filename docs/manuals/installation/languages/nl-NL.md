@@ -53,6 +53,11 @@ De module wordt uitgeschakeld geleverd. Het scherm toont dan **Info? Scan!**, me
 
 Druk kort op de **aan-knop aan de zijkant** (niet op het wieltje). Het scherm ververst en toont een andere QR-code, de koppelcode, met onderaan **Scan met app** en **Aan**.
 
+Zo ziet u op het scherm of de module uit of aan staat:
+
+- **Uit** en **Zet aan**: de module is uit en doet niets. De QR-code (**Info? Scan!**) is voor de camera van uw telefoon.
+- **Scan met app** en **Aan**: de module is aan en wacht op de app. De QR-code is nu de koppelcode; die werkt alleen in de NeedForHeat-app.
+
 Koppel binnen 15 minuten (stap 5). Lukt dat niet, dan schakelt de module zichzelf weer uit en staat er **Uit** onderaan; druk dan opnieuw op de aan-knop.
 
 ## 5. Koppel de module met de app

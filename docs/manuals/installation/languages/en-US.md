@@ -53,6 +53,11 @@ The module is delivered switched off. The screen shows **Info? Scan!**, with **U
 
 Briefly press the **power button on the side** (not the dial). The screen refreshes and shows another QR code, the pairing code, with **Scan met app** and **Aan** (on) at the bottom.
 
+This is how the screen shows whether the module is off or on:
+
+- **Uit** (off) and **Zet aan** (switch on): the module is off and does nothing. The QR code (**Info? Scan!**) is for your phone's camera.
+- **Scan met app** (scan with the app) and **Aan** (on): the module is on and waits for the app. The QR code is now the pairing code; it only works in the NeedForHeat app.
+
 Pair within 15 minutes (step 5). Otherwise the module switches itself off again and shows **Uit**; then press the power button again.
 
 ## 5. Pair the module with the app
