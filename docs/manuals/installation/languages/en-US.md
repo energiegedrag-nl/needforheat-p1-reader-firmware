@@ -49,15 +49,20 @@ Next to each socket there is a green light. It blinks when data goes over that c
 
 ## 4. Switch the module on
 
-The module is delivered switched off. The screen already shows a QR code, with **Uit** and **Zet aan** at the bottom: an e-ink screen keeps its image without power.
+The module is delivered switched off. The screen shows **Info? Scan!**, with **Uit** (off) and **Zet aan** (switch on) at the bottom: an e-ink screen keeps its image without power. Scan that QR code with your phone's camera; it leads to this manual and the app.
 
-Briefly press the **power button on the side** (not the dial). The screen refreshes: the bottom now shows **Scan met app** and **Aan** (on).
+Briefly press the **power button on the side** (not the dial). The screen refreshes and shows another QR code, the pairing code, with **Scan met app** and **Aan** (on) at the bottom.
+
+This is how the screen shows whether the module is off or on:
+
+- **Uit** (off) and **Zet aan** (switch on): the module is off and does nothing. The QR code (**Info? Scan!**) is for your phone's camera.
+- **Scan met app** (scan with the app) and **Aan** (on): the module is on and waits for the app. The QR code is now the pairing code; it only works in the NeedForHeat app.
 
 Pair within 15 minutes (step 5). Otherwise the module switches itself off again and shows **Uit**; then press the power button again.
 
 ## 5. Pair the module with the app
 
-In the NeedForHeat app, scan the QR code on the screen and follow the app.
+Scan the pairing code on the screen **in the NeedForHeat app** (not with your phone's camera) and follow the app.
 
 - As soon as the app is connected, you hear a beep. The screen then shows **Koppelen** with the same steps as the app: Bluetooth, Server, Wifi and Eerste meting.
 - Choose a Wi-Fi network on **2.4 GHz**. Most routers offer it next to 5 GHz. Networks with WPA3 only do not work; mixed WPA2/WPA3 does.

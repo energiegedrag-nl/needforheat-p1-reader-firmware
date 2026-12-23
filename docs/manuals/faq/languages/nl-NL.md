@@ -94,8 +94,8 @@ Draai het wieltje aan de zijkant omhoog of omlaag: het menu gaat open. Gebeurt e
 Tussen twee metingen staat de module meestal uit, om stroom te sparen. Het e-inkscherm houdt het laatste beeld vast, ook zonder stroom: de module lijkt wakker, ook als hij dat niet is.
 
 - **Het scherm toont de metingen**: druk kort op de **aan/uit-knop aan de zijkant**. De module gaat aan en opent het menu.
-- **Het scherm toont een QR-code met *Info? Scan!***: de module is uitgezet (vraag 10). Druk kort op de aan/uit-knop.
-- **Het scherm toont een QR-code met onderaan *Uit* en *Zet aan***: de module is nog niet gekoppeld en staat uit. Druk kort op de aan/uit-knop en koppel hem met de app (zie de installatiehandleiding).
+- **Het scherm toont een QR-code met *Info? Scan!*, zonder *Uit* en *Zet aan***: de module is uitgezet (vraag 10). Druk kort op de aan/uit-knop.
+- **Het scherm toont *Info? Scan!* met onderaan *Uit* en *Zet aan***: de module is nog niet gekoppeld en staat uit. Druk kort op de aan/uit-knop en koppel hem met de app (zie de installatiehandleiding).
 - **Het scherm verandert niet meer**: houd het wieltje 10 seconden ingedrukt. Na twee piepjes start de module opnieuw en wordt het scherm volledig opnieuw getekend.
 
 Reageert de module ook dan niet, dan is de batterij waarschijnlijk leeg: sluit de USB-adapter aan (vraag 6). Helpt dat niet, neem dan contact op.
