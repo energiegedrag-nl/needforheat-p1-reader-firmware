@@ -28,6 +28,8 @@ Het scherm ververst bij elke meting, dus de getallen zijn hooguit een kwartier o
 
 Dan leest de module geen gegevens uit de meter. Op het scherm staat **slimme meter**, met groot daaronder wat er mis is en onderaan wat u kunt doen:
 
+![Scherm met de melding dat de slimme meter niet gevonden is](../assets/meter-not-found.jpg)
+
 - **niet gevonden**: de module ziet geen meter. Zit de korte kabel in de **bovenste** aansluiting van de module en in de P1-poort van de meter, allebei met een klik? Gebruik de kabel uit de doos: een andere kabel kan verkeerd om bedraad zijn.
 - **stuurt niets**: de meter is aangesloten maar stuurt niets. Haal de kabel aan beide kanten even los en steek hem weer stevig in. Zit de kabel in de onderste aansluiting van de module? Wissel dan de kabels om: de kabel naar de meter hoort in de bovenste.
 - **slecht contact**: de meter levert te weinig stroom, meestal door een stekker die niet goed contact maakt. Steek de kabel aan beide kanten opnieuw in.

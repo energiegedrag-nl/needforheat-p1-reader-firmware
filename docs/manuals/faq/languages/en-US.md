@@ -28,6 +28,8 @@ The screen refreshes with every measurement, so the numbers are at most 15 minut
 
 Then the module reads no data from the meter. The screen shows **slimme meter** (smart meter), with what is wrong in large letters below it and what you can do at the bottom:
 
+![Screen with the message that the smart meter is not found](../assets/meter-not-found.jpg)
+
 - **niet gevonden** (not found): the module sees no meter. Is the short cable in the **upper** socket of the module and in the P1 port of the meter, both with a click? Use the cable from the box: another cable may be wired the other way round.
 - **stuurt niets** (sends nothing): the meter is connected but sends nothing. Unplug the cable at both ends for a moment and plug it in firmly again. Is the cable in the lower socket of the module? Then swap the cables: the cable to the meter belongs in the upper one.
 - **slecht contact** (bad contact): the meter supplies too little power, usually because a plug does not make good contact. Plug the cable in again at both ends.
