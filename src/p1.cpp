@@ -183,6 +183,23 @@ namespace
 #endif
 	}
 
+	/**
+	 * The meter was found and is being read: replaces the last overview ("niet gevonden" or an old reading), which would
+	 * otherwise come back for a moment when the menu closes. While the menu is open it is only stored, and drawn when
+	 * the menu closes; the reading itself replaces it.
+	 */
+	void ShowReadingMeter()
+	{
+#ifdef NFH_EINK_STATUS
+		Screen::Status screen;
+		screen.device = "P1";
+		screen.bigLabel = "slimme meter";
+		screen.bigValue = "wordt gelezen";
+		screen.tiles = {{"even geduld", ""}};
+		GenericESP32Firmware::DisplayStatus(screen);
+#endif
+	}
+
 	/** What the P1-BASE saw and set, to follow the charging on the server; also in a round without a telegram. */
 	void AddP1BaseMeasurements()
 	{
@@ -382,6 +399,7 @@ static void WatchCableInMenu(void *)
 			if (DeviceMenu::IdleBeforePowerOff_s() > 30)
 				continue; // in a submenu
 			ESP_LOGI("P1", "power on the P1 cable with the menu open: reading the meter now");
+			ShowReadingMeter(); // drawn when the menu closes
 			DeviceMenu::Close();
 			Scheduler::RequestRunNow();
 		}
@@ -400,6 +418,7 @@ void P1ReadAtStart()
 	if (!StartedByHand() || !(meterWasGone || wasSwitchedOff) || !p1base_meter_power())
 		return;
 	ESP_LOGI("P1", "started by hand on the meter after a time without: reading it now instead of the menu");
+	ShowReadingMeter();
 	DeviceMenu::Close();
 	Scheduler::RequestRunNow();
 }
@@ -454,6 +473,7 @@ static bool WaitForMeter(time_t nextRound)
 	if (startRound)
 	{
 		ESP_LOGI("P1", "power on the P1 cable: reading the meter now");
+		ShowReadingMeter();
 		Scheduler::RequestRunNow();
 	}
 	return startRound;
