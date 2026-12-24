@@ -53,3 +53,15 @@ jobs:
         env:
           PLATFORMIO_ENV: ${{ matrix.platformio_env }}
         run: pio run -e $PLATFORMIO_ENV
+
+      # Test branch only: the files to flash, without a release.
+      - name: Keep the binaries
+        if: matrix.platformio_env == 'M5STACK_COREINK_P1BASE_V3'
+        uses: actions/upload-artifact@v4
+        with:
+          name: p1-base-household
+          path: |
+            .pio/build/M5STACK_COREINK_P1BASE_V3/bootloader.bin
+            .pio/build/M5STACK_COREINK_P1BASE_V3/partitions.bin
+            .pio/build/M5STACK_COREINK_P1BASE_V3/ota_data_initial.bin
+            .pio/build/M5STACK_COREINK_P1BASE_V3/firmware.bin
