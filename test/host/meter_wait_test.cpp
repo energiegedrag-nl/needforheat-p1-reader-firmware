@@ -44,6 +44,13 @@ int main()
 
 	Check(Decide({t - 90000, stored, true, false, false, false}, until) == Action::WAIT && until == t - 90000 + WAIT_S, "the clock went back: at most one wait");
 
+	// 24-12-2026: flashed on USB, the wait ended, USB pulled out and carried to the meter: it was off and saw nothing.
+	Check(Decide({t + 900, stored, true, false, false, false, true}, until) == Action::WAIT && until == t + 900 + WAIT_S, "on USB: wait again");
+	Check(Decide({t + 900, 0, true, true, false, true, true}, until) == Action::NONE && until == 0, "on USB with a meter that answers: no wait");
+	Check(EndInRound(t + 600, t + 300) == t + 295, "the wait goes on in the next round");
+	Check(EndInRound(t + 20, t + 300) == t + 230, "the wait ends between two rounds: sleep only just before the next one");
+	Check(EndInRound(t + 250, t + 300) == t + 295, "the wait ends just before the round: stay on");
+
 	printf(s_failed ? "%d checks failed\n" : "meter_wait_test: all passed\n", s_failed);
 	return s_failed ? 1 : 0;
 }

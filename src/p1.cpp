@@ -424,7 +424,7 @@ void P1ReadAtStart()
 }
 
 /**
- * Without a meter: stay on for 10 minutes and read it as soon as there is power on the P1 cable (see MeterWait). A DSMR 2/3
+ * Without a meter: stay on for 10 minutes (on USB: almost all the time) and read it as soon as there is power on the P1 cable (see MeterWait). A DSMR 2/3
  * meter gives no power: that one is read in the next round. Returns true when a round has to start now.
  */
 static bool WaitForMeter(time_t nextRound)
@@ -439,6 +439,7 @@ static bool WaitForMeter(time_t nextRound)
 	round.readTried = s_readTried;
 	round.telegramOk = s_telegramOk;
 	round.newStartByHand = newStart && StartedByHand();
+	round.newStartOnUsb = newStart && M5CoreInkSpecific::ExternalPower();
 	round.meterPower = p1base_meter_power();
 	newStart = false;
 
@@ -452,7 +453,7 @@ static bool WaitForMeter(time_t nextRound)
 	bool startRound = action == MeterWait::Action::READ_NOW;
 	if (!startRound)
 	{
-		const int64_t end = std::min<int64_t>(until, static_cast<int64_t>(nextRound) - 5);
+		const int64_t end = MeterWait::EndInRound(until, nextRound);
 		ESP_LOGI("P1", "no meter: staying on for up to %d s", static_cast<int>(end - round.now));
 		while (!startRound && time(nullptr) < end)
 		{
