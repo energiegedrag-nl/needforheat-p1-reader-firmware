@@ -1,3 +1,4 @@
+#include "telegram_find.h"
 #include "P1Config.h"
 #include "abr.h"
 #include "telegram_arrival.h"
@@ -490,34 +491,41 @@ P1Data p1Read()
         //Write DRQ pin low again (otherwise P1 port keeps transmitting every second);
         gpio_set_level(PIN_DRQ, DRQ_OFF);
 
-        //Allcoate a buffer with the size of the P1 UART buffer to store P1 data:
-        uint8_t *data = (uint8_t *)malloc(P1_BUFFER_SIZE);
+        //Allocate a buffer with the size of the P1 UART buffer to store P1 data; one more for the terminator:
+        uint8_t *data = (uint8_t *)malloc(P1_BUFFER_SIZE + 1);
+        if (data == NULL)
+        {
+            ESP_LOGE("P1", "No memory for the P1 data");
+            return p1Measurements;
+        }
 
         //Read data from the P1 UART:
         int uartDataSize = uart_read_bytes(P1PORT_UART_NUM, data, P1_BUFFER_SIZE, 20 / portTICK_PERIOD_MS);
 
         //If data is received:
         if (uartDataSize > 0) {
+            data[uartDataSize] = 0; // the CRC is read as a string
             ESP_LOGD("P1", "data: %.*s", uartDataSize, data);
             //Trim the received message to contain only the necessary data and store the CRC as an unsigned int:
-            char *p1MessageStart = strchr((const char *)data, '/'); //Find the position of the start-of-message character ('/')
-            char *p1MessageEnd = NULL;
-            //Only look for end if a start is found:
-            if (p1MessageStart != NULL) p1MessageEnd = strchr((const char *)p1MessageStart, '!');   //Find the position of the end-of-message character ('!')
+            size_t messageStart = 0;
+            size_t messageLength = 0;
+            uint8_t *p1Message = NULL;
 
-            //Check if a message is received:
-            if (p1MessageEnd != NULL) {
+            //Check if a whole message is received that fits, with its terminator:
+            if (telegram_find((const char *)data, (size_t)uartDataSize, P1_MESSAGE_SIZE - 1, &messageStart, &messageLength)) {
+                //Allocate memory to copy the trimmed message into
+                p1Message = malloc(P1_MESSAGE_SIZE);
+            }
+            if (p1Message != NULL) {
 
                 //Convert the CRC from string to int:
-                unsigned int receivedCRC;
+                unsigned int receivedCRC = 0;
                 //Start the scanf one char after the end-of-message symbol (location of CRC16), and read a 4-symbol hex number
-                sscanf(p1MessageEnd + 1, "%4X", &receivedCRC);
-                //Allocate memory to copy the trimmed message into
-                uint8_t *p1Message = malloc(P1_MESSAGE_SIZE);
+                bool hasCRC = sscanf((const char *)data + messageStart + messageLength, "%4X", &receivedCRC) == 1;
                 //Trim the message to only include 1 full P1 port message:
-                uartDataSize = (int) (p1MessageEnd - p1MessageStart) + 1;
-                memcpy(p1Message, p1MessageStart, uartDataSize);
-                p1Message[uartDataSize] = 0; //Add zero terminator to end of message
+                uartDataSize = (int)messageLength;
+                memcpy(p1Message, data + messageStart, messageLength);
+                p1Message[messageLength] = 0; //Add zero terminator to end of message
                 ESP_LOGD("P1", "Trimmed message length: %d bytes)", uartDataSize);
 
                 //Calculate the CRC of the trimmed message:
@@ -525,9 +533,10 @@ P1Data p1Read()
                 if (getBaudrate__b_s_1() == 9600)
                 {
                     receivedCRC = calculatedCRC;
+                    hasCRC = true;
                 }
                 //Check if CRC match:
-                if (calculatedCRC == receivedCRC) {
+                if (hasCRC && calculatedCRC == receivedCRC) {
                     //log received CRC and calculated CRC for debugging
                     if (getBaudrate__b_s_1() != 9600)
                     {
@@ -537,7 +546,7 @@ P1Data p1Read()
                     //extract the necessary data from the P1 payload into the struct and check for errors while decoding
                     int result = p1StringToStruct((const char *)p1Message, &p1Measurements);
 
-                    p1Measurements.arrival_us = telegram_arrival_at(&arrival, (size_t)(p1MessageStart - (char *)data));
+                    p1Measurements.arrival_us = telegram_arrival_at(&arrival, messageStart);
 
                     //Print the data from the struct to monitor for debugging:
                     printP1Data(&p1Measurements);              
