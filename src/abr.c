@@ -8,12 +8,14 @@
 static int32_t currentBaudrate_b_s_1 = 0;       // Initialize to a default value
 static bool initializedCurrentBaudrate_b_s_1 = false;
 
-QueueHandle_t interputQueue;
+// Times (int64_t, us) of the falling edges on the P1 line. Made once and kept: the interrupt handler may still be running
+// on the other core when a detection ends.
+static QueueHandle_t flankQueue = NULL;
 
 static void IRAM_ATTR gpio_interrupt_handler(void *args)
 {
-    long long int timeDelivered = esp_timer_get_time();
-    xQueueSendFromISR(interputQueue, &timeDelivered, NULL);
+    int64_t flankTime__us = esp_timer_get_time();
+    xQueueSendFromISR(flankQueue, &flankTime__us, NULL);
 }
 
 // gets baudrate to use from nvs
@@ -58,12 +60,15 @@ int32_t getBaudrate__b_s_1()
 // detects baudrate 
 int32_t detectBaudrate__b_s_1()
 {    
-    abrInit();
+    if (!abrInit())
+    {
+        return P1_UNKNOWN;
+    }
     //DRQ pin has inverter to pull up to 5V, which makes it active low:      
     gpio_set_level(PIN_DRQ, DRQ_ON);
     //measure the baudrate
 
-    int64_t bitFlankTimestamps__us[bufferSize];
+    int64_t bitFlankTimestamps__us[bufferSize + 1]; // [0]: the start; [1] to [bufferSize]: the flanks
     int32_t bitFlankInterval__us = 0;
     int32_t smallestBitFlankInterval__us = 0;
     int32_t baudrate__b_s_1 = P1_UNKNOWN;
@@ -78,13 +83,14 @@ int32_t detectBaudrate__b_s_1()
 
     while (detected < bufferSize && (esp_timer_get_time() < (5*1e6 + bitFlankTimestamps__us[0]))) //5 seconds after boot
     {
-        long long int timeDelivered;
-        if (xQueueReceive(interputQueue, &timeDelivered, portTICK_PERIOD_MS))
+        int64_t flankTime__us;
+        if (xQueueReceive(flankQueue, &flankTime__us, 1))
         {
             detected++;
-            bitFlankTimestamps__us[detected] = timeDelivered;
+            bitFlankTimestamps__us[detected] = flankTime__us;
         }
     }
+    abrStop();
 
 
     if(detected > 10)
@@ -119,18 +125,40 @@ int32_t detectBaudrate__b_s_1()
     return baudrate__b_s_1;
 }
 
-void abrInit()
+bool abrInit()
 {
+    if (flankQueue == NULL)
+    {
+        flankQueue = xQueueCreate(bufferSize, sizeof(int64_t));
+        if (flankQueue == NULL)
+        {
+            ESP_LOGE("abrInit", "No memory for the queue: no baudrate detection");
+            return false;
+        }
+    }
+    xQueueReset(flankQueue);
+
     esp_rom_gpio_pad_select_gpio(INPUT_PIN);
     gpio_set_direction(INPUT_PIN, GPIO_MODE_INPUT);
     gpio_pulldown_en(INPUT_PIN);
     gpio_pullup_dis(INPUT_PIN);
     gpio_set_intr_type(INPUT_PIN, GPIO_INTR_NEGEDGE);
 
-    interputQueue = xQueueCreate(bufferSize, sizeof(int));
-
     //gpio_install_isr_service(0);
     gpio_isr_handler_add(INPUT_PIN, gpio_interrupt_handler, (void *)INPUT_PIN);
+    gpio_intr_enable(INPUT_PIN);
+    return true;
+}
+
+/**
+ * Stop the interrupt on the P1 line. Left on, every falling edge kept interrupting the CPU for the rest of the time the
+ * device was on: tens of thousands per second while a telegram comes in, and more on a line that floats or picks up noise.
+ */
+void abrStop()
+{
+    gpio_intr_disable(INPUT_PIN);
+    gpio_set_intr_type(INPUT_PIN, GPIO_INTR_DISABLE);
+    gpio_isr_handler_remove(INPUT_PIN);
 }
 
 int32_t calculateBitInterval__us(int32_t baudrate__b_s_1)
@@ -188,15 +216,17 @@ void setBaudrate__b_s_1(int32_t baudrate__b_s_1)
         } else {
             ESP_LOGD("NVS","Opened");
 
-            if(currentBaudrate_b_s_1 == P1_UNKNOWN)
+            // The new value, not the current one: after "unknown" the detected baudrate was erased instead of stored, so
+            // every start detected it again.
+            if(baudrate__b_s_1 == P1_UNKNOWN)
             {
                 err = nvs_erase_key(nvsStorage, NVS_KEY_BAUDRATE);
-                ESP_LOGD("NVS","The value %ss is removed from nvs\n", NVS_KEY_BAUDRATE);
+                ESP_LOGD("NVS","The value %s is removed from nvs\n", NVS_KEY_BAUDRATE);
             }
             else
             {
                 err = nvs_set_i32(nvsStorage, NVS_KEY_BAUDRATE, baudrate__b_s_1);                 
-                ESP_LOGD("NVS","For key %s value % is stored in nvs\n", NVS_KEY_BAUDRATE, baudrate__b_s_1);
+                ESP_LOGD("NVS","For key %s value %" PRId32 " is stored in nvs\n", NVS_KEY_BAUDRATE, baudrate__b_s_1);
             }
 
             // Commit written value.

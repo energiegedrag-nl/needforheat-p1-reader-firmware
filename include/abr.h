@@ -9,6 +9,8 @@ extern "C"
 /**
  * --------LIBRARIES--------
  */
+#include <inttypes.h>
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -28,7 +30,8 @@ extern "C"
 
 int32_t getBaudrate__b_s_1();
 int32_t detectBaudrate__b_s_1();
-void abrInit();
+bool abrInit();
+void abrStop();
 int32_t calculateBitInterval__us(int32_t baudrate__b_s_1);
 int32_t findNearestBaudRate__b_s_1(int32_t * candidateBaudRates__b_s_1, int32_t measuredBaudRate_us);
 void setBaudrate__b_s_1(int32_t baudrate__b_s_1);

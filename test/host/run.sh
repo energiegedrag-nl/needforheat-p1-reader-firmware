@@ -7,3 +7,5 @@ ${CXX:-g++} -std=c++17 -O1 -I include -I test/host/stubs test/host/dsmr_timestam
 "$OUT/dsmr_timestamp_test"
 ${CXX:-g++} -std=c++17 -O1 -I include test/host/meter_wait_test.cpp -o "$OUT/meter_wait_test"
 "$OUT/meter_wait_test"
+${CXX:-g++} -std=c++17 -O1 -fsanitize=address -I include test/host/telegram_find_test.cpp -o "$OUT/telegram_find_test"
+"$OUT/telegram_find_test"
