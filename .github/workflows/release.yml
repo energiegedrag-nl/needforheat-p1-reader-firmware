@@ -98,6 +98,8 @@ jobs:
         run: |
           cd $BUILD_DIR
           zip $ARCHIVE_NAME.zip $ARCHIVE_FILES
+          # The bare app, for updates over Wi-Fi (OTAFirmwareUpdater::SetLocation in src/main.cpp).
+          cp firmware.bin firmware_${{ matrix.platformio_env }}.bin
       
       # Create a release draft if this tag is on the main branch.
       - name: Create draft release
@@ -108,4 +110,5 @@ jobs:
           prerelease: ${{ contains(inputs.tag || github.ref_name, '-') }}
           files: |
             ${{ env.BUILD_DIR }}/${{ env.ARCHIVE_NAME }}.zip
+            ${{ env.BUILD_DIR }}/firmware_${{ matrix.platformio_env }}.bin
             ${{ env.BUILD_DIR }}/firmware-signed_${{ matrix.platformio_env }}.bin

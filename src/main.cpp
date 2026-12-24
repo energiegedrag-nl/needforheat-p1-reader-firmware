@@ -1,6 +1,7 @@
 
 #include <generic_esp_32.hpp>
 #include <generic_tasks.hpp>
+#include <ota_firmware_updater.hpp>
 #include <scheduler.hpp>
 #include <p1.hpp>
 #include <p1base_v3.h>
@@ -99,6 +100,13 @@ extern "C" void app_main(void)
 	M5CoreInkSpecific::ExpectOtherCharger();
 #endif
 
+	// Updates over Wi-Fi, only with power from outside. Every release has a file per board (release.yml); a build for
+	// a board without one does not update.
+#if defined(NFH_BOARD_P1BASE_V3)
+	OTAFirmwareUpdater::SetLocation("energiegedrag-nl", "needforheat-p1-reader-firmware", "firmware_M5STACK_COREINK_P1BASE_V3.bin");
+#elif defined(ESP32DEV)
+	OTAFirmwareUpdater::SetLocation("energiegedrag-nl", "needforheat-p1-reader-firmware", "firmware_ESP32DEV.bin");
+#endif
 	GenericESP32Firmware::Initialize(DEVICE_TYPE_NAME);
 
 #ifdef NFH_BOARD_P1BASE_V3
