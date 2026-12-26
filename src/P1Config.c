@@ -433,21 +433,51 @@ static void waitForTelegrams(int duration_ms, TelegramArrival *arrival)
     }
 }
 
+/** Set up the UART and the pins, once per start. */
+static void initP1Once()
+{
+    static bool done = false;
+    if (done)
+        return;
+    initP1UART();
+    initGPIO_P1();
+    done = true;
+}
+
+/** Request data and keep requesting, to notice that a meter is connected (see WaitForMeter). */
+void p1ListenStart()
+{
+    initP1Once();
+    uart_flush_input(P1PORT_UART_NUM);
+    gpio_set_level(PIN_DRQ, DRQ_ON);
+}
+
+/**
+ * How many bytes came in since the last call; they are thrown away. At the wrong baud rate they are garbage, but there
+ * are many of them. Without a cable the line is steady: at most one byte (a break).
+ */
+size_t p1ListenBytes()
+{
+    size_t length = 0;
+    if (uart_get_buffered_data_len(P1PORT_UART_NUM, &length) != ESP_OK)
+        length = 0;
+    uart_flush_input(P1PORT_UART_NUM);
+    return length;
+}
+
+void p1ListenStop()
+{
+    gpio_set_level(PIN_DRQ, DRQ_OFF);
+}
+
 P1Data p1Read()
 {
-    //little init check to prevent unnecessery loops.
-    static int uartInit = 0;
     int32_t baudrate__b_s_1 = P1_UNKNOWN;
     //create struct
     P1Data p1Measurements;
     initializeP1Data(&p1Measurements);
 
-    if (!uartInit)
-    {
-        initP1UART();
-	    initGPIO_P1();
-        uartInit = 1;
-    }
+    initP1Once();
 
     baudrate__b_s_1 = getBaudrate__b_s_1();
     if (baudrate__b_s_1 == P1_UNKNOWN)

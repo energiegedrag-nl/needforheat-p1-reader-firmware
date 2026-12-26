@@ -1,20 +1,30 @@
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 /**
  * How long a CoreInk without a meter stays on after a round, so that it reads the meter within seconds when the cable is
- * plugged in: power on the P1 cable cannot switch a CoreInk on. Header-only, for test/host/meter_wait_test.cpp.
+ * plugged in: the P1 cable cannot switch a CoreInk on. Header-only, for test/host/meter_wait_test.cpp.
  */
 namespace MeterWait
 {
 	constexpr int64_t WAIT_S = 10 * 60;
 	constexpr int64_t SLEEP_BEFORE_ROUND_S = 70; // enough for the scheduler to really switch off (see P1ChargeWindow)
 
+	// A meter without power on the cable (DSMR 2/3, a cable of 4 wires, some splitters) is noticed by its data.
+	constexpr size_t DATA_BYTES = 100;		 // within one step of the wait; a telegram has hundreds, a plug that bounces a few
+	constexpr int MAX_ROUNDS_WITHOUT_TELEGRAM = 3; // started by data that was no telegram: noise must not keep starting rounds
+
+	inline bool DataFromMeter(size_t bytes, int roundsWithoutTelegram)
+	{
+		return bytes >= DATA_BYTES && roundsWithoutTelegram < MAX_ROUNDS_WITHOUT_TELEGRAM;
+	}
+
 	// Values of storedUntil that are no time.
 	constexpr int64_t UNKNOWN = -1;			  // never stored: the first start with this firmware
 	constexpr int64_t ANSWERED = 0;			  // the meter answered last time, and gave power
-	constexpr int64_t ANSWERED_NO_POWER = 1; // ... and gave no power (DSMR 2/3): the cable cannot tell when it is back
+	constexpr int64_t ANSWERED_NO_POWER = 1; // ... and gave no power (DSMR 2/3): only its data can tell that it is back
 
 	/** What is known at the end of a round. */
 	struct Round
@@ -32,7 +42,7 @@ namespace MeterWait
 	{
 		NONE,	  // switch off as usual
 		READ_NOW, // the meter is back, and this start did not read it yet
-		WAIT	  // stay on until `until`, or until there is power on the cable
+		WAIT	  // stay on until `until`, or until there is power or data on the cable
 	};
 
 	/**

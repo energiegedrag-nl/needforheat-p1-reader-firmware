@@ -119,6 +119,9 @@ unsigned int CRC16(unsigned int crc, unsigned char *buf, int len);
 int p1StringToStruct(const char *p1String, P1Data *p1Struct);
 void printP1Error(int errorType);
 P1Data p1Read();
+void p1ListenStart();
+size_t p1ListenBytes();
+void p1ListenStop();
 int8_t getIsAtLeastDSMR5();
 void setIsAtLeastDSMR5(int8_t dsmrVersion);
 
