@@ -424,13 +424,17 @@ void P1ReadAtStart()
 }
 
 /**
- * Without a meter: stay on for 10 minutes (on USB: almost all the time) and read it as soon as there is power on the P1 cable (see MeterWait). A DSMR 2/3
- * meter gives no power: that one is read in the next round. Returns true when a round has to start now.
+ * Without a meter: stay on for 10 minutes (on USB: almost all the time) and read it as soon as there is power or data on the P1 cable
+ * (see MeterWait). Data is requested all that time: a DSMR 2/3 meter gives no power, nor does a cable of 4 wires (26-12-2026: such a
+ * meter was plugged in again and nothing happened). Returns true when a round has to start now.
  */
 static bool WaitForMeter(time_t nextRound)
 {
 	constexpr uint32_t STEP_MS = 2000;
 	static bool newStart = true;
+	static int roundsWithoutTelegram = 0; // started by data on the cable
+	if (s_telegramOk)
+		roundsWithoutTelegram = 0;
 
 	const int64_t stored = StoredWait();
 	MeterWait::Round round = {};
@@ -455,10 +459,12 @@ static bool WaitForMeter(time_t nextRound)
 	{
 		const int64_t end = MeterWait::EndInRound(until, nextRound);
 		ESP_LOGI("P1", "no meter: staying on for up to %d s", static_cast<int>(end - round.now));
+		p1ListenStart();
 		while (!startRound && time(nullptr) < end)
 		{
 			if (Scheduler::DelayOrRunNow(pdMS_TO_TICKS(STEP_MS)))
 			{
+				p1ListenStop();
 				p1base_read_done();
 				return true; // "Nu meten"
 			}
@@ -468,12 +474,19 @@ static bool WaitForMeter(time_t nextRound)
 				vTaskDelay(pdMS_TO_TICKS(1000));
 				startRound = p1base_meter_power();
 			}
+			if (!startRound && MeterWait::DataFromMeter(p1ListenBytes(), roundsWithoutTelegram))
+			{
+				roundsWithoutTelegram++;
+				vTaskDelay(pdMS_TO_TICKS(1000)); // the plug may still be moving
+				startRound = true;
+			}
 		}
+		p1ListenStop();
 		p1base_read_done(); // stayed on for this, not because of USB
 	}
 	if (startRound)
 	{
-		ESP_LOGI("P1", "power on the P1 cable: reading the meter now");
+		ESP_LOGI("P1", "power or data on the P1 cable: reading the meter now");
 		ShowReadingMeter();
 		Scheduler::RequestRunNow();
 	}

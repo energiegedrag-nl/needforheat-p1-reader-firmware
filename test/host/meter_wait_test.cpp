@@ -51,6 +51,11 @@ int main()
 	Check(EndInRound(t + 20, t + 300) == t + 230, "the wait ends between two rounds: sleep only just before the next one");
 	Check(EndInRound(t + 250, t + 300) == t + 295, "the wait ends just before the round: stay on");
 
+	// 26-12-2026: a meter on a cable of 4 wires (no power) came back during the wait and was not noticed.
+	Check(DataFromMeter(700, 0), "a telegram without power on the cable");
+	Check(!DataFromMeter(0, 0) && !DataFromMeter(1, 0), "no cable: nothing, or one break");
+	Check(DataFromMeter(700, MAX_ROUNDS_WITHOUT_TELEGRAM - 1) && !DataFromMeter(700, MAX_ROUNDS_WITHOUT_TELEGRAM), "noise does not keep starting rounds");
+
 	printf(s_failed ? "%d checks failed\n" : "meter_wait_test: all passed\n", s_failed);
 	return s_failed ? 1 : 0;
 }
