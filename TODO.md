@@ -6,7 +6,7 @@ Items that touch several repositories are written out in full in one *lead* repo
 
 ## Now: needed to run at home this winter
 
-- [ ] <a id="p1base3"></a>**Test the P1-BASE v3 support on hardware.** Charge window, LED dimmer and diagnosis; check the e-ink screens 8 and 9 on the panel. Also affects: needforheat-p1-base-hardware.
+- [ ] <a id="p1base3"></a>**Test the P1-BASE v3 on other smart meters.** It reads a DSMR 5 meter, with and without 5 V on the cable. Still to do: DSMR 2, 3 and 4 meters, and another meter than before (it should read in the same round). Also affects: needforheat-p1-base-hardware.
 
 
 ## Soon: robustness and correctness
