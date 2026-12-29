@@ -134,6 +134,8 @@ Ready:
 * Support Wi-Fi provisioning reset by holding down the K button (labeled as GPIO12 (SW3) on the PCB) for more than 10 seconds.
 
 * Support for the P1-BASE v3 (charge window, LED dimmer, diagnosis): in use on a DSMR 5 meter, other meters still to be tested.
+* Optional [BatteryBASE](https://github.com/energiegedrag-nl/needforheat-battery-base-hardware) (three AAA cells) behind the [P1-BASE](https://github.com/energiegedrag-nl/needforheat-p1-base-hardware), for meters that give no power.
+* From the generic firmware, on the M5Stack CoreInk: measurements are kept on flash when there is no Wi-Fi or power and sent later, firmware updates over the air, WPA3 networks and phone hotspots.
 
 To-do: see [TODO.md](TODO.md).
 
