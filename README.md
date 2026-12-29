@@ -39,6 +39,7 @@ The NeedForHeat P1 Reader, in addition to [generic data sent by any NeedForHeat 
 | P1 port   | `e_meter_time__str`         | [-]     | %s     | 0:05:00           | time of the telegram as the meter sent it (DSMR 4 and later): `YYMMDDhhmmssX`, Europe/Amsterdam, `S` summer or `W` winter time |
 | P1 port   | `g_meter_time__str`         | [-]     | %s     | 0:05:00           | time of the gas reading as the meter sent it; DSMR 2 and 3 without `S` or `W` |
 | P1 port   | `meter_clock_skew__s`       | s       | %.2f   | once per NTP sync (about daily on a CoreInk) | how far the meter's clock is off (DSMR 4 and later; positive: behind); the meter counts whole seconds, so 0 to 1 s is right |
+| P1 port   | `p1_diagnosis__str`         | [-]     | %s     | only when something is wrong | why the meter could not be read (well): the problem, how many bytes came in, the shortest time between two falling edges (17 µs at 115200 b/s, 208 µs at 9600 b/s, 0 when not measured) and the serial setting, e.g. `no telegram, 812 bytes, 17 us, 115200 8N1`. The bytes themselves only go to the USB log: they can hold the serial number of the meter |
 | Bluetooth  | `occupancy__p`         | [-]   | %u   | 0:10:00           | number of smartphones responding to Bluetooth name request (only if enabled compile time)                       |
 
 The P1 port is read every 5 minutes with power from outside (the meter or USB), so there is a reading at each quarter of an hour, and every 15 minutes on battery. With power the measurements are uploaded each quarter of an hour, on battery every 3 hours. The heartbeat and the battery voltage are measured every 15 minutes. The device reports the interval it uses as `measurement_interval__s`.
@@ -128,6 +129,7 @@ Ready:
 * Utilizes timestamps provided by the P1 port whenever available for measurement timestamps, assumiong `Europe/Amsterdam` timezone.
   * For [DSMR3 and older](https://github.com/energiegedrag-nl/dsmr-info), `YYMMDDhhmmss` timestamps are processed properly, even during the transition from summertime to wintertime. These timestamps only come with gas meter readings: electricity meter readings get the scheduled time of the measurement round (whole 10 minutes), like the measurements of other NeedForHeat devices.
   *  For [DSMR4 and newer](https://github.com/energiegedrag-nl/dsmr-info), `YYMMDDhhmmssX` timestamps are processed properly, X=`S` means summertime. and X=`W` means wintertime.
+* On another meter than before (or after a meter was replaced), the serial port configuration is detected again within the same round.
 * Discards inaccurate measurements (e.g., sporadic errors exhibited by [Sagemcom XS210 ESMR5 - E0047](https://github.com/energiegedrag-nl/dsmr-info))
 * Support Wi-Fi provisioning reset by holding down the K button (labeled as GPIO12 (SW3) on the PCB) for more than 10 seconds.
 

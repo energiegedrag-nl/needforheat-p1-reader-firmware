@@ -3,6 +3,9 @@
 #include "abr.h"
 #include "telegram_arrival.h"
 #include <esp_timer.h>
+#ifdef NFH_BOARD_P1BASE_V3
+#include "p1base_v3.h"
+#endif
 
 #define P1_MEASUREMENT_INTERVAL_MS 5 * 60 * 1000 //milliseconds (5 min * 60  s/min * 1000 ms/s)
 
@@ -104,263 +107,6 @@ unsigned int CRC16(unsigned int crc, unsigned char *buf, int len) {
     }
     return crc;
 }
-
-int extractValue(const char *p1String, const char *pattern, void *valuePtr) {
-    // Find the first occurrence of '%' character in the pattern
-    char *firstPercent = strchr(pattern, '%');
-    
-    // Calculate the length until the first '%' character
-    size_t shortenedPatternLength = firstPercent ? (size_t)(firstPercent - pattern) : strlen(pattern);
-
-    // Create a shortened pattern based on the calculated length
-    char shortenedPattern[shortenedPatternLength + 1];
-    snprintf(shortenedPattern, sizeof(shortenedPattern), "%.*s", (int)shortenedPatternLength, pattern);
-    
-    char *pos = strstr(p1String, shortenedPattern);
-    if (pos == NULL || sscanf(pos, pattern, valuePtr) != 1) {
-        ESP_LOGE("pattern value not found", "pattern: %s, in p1String: %s", pattern, p1String);
-        return -1; // Value not found or couldn't be parsed
-    }
-    return 1; // Success
-}
-
-int extract2Values(const char *p1String, const char *pattern, void *valuePtr1, void *valuePtr2) {
-    // Find the first occurrence of '%' character in the pattern
-    char *firstPercent = strchr(pattern, '%');
-    
-    // Calculate the length until the first '%' character
-    size_t shortenedPatternLength = firstPercent ? (size_t)(firstPercent - pattern) : strlen(pattern);
-
-    // Create a shortened pattern based on the calculated length
-    char shortenedPattern[shortenedPatternLength + 1];
-    snprintf(shortenedPattern, sizeof(shortenedPattern), "%.*s", (int)shortenedPatternLength, pattern);
-
-    char *pos = strstr(p1String, shortenedPattern);
-    if (pos == NULL || sscanf(pos, pattern, valuePtr1, valuePtr2) != 2) {
-        ESP_LOGE("pattern values not found", "pattern: %s, in p1String: %s", pattern, p1String);
-        return -1; // Values not found or couldn't be parsed
-    }
-    return 2; // Success
-}
-
-int extract3Values(const char *p1String, const char *pattern, void *valuePtr1, void *valuePtr2, void *valuePtr3) {
-    // Find the first occurrence of '%' character in the pattern
-    char *firstPercent = strchr(pattern, '%');
-    
-    // Calculate the length until the first '%' character
-    size_t shortenedPatternLength = firstPercent ? (size_t)(firstPercent - pattern) : strlen(pattern);
-
-    // Create a shortened pattern based on the calculated length
-    char shortenedPattern[shortenedPatternLength + 1];
-    snprintf(shortenedPattern, sizeof(shortenedPattern), "%.*s", (int)shortenedPatternLength, pattern);
-
-    char *pos = strstr(p1String, shortenedPattern);
-    if (pos == NULL || sscanf(pos, pattern, valuePtr1, valuePtr2) != 3) {
-        ESP_LOGE("pattern values not found", "pattern: %s, in p1String: %s", pattern, p1String);
-        return -1; // Values not found or couldn't be parsed
-    }
-    return 3; // Success
-}
-
-void initializeP1Data(P1Data* data) {
-    ESP_LOGD("initializeP1Data", "started");
-    // Set numeric fields to "unknown" value
-    data->dsmrVersion = P1_UNKNOWN;
-    data->e_use_lo_cum__kWh = P1_UNKNOWN;
-    data->e_use_hi_cum__kWh = P1_UNKNOWN;
-    data->e_ret_lo_cum__kWh = P1_UNKNOWN;
-    data->e_ret_hi_cum__kWh = P1_UNKNOWN;
-    data->g_use_cum__m3 = P1_UNKNOWN;
-    data->arrival_us = 0;
-    ESP_LOGD("initializeP1Data", "numbers done");
-
-    // Set character arrays to an empty string value
-    data->dsmrTimestamp_e[0] = '\0';
-    data->dsmrTimestamp_g[0] = '\0';
-    //data->meter_code__hex[0] = '\0';
-    ESP_LOGD("initializeP1Data", "strings done");
-}
-
-/**
- * @brief Convert data read from P1 port into the struct
- *
- * @param p1String String received from the P1 port
- * @param p1Struct pointer to struct to save the data in
- *
- * @return Success (0) or error for missing datatype for error-check
- *
- */
-int p1StringToStruct(const char *p1String, P1Data *p1Struct) {
-    //Use strstr() from string library to find OBIS references to datatypes of P1 message
-    //See https://www.netbeheernederland.nl/_upload/Files/Slimme_meter_15_a727fce1f1.pdf at page 20 for definitions:
-
-    //strstr() returns null when string is not found, can be used to check for errors
-
-    //REVIEW: should packaging into struct be omitted and directly package into JSON format?ol
-
-    unsigned int n;
-
-    //Actual power (optional, for the screen only): OBIS 1-0:1.7.0 and 1-0:2.7.0; no error when absent
-    p1Struct->e_use__kW = P1_UNKNOWN;
-    p1Struct->e_ret__kW = P1_UNKNOWN;
-    const char *pos_power = strstr(p1String, "1-0:1.7.0(");
-    if (pos_power == NULL || sscanf(pos_power, "1-0:1.7.0(%lf", &p1Struct->e_use__kW) != 1) {
-        p1Struct->e_use__kW = P1_UNKNOWN;
-    }
-    pos_power = strstr(p1String, "1-0:2.7.0(");
-    if (pos_power == NULL || sscanf(pos_power, "1-0:2.7.0(%lf", &p1Struct->e_ret__kW) != 1) {
-        p1Struct->e_ret__kW = P1_UNKNOWN;
-    }
-
-    //DSMR version: OBIS reference 1-3:0.2.8
-    if (getBaudrate__b_s_1() == 9600) {
-        ESP_LOGI("baudrate", "9600");
-
-        // For DSMR 2 and DSMR 3 smart meters, the DSMR version is not specified in the telegram, but it can be derived from start of telegram: 
-        // DSMR2 starts with '/XXX3', according to
-        // - http://77.161.176.191/domoticx/handleidingen/p1-poort/P1%20Companion%20Standard%20DSMR%20v2.1%20%282008-02-04%29%20EnergieNed.7z, p.5
-        // - http://77.161.176.191/domoticx/handleidingen/p1-poort/P1%20Companion%20Standard%20DSMR%20v2.2%20%282008-04-18%29%20Enbin.7z, p.10
-        // - http://77.161.176.191/domoticx/handleidingen/p1-poort/P1%20Companion%20Standard%20DSMR%20v2.31%20%282009-01-08%29%20Netbeheer%20Nederland.7z, p.10
-        // DSMR3 starts with '/XXX5', according to
-        // - http://77.161.176.191/domoticx/handleidingen/p1-poort/P1%20Companion%20Standard%20DSMR%20v3.0%20%282010-03-24%29%20Netbeheer%20Nederland.7z, p.10
-        // where 'XXX' are three arbitrary characters  
-        if (p1String[4] == '3') {
-            p1Struct->dsmrVersion = 2.2; // we have no way of knowing whether it's 2.1 or 2.2; we assume 2.2
-        } else if (p1String[4] == '5') {
-            p1Struct->dsmrVersion = 3.0;
-        } else {
-            ESP_LOGE("XXXZ dsmr version detection", "p1String: %s", p1String);
-            ESP_LOGE("XXXZ dsmr version detection", "p1String[4]: %c", p1String[4]);
-            ESP_LOGE("XXXZ dsmr version detection", "p1String[4] neither '3' nor '5'");
-            return P1_ERROR_DSMR_NOT_FOUND;
-        }
-    } else {
-        ESP_LOGI("baudrate", "115200");
-        // For smart meters with version DSMR 4 and up, the DSMR version should be specified in the telegram 
-        unsigned int versionInt;
-        if (extractValue(p1String, "1-3:0.2.8(%2u)", &versionInt) != 1) {
-            p1Struct->dsmrVersion = P1_UNKNOWN;
-            ESP_LOGE("OBIS 1-3:0.2.8(dd) dsmr version detection", "p1String: %s", p1String);
-            ESP_LOGE("OBIS 1-3:0.2.8(dd) dsmr version detection", "p1String[4]: %c", p1String[4]);
-            return P1_ERROR_DSMR_NOT_FOUND;
-        } else {
-            p1Struct->dsmrVersion = (float)versionInt / 10.0;
-        }
-    }
-    setIsAtLeastDSMR5(p1Struct->dsmrVersion);     
-
-    //elecUsedT1 OBIS reference: 1-0:1.8.1; specification states fixed 3 decimal float:
-    if (extractValue(p1String, "1-0:1.8.1(%lf*kWh)", &(p1Struct->e_use_lo_cum__kWh)) != 1) {
-        return P1_ERROR_ELECUSEDT1_NOT_FOUND; // elecUsedT1 value not found
-    }
-
-    //elecUsedT2 OBIS reference: 1-0:1.8.2
-    if (extractValue(p1String, "1-0:1.8.2(%lf*kWh)", &p1Struct->e_use_hi_cum__kWh) != 1) {
-        return P1_ERROR_ELECUSEDT2_NOT_FOUND;
-    }
-
-    //elecReturnT1 OBIS reference: 1-0:2.8.1
-    if (extractValue(p1String, "1-0:2.8.1(%lf", &p1Struct->e_ret_lo_cum__kWh) != 1) {
-        return P1_ERROR_ELECRETURNT1_NOT_FOUND; // Failed to read elecDeliveredT1 value
-    }
-
-    //elecReturnT2 OBIS reference 1-0:2.8.2
-    if (extractValue(p1String, "1-0:2.8.2(%lf", &p1Struct->e_ret_hi_cum__kWh) != 1) {
-        return P1_ERROR_ELECRETURNT2_NOT_FOUND; // Failed to read elecDeliveredT2 value
-    }    
-
-    if (p1Struct->dsmrVersion < 3.0) {
-        //DSMR2 smart meters
-        ESP_LOGI("DSMR", "version 2");
-
-        //meter code OBIS: 0-0:42.0.0 
-        if (extractValue(p1String, "0-0:42.0.0(%10s", &p1Struct->meter_code__hex) != 1) {
-            return P1_ERROR_METER_CODE_NOT_FOUND;
-        }
-        else {
-            p1Struct->meter_code__hex[10] = '\0'; //add a zero terminator at the end to read as string
-        }
-
-        if (extract3Values(p1String,"7-0:23.%u.0(%12s)(%lf)", &n, &p1Struct->dsmrTimestamp_g, &p1Struct->g_use_cum__m3) !=3) {;
-            return P1_ERROR_GAS_READING_NOT_FOUND;
-        }
-        else {
-            p1Struct->dsmrTimestamp_g[12] = 0; //Add a null terminator to print it as a string
-        }
-
-    } else if (p1Struct->dsmrVersion < 4.0) {
-        //DSMR3 smart meters
-        ESP_LOGI("DSMR", "version 3");
-
-        //meter code OBIS: 0-0:96.1.1
-        if (extractValue(p1String, "0-0:96.1.1(%10s", &p1Struct->meter_code__hex) != 1) {
-            return P1_ERROR_METER_CODE_NOT_FOUND;
-        }
-        else {
-            p1Struct->meter_code__hex[10] = '\0'; //add a zero terminator at the end to read as string
-        }
-
-        //Gas reading OBIS: 0-n:24.3.0 //n can vary depending on which channel it is installed
-        if (extractValue(p1String, ":24.3.0(%12s)", &p1Struct->dsmrTimestamp_g) !=1) {
-            return P1_ERROR_GAS_READING_NOT_FOUND;
-        } else {
-            p1Struct->dsmrTimestamp_g[12] = '\0'; //add a zero terminator at the end to read as string
-        }
-        
-        char *pos_g_use_cum__m3 = strstr(p1String, ":24.2.1)(m3)");
-        if (pos_g_use_cum__m3 != NULL) {
-            // Move past ":24.2.1)(m3)"
-            pos_g_use_cum__m3 += strlen(":24.2.1)(m3)");
-            
-            // Skip any following CR LF characters
-            while (*pos_g_use_cum__m3 == '\r' || *pos_g_use_cum__m3 == '\n') {
-                pos_g_use_cum__m3++;
-            }
-            
-            if (extractValue(pos_g_use_cum__m3, "(%lf)", &p1Struct->g_use_cum__m3) != 1) {
-                return P1_ERROR_GAS_READING_NOT_FOUND;
-            }
-        } else { 
-            // Handle case when ":24.2.1)(m3)" is not found
-            return P1_ERROR_GAS_READING_NOT_FOUND;
-        
-        }
-
-
-    } else {
-        // DSMR4 or newer smart meters
-        ESP_LOGI("DSMR", "version 4 or newer");
-
-        //meter code OBIS: 0-0:96.1.1
-        if (extractValue(p1String, "0-0:96.1.1(%10s", &p1Struct->meter_code__hex) != 1) {
-            return P1_ERROR_METER_CODE_NOT_FOUND;
-        }
-        else {
-            p1Struct->meter_code__hex[10] = '\0'; //add a zero terminator at the end to read as string
-        }
-
-        //elec Timestamp OBIS reference 
-        if (extractValue(p1String, "0-0:1.0.0(%13s)", &p1Struct->dsmrTimestamp_e) != 1) {
-            return P1_ERROR_ELEC_TIMESTAMP_NOT_FOUND;
-        }
-        else {
-            p1Struct->dsmrTimestamp_e[13] = '\0'; //add a zero terminator at the end to read as string
-        }
-
-        //Gas reading OBIS: 0-n:24.2.1 //n can vary depending on which channel it is installed
-        if (extract2Values(p1String,":24.2.1(%13s)(%lf)", &p1Struct->dsmrTimestamp_g, &p1Struct->g_use_cum__m3) != 2) {;
-            return P1_ERROR_GAS_READING_NOT_FOUND;
-        }
-        else {
-            p1Struct->dsmrTimestamp_g[13] = 0; //Add a null terminator to print it as a string
-        }
-
-    }
-
-    //If none of the statements reached an "else" all measurements were read correctly!
-    return P1_READ_OK;
-}
-
 
 /**
  * @brief print P1 struct data to UART1/LOGI
@@ -470,8 +216,32 @@ void p1ListenStop()
     gpio_set_level(PIN_DRQ, DRQ_OFF);
 }
 
-P1Data p1Read()
+/** Forget what is known about the meter: the next attempt detects it again. */
+static void forgetMeter(void)
 {
+    setIsAtLeastDSMR5(P1_UNKNOWN);
+    setBaudrate__b_s_1(P1_UNKNOWN);
+}
+
+static P1ReadReport s_report;
+
+const P1ReadReport *p1LastReport(void)
+{
+    return &s_report;
+}
+
+/** Bytes that were no good telegram, to the USB log only: they can hold the serial number of the meter. */
+static void logRawData(const uint8_t *data, size_t length)
+{
+    const size_t shown = length < P1_MESSAGE_SIZE ? length : P1_MESSAGE_SIZE;
+    ESP_LOGW("P1", "%u bytes received, no good telegram; the first %u:", (unsigned)length, (unsigned)shown);
+    ESP_LOG_BUFFER_HEXDUMP("P1", data, shown, ESP_LOG_WARN);
+}
+
+/** One attempt to read the meter; s_report tells how it went. */
+static P1Data readOnce(void)
+{
+    s_report = (P1ReadReport){.problem = P1_ERROR_NO_DATA, .baudrate__b_s_1 = P1_UNKNOWN};
     int32_t baudrate__b_s_1 = P1_UNKNOWN;
     //create struct
     P1Data p1Measurements;
@@ -482,13 +252,18 @@ P1Data p1Read()
     baudrate__b_s_1 = getBaudrate__b_s_1();
     if (baudrate__b_s_1 == P1_UNKNOWN)
     {
+        uart_flush_input(P1PORT_UART_NUM);
         baudrate__b_s_1 = detectBaudrate__b_s_1();
+        s_report.flankInterval__us = getFlankInterval__us();
     }
+    s_report.baudrate__b_s_1 = baudrate__b_s_1;
     setBaudrate__b_s_1(baudrate__b_s_1);
 
     if (baudrate__b_s_1 == P1_UNKNOWN)
     {
         // if no baudrate is known or detected, just return 'empty' P1data struct 
+        if (uart_get_buffered_data_len(P1PORT_UART_NUM, &s_report.receivedBytes) == ESP_OK && s_report.receivedBytes > 0)
+            s_report.problem = P1_ERROR_NO_TELEGRAM;
         p1Measurements.dsmrVersion = P1_UNKNOWN;
         return p1Measurements;
     }
@@ -534,6 +309,9 @@ P1Data p1Read()
 
         //If data is received:
         if (uartDataSize > 0) {
+            s_report.receivedBytes = (size_t)uartDataSize;
+            if (baudrate__b_s_1 != 9600) // 9600 b/s is read as 7E1 already
+                s_report.parityStripped = telegram_strip_parity(data, (size_t)uartDataSize);
             data[uartDataSize] = 0; // the CRC is read as a string
             ESP_LOGD("P1", "data: %.*s", uartDataSize, data);
             //Trim the received message to contain only the necessary data and store the CRC as an unsigned int:
@@ -574,12 +352,15 @@ P1Data p1Read()
                     }
                     ESP_LOGI("P1", "Parsing message into struct:");
                     //extract the necessary data from the P1 payload into the struct and check for errors while decoding
-                    int result = p1StringToStruct((const char *)p1Message, &p1Measurements);
+                    int result = p1StringToStruct((const char *)p1Message, getBaudrate__b_s_1() == 9600, &p1Measurements);
+                    if (p1Measurements.dsmrVersion != P1_UNKNOWN)
+                        setIsAtLeastDSMR5(p1Measurements.dsmrVersion);
 
                     p1Measurements.arrival_us = telegram_arrival_at(&arrival, messageStart);
 
                     //Print the data from the struct to monitor for debugging:
                     printP1Data(&p1Measurements);              
+                    s_report.problem = result;
                     if (result != P1_READ_OK) {
                         printP1Error(result);
                     }
@@ -588,6 +369,8 @@ P1Data p1Read()
                 else {
                     //Log received and calculated CRC for debugging and flash the Error LED
                     ESP_LOGE("ERROR - P1", "CRC DOES NOT MATCH");
+                    s_report.problem = P1_ERROR_CRC;
+                    logRawData(data, s_report.receivedBytes);
                     ESP_LOGD("ERROR - P1", "Received CRC %4X but calculated CRC %4X", receivedCRC, calculatedCRC);
                 }
 
@@ -596,24 +379,51 @@ P1Data p1Read()
             }
             else {
                 ESP_LOGE("P1", "P1 message was invalid");
-                setIsAtLeastDSMR5(P1_UNKNOWN);
-                setBaudrate__b_s_1(P1_UNKNOWN);
+                s_report.problem = P1_ERROR_NO_TELEGRAM;
+                logRawData(data, s_report.receivedBytes);
+                forgetMeter();
             }
         } else if(uartDataSize == -1) {
             ESP_LOGI("P1", "No UART data found");
-            setIsAtLeastDSMR5(P1_UNKNOWN);
-            setBaudrate__b_s_1(P1_UNKNOWN);
+            forgetMeter();
         }
         else{
             ESP_LOGI("P1", "No P1 message was found");
-            setIsAtLeastDSMR5(P1_UNKNOWN);
-            setBaudrate__b_s_1(P1_UNKNOWN);
+            forgetMeter();
         }
         //Release the data from the memory buffer:
         free(data);
 
         return p1Measurements;
     }
+}
+
+/** Whether a second attempt makes sense. Without any sign of a meter it would only cost battery. */
+static bool meterSeemsConnected(size_t receivedBytes)
+{
+#ifdef NFH_BOARD_P1BASE_V3
+    return receivedBytes > 0 || p1base_meter_power();
+#else
+    return true; // the P1 gateway cannot tell, and always has power from outside
+#endif
+}
+
+/**
+ * Read the meter. The baud rate and whether it is DSMR 5 are remembered, so a round is short. On another meter they can be
+ * wrong: after a DSMR 5 meter 2 seconds of listening is too short for one that sends every 10 seconds. So when a read with
+ * remembered settings fails, detect them and read again at once, not in the next round.
+ */
+P1Data p1Read()
+{
+    const bool remembered = getBaudrate__b_s_1() != P1_UNKNOWN;
+    P1Data result = readOnce();
+    if (result.dsmrVersion == P1_UNKNOWN && remembered && meterSeemsConnected(s_report.receivedBytes))
+    {
+        ESP_LOGI("P1", "No telegram with the remembered settings: detecting the meter again");
+        forgetMeter();
+        result = readOnce();
+    }
+    return result;
 }
 
 // stores in nvs whether the dsmrVersion is at least 5 (use P1_UNKNOWN if dsmrVersion is unknown)

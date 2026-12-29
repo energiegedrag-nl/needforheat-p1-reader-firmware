@@ -97,7 +97,7 @@ Pair within 15 minutes (step 5). Otherwise the module switches itself off again 
 Scan the pairing code on the screen **in the NeedForHeat app** (not with your phone's camera) and follow the app.
 
 - As soon as the app is connected, you hear a beep. The screen then shows **Koppelen** with the same steps as the app: Bluetooth, Server, Wifi and Eerste meting.
-- Choose a Wi-Fi network on **2.4 GHz**. Most routers offer it next to 5 GHz. Networks with WPA3 only do not work; mixed WPA2/WPA3 does.
+- Choose a Wi-Fi network on **2.4 GHz**. Most routers offer it next to 5 GHz. WPA2, WPA3 and mixed WPA2/WPA3 all work.
 - Keep the app open until it reports that the first measurement has arrived. After that the screen shows the measurements:
 
 ![Module that measures: the screen shows the electricity use](../assets/measurements.jpg)

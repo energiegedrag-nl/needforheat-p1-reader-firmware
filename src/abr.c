@@ -4,9 +4,17 @@
 
 #define INPUT_PIN P1_RX_GPIO
 #define bufferSize 20
+#define DETECTION_TIME_US (12 * 1000000LL) // DSMR 2 to 4 meters send every 10 seconds, whenever the request starts
 
 static int32_t currentBaudrate_b_s_1 = 0;       // Initialize to a default value
 static bool initializedCurrentBaudrate_b_s_1 = false;
+
+static int32_t s_flankInterval__us = 0; // the shortest one in the last detection; 0: none
+
+int32_t getFlankInterval__us()
+{
+    return s_flankInterval__us;
+}
 
 // Times (int64_t, us) of the falling edges on the P1 line. Made once and kept: the interrupt handler may still be running
 // on the other core when a detection ends.
@@ -60,6 +68,7 @@ int32_t getBaudrate__b_s_1()
 // detects baudrate 
 int32_t detectBaudrate__b_s_1()
 {    
+    s_flankInterval__us = 0;
     if (!abrInit())
     {
         return P1_UNKNOWN;
@@ -81,7 +90,7 @@ int32_t detectBaudrate__b_s_1()
 
     ESP_LOGI("detectBaudrate__b_s_1", "detecting bit flanks...");
 
-    while (detected < bufferSize && (esp_timer_get_time() < (5*1e6 + bitFlankTimestamps__us[0]))) //5 seconds after boot
+    while (detected < bufferSize && (esp_timer_get_time() < (DETECTION_TIME_US + bitFlankTimestamps__us[0])))
     {
         int64_t flankTime__us;
         if (xQueueReceive(flankQueue, &flankTime__us, 1))
@@ -95,8 +104,7 @@ int32_t detectBaudrate__b_s_1()
 
     if(detected > 10)
     {
-        smallestBitFlankInterval__us = bitFlankTimestamps__us[1]-bitFlankTimestamps__us[0];
-        ESP_LOGI("detectBaudrate__b_s_1", "Bit flank interval found: %d us", bitFlankInterval__us);
+        smallestBitFlankInterval__us = INT32_MAX; // not the time from the start to the first flank: that says nothing
         for (uint8_t i = 1; i < detected; i++)
         {
             bitFlankInterval__us = bitFlankTimestamps__us[i+1]-bitFlankTimestamps__us[i];
@@ -109,6 +117,7 @@ int32_t detectBaudrate__b_s_1()
 
         ESP_LOGI("detectBaudrate__b_s_1", "Smallest bit flank interval found: %d us", smallestBitFlankInterval__us);
         
+        s_flankInterval__us = smallestBitFlankInterval__us;
         int32_t candidateBaudRates__b_s_1[3] = {9600, 115200, 0}; // must be 0-terminated!
         baudrate__b_s_1 = findNearestBaudRate__b_s_1(candidateBaudRates__b_s_1, smallestBitFlankInterval__us);
         ESP_LOGI("detectBaudrate__b_s_1", "Baudrate found: %d b/s", baudrate__b_s_1);
