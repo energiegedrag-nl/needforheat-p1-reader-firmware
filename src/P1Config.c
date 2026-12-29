@@ -3,6 +3,9 @@
 #include "abr.h"
 #include "telegram_arrival.h"
 #include <esp_timer.h>
+#ifdef NFH_BOARD_P1BASE_V3
+#include "p1base_v3.h"
+#endif
 
 #define P1_MEASUREMENT_INTERVAL_MS 5 * 60 * 1000 //milliseconds (5 min * 60  s/min * 1000 ms/s)
 
@@ -213,8 +216,17 @@ void p1ListenStop()
     gpio_set_level(PIN_DRQ, DRQ_OFF);
 }
 
-P1Data p1Read()
+/** Forget what is known about the meter: the next attempt detects it again. */
+static void forgetMeter(void)
 {
+    setIsAtLeastDSMR5(P1_UNKNOWN);
+    setBaudrate__b_s_1(P1_UNKNOWN);
+}
+
+/** One attempt to read the meter. receivedBytes: how many bytes came in, also when they were no telegram. */
+static P1Data readOnce(size_t *receivedBytes)
+{
+    *receivedBytes = 0;
     int32_t baudrate__b_s_1 = P1_UNKNOWN;
     //create struct
     P1Data p1Measurements;
@@ -277,6 +289,7 @@ P1Data p1Read()
 
         //If data is received:
         if (uartDataSize > 0) {
+            *receivedBytes = (size_t)uartDataSize;
             data[uartDataSize] = 0; // the CRC is read as a string
             ESP_LOGD("P1", "data: %.*s", uartDataSize, data);
             //Trim the received message to contain only the necessary data and store the CRC as an unsigned int:
@@ -341,24 +354,50 @@ P1Data p1Read()
             }
             else {
                 ESP_LOGE("P1", "P1 message was invalid");
-                setIsAtLeastDSMR5(P1_UNKNOWN);
-                setBaudrate__b_s_1(P1_UNKNOWN);
+                forgetMeter();
             }
         } else if(uartDataSize == -1) {
             ESP_LOGI("P1", "No UART data found");
-            setIsAtLeastDSMR5(P1_UNKNOWN);
-            setBaudrate__b_s_1(P1_UNKNOWN);
+            forgetMeter();
         }
         else{
             ESP_LOGI("P1", "No P1 message was found");
-            setIsAtLeastDSMR5(P1_UNKNOWN);
-            setBaudrate__b_s_1(P1_UNKNOWN);
+            forgetMeter();
         }
         //Release the data from the memory buffer:
         free(data);
 
         return p1Measurements;
     }
+}
+
+/** Whether a second attempt makes sense. Without any sign of a meter it would only cost battery. */
+static bool meterSeemsConnected(size_t receivedBytes)
+{
+#ifdef NFH_BOARD_P1BASE_V3
+    return receivedBytes > 0 || p1base_meter_power();
+#else
+    return true; // the P1 gateway cannot tell, and always has power from outside
+#endif
+}
+
+/**
+ * Read the meter. The baud rate and whether it is DSMR 5 are remembered, so a round is short. On another meter they can be
+ * wrong: after a DSMR 5 meter 2 seconds of listening is too short for one that sends every 10 seconds. So when a read with
+ * remembered settings fails, detect them and read again at once, not in the next round.
+ */
+P1Data p1Read()
+{
+    const bool remembered = getBaudrate__b_s_1() != P1_UNKNOWN;
+    size_t receivedBytes = 0;
+    P1Data result = readOnce(&receivedBytes);
+    if (result.dsmrVersion == P1_UNKNOWN && remembered && meterSeemsConnected(receivedBytes))
+    {
+        ESP_LOGI("P1", "No telegram with the remembered settings: detecting the meter again");
+        forgetMeter();
+        result = readOnce(&receivedBytes);
+    }
+    return result;
 }
 
 // stores in nvs whether the dsmrVersion is at least 5 (use P1_UNKNOWN if dsmrVersion is unknown)
