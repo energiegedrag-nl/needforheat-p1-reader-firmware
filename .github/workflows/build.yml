@@ -2,7 +2,7 @@ name: Build CI
 on:
   push:
     # feat/esp-idf-6: the ESP-IDF 6 branch builds on every push, without a PR to main.
-    branches: [ main, 'feat/esp-idf-6' ]
+    branches: [ main, 'feat/esp-idf-6', 'test/changing-meters', 'test/hotspot-diagnosis' ]
     paths-ignore:
       - '**.md'
   # Build every PR, whatever its base branch (also stacked PRs).
@@ -53,3 +53,15 @@ jobs:
         env:
           PLATFORMIO_ENV: ${{ matrix.platformio_env }}
         run: pio run -e $PLATFORMIO_ENV
+
+      # Test branch only: the files to flash, without a release.
+      - name: Keep the binaries
+        if: matrix.platformio_env == 'M5STACK_COREINK_P1BASE_V3'
+        uses: actions/upload-artifact@v4
+        with:
+          name: p1-base-changing-meters
+          path: |
+            .pio/build/M5STACK_COREINK_P1BASE_V3/bootloader.bin
+            .pio/build/M5STACK_COREINK_P1BASE_V3/partitions.bin
+            .pio/build/M5STACK_COREINK_P1BASE_V3/ota_data_initial.bin
+            .pio/build/M5STACK_COREINK_P1BASE_V3/firmware.bin
