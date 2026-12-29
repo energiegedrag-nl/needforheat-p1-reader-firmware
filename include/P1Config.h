@@ -25,6 +25,7 @@ extern "C"
 #include <driver/gpio.h>
 #include <esp_now.h>
 #include <esp_err.h>
+#include "telegram_parse.h"
 
  /**
   * --------DEFINES--------
@@ -68,38 +69,8 @@ extern "C"
 #define P1PORT_UART_NUM UART_NUM_2
 
 
-//Error types for P1 data reading:
-#define P1_READ_OK 0
-#define P1_ERROR_DSMR_NOT_FOUND 1
-#define P1_ERROR_ELECUSEDT1_NOT_FOUND 2
-#define P1_ERROR_ELECUSEDT2_NOT_FOUND 3
-#define P1_ERROR_ELECRETURNT1_NOT_FOUND 4
-#define P1_ERROR_ELECRETURNT2_NOT_FOUND 5
-#define P1_ERROR_GAS_READING_NOT_FOUND 6
-#define P1_ERROR_ELEC_TIMESTAMP_NOT_FOUND 7
-#define P1_ERROR_METER_CODE_NOT_FOUND 8
-
-// Constant to indicate P1 port parameters unknown
-#define P1_UNKNOWN -1
 #define NVS_KEY_BAUDRATE "P1baudrate"
 #define NVS_KEY_ISATLEASTDSMR5 "isAtLeastDSMR5"
-
-//Struct for holding the P1 Data:
-typedef struct P1Data {
-    float dsmrVersion;         // DSMR version (x.y, where x is the major version and y is the first minor verrion after the decimal point)
-    double e_use_lo_cum__kWh;  // Electrical Energy used against Tariff 1 [kWh]
-    double e_use_hi_cum__kWh;  // Electrical Energy used against Tariff 2 [kWh]
-    double e_ret_lo_cum__kWh;  // Electrical Returned against Tariff 1 [kWh]
-    double e_ret_hi_cum__kWh;  // Electrical Returned against Tariff 2 [kWh]
-    char dsmrTimestamp_e[14];  // DSMR timestamp string for the electricity meter readings [14 positions needed for YYMMDDhhmmssX string and '\0' terminator]
-    double g_use_cum__m3;      // Gas meter reading [m3]
-    char dsmrTimestamp_g[14];  // DSMR timestamp string for gas meter reading [14 positions needed for YYMMDDhhmmssX or YYMMDDhhmmss string and '\0' terminator]
-    char meter_code__hex[11];  // hex-encoded meter code string [11 positions needed for 5 characters * 2 hex characters per character and '\0' terminator]
-    double e_use__kW;          // Actual power delivered to the home, OBIS 1-0:1.7.0 [kW]; P1_UNKNOWN when absent (screen only, not uploaded)
-    double e_ret__kW;          // Actual power returned by the home, OBIS 1-0:2.7.0 [kW]; P1_UNKNOWN when absent (screen only, not uploaded)
-    int64_t arrival_us;        // esp_timer time at which the telegram started to come in; 0 when unknown
-} P1Data;
-
 
 /** ====== GLOBAL VARIABLES ============== */
 
@@ -116,7 +87,6 @@ void initGPIO_P1();
 //P1 port read and parsing
 
 unsigned int CRC16(unsigned int crc, unsigned char *buf, int len);
-int p1StringToStruct(const char *p1String, P1Data *p1Struct);
 void printP1Error(int errorType);
 P1Data p1Read();
 void p1ListenStart();
