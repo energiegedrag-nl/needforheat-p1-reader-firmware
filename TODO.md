@@ -11,7 +11,7 @@ Items that touch several repositories are written out in full in one *lead* repo
 
 ## Soon: robustness and correctness
 
-- [ ] <a id="lg"></a>**Landis+Gyr meters.** Several Landis+Gyr meters (E360 series) do not work; one source mentions a non-standard 115200 7E1 serial setting. Find out what is needed in firmware or hardware. Pointers: experiences with the E360 and the Stegen Sensorbox on Tweakers; smart-stuff.nl sells P1 bridges and splitters and documents them openly. Also affects: needforheat-p1-base-hardware.
+- [ ] <a id="lg"></a>**Landis+Gyr meters.** Several Landis+Gyr meters (E360 series) do not work; one source mentions a non-standard 115200 7E1 serial setting. The firmware now also understands 7E1 at 115200 b/s and uploads `p1_diagnosis__str` when a meter cannot be read; try it on such a meter. Pointers: experiences with the E360 and the Stegen Sensorbox on Tweakers; smart-stuff.nl sells P1 bridges and splitters and documents them openly. Also affects: needforheat-p1-base-hardware.
 - [ ] → Upload every few hours instead of every round (on a DSMR 2/3 meter about twice the battery life; with a BatteryBASE 1–2 months), wear levelling of the persistent memory; the P1 reader still needs its `nfhbuf` partition — see [needforheat-generic-firmware](https://github.com/energiegedrag-nl/needforheat-generic-firmware/blob/main/TODO.md#batch)
 - [ ] → Make OTA updates trustworthy and staged — see [needforheat-generic-firmware](https://github.com/energiegedrag-nl/needforheat-generic-firmware/blob/main/TODO.md#ota)
 - [ ] → Move to the v3 line (ESP-IDF 6) — see [needforheat-generic-firmware](https://github.com/energiegedrag-nl/needforheat-generic-firmware/blob/main/TODO.md#idf6)

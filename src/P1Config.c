@@ -223,10 +223,25 @@ static void forgetMeter(void)
     setBaudrate__b_s_1(P1_UNKNOWN);
 }
 
-/** One attempt to read the meter. receivedBytes: how many bytes came in, also when they were no telegram. */
-static P1Data readOnce(size_t *receivedBytes)
+static P1ReadReport s_report;
+
+const P1ReadReport *p1LastReport(void)
 {
-    *receivedBytes = 0;
+    return &s_report;
+}
+
+/** Bytes that were no good telegram, to the USB log only: they can hold the serial number of the meter. */
+static void logRawData(const uint8_t *data, size_t length)
+{
+    const size_t shown = length < P1_MESSAGE_SIZE ? length : P1_MESSAGE_SIZE;
+    ESP_LOGW("P1", "%u bytes received, no good telegram; the first %u:", (unsigned)length, (unsigned)shown);
+    ESP_LOG_BUFFER_HEXDUMP("P1", data, shown, ESP_LOG_WARN);
+}
+
+/** One attempt to read the meter; s_report tells how it went. */
+static P1Data readOnce(void)
+{
+    s_report = (P1ReadReport){.problem = P1_ERROR_NO_DATA, .baudrate__b_s_1 = P1_UNKNOWN};
     int32_t baudrate__b_s_1 = P1_UNKNOWN;
     //create struct
     P1Data p1Measurements;
@@ -237,13 +252,18 @@ static P1Data readOnce(size_t *receivedBytes)
     baudrate__b_s_1 = getBaudrate__b_s_1();
     if (baudrate__b_s_1 == P1_UNKNOWN)
     {
+        uart_flush_input(P1PORT_UART_NUM);
         baudrate__b_s_1 = detectBaudrate__b_s_1();
+        s_report.flankInterval__us = getFlankInterval__us();
     }
+    s_report.baudrate__b_s_1 = baudrate__b_s_1;
     setBaudrate__b_s_1(baudrate__b_s_1);
 
     if (baudrate__b_s_1 == P1_UNKNOWN)
     {
         // if no baudrate is known or detected, just return 'empty' P1data struct 
+        if (uart_get_buffered_data_len(P1PORT_UART_NUM, &s_report.receivedBytes) == ESP_OK && s_report.receivedBytes > 0)
+            s_report.problem = P1_ERROR_NO_TELEGRAM;
         p1Measurements.dsmrVersion = P1_UNKNOWN;
         return p1Measurements;
     }
@@ -289,7 +309,9 @@ static P1Data readOnce(size_t *receivedBytes)
 
         //If data is received:
         if (uartDataSize > 0) {
-            *receivedBytes = (size_t)uartDataSize;
+            s_report.receivedBytes = (size_t)uartDataSize;
+            if (baudrate__b_s_1 != 9600) // 9600 b/s is read as 7E1 already
+                s_report.parityStripped = telegram_strip_parity(data, (size_t)uartDataSize);
             data[uartDataSize] = 0; // the CRC is read as a string
             ESP_LOGD("P1", "data: %.*s", uartDataSize, data);
             //Trim the received message to contain only the necessary data and store the CRC as an unsigned int:
@@ -338,6 +360,7 @@ static P1Data readOnce(size_t *receivedBytes)
 
                     //Print the data from the struct to monitor for debugging:
                     printP1Data(&p1Measurements);              
+                    s_report.problem = result;
                     if (result != P1_READ_OK) {
                         printP1Error(result);
                     }
@@ -346,6 +369,8 @@ static P1Data readOnce(size_t *receivedBytes)
                 else {
                     //Log received and calculated CRC for debugging and flash the Error LED
                     ESP_LOGE("ERROR - P1", "CRC DOES NOT MATCH");
+                    s_report.problem = P1_ERROR_CRC;
+                    logRawData(data, s_report.receivedBytes);
                     ESP_LOGD("ERROR - P1", "Received CRC %4X but calculated CRC %4X", receivedCRC, calculatedCRC);
                 }
 
@@ -354,6 +379,8 @@ static P1Data readOnce(size_t *receivedBytes)
             }
             else {
                 ESP_LOGE("P1", "P1 message was invalid");
+                s_report.problem = P1_ERROR_NO_TELEGRAM;
+                logRawData(data, s_report.receivedBytes);
                 forgetMeter();
             }
         } else if(uartDataSize == -1) {
@@ -389,13 +416,12 @@ static bool meterSeemsConnected(size_t receivedBytes)
 P1Data p1Read()
 {
     const bool remembered = getBaudrate__b_s_1() != P1_UNKNOWN;
-    size_t receivedBytes = 0;
-    P1Data result = readOnce(&receivedBytes);
-    if (result.dsmrVersion == P1_UNKNOWN && remembered && meterSeemsConnected(receivedBytes))
+    P1Data result = readOnce();
+    if (result.dsmrVersion == P1_UNKNOWN && remembered && meterSeemsConnected(s_report.receivedBytes))
     {
         ESP_LOGI("P1", "No telegram with the remembered settings: detecting the meter again");
         forgetMeter();
-        result = readOnce(&receivedBytes);
+        result = readOnce();
     }
     return result;
 }

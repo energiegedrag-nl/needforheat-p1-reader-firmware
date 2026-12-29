@@ -9,6 +9,13 @@
 static int32_t currentBaudrate_b_s_1 = 0;       // Initialize to a default value
 static bool initializedCurrentBaudrate_b_s_1 = false;
 
+static int32_t s_flankInterval__us = 0; // the shortest one in the last detection; 0: none
+
+int32_t getFlankInterval__us()
+{
+    return s_flankInterval__us;
+}
+
 // Times (int64_t, us) of the falling edges on the P1 line. Made once and kept: the interrupt handler may still be running
 // on the other core when a detection ends.
 static QueueHandle_t flankQueue = NULL;
@@ -61,6 +68,7 @@ int32_t getBaudrate__b_s_1()
 // detects baudrate 
 int32_t detectBaudrate__b_s_1()
 {    
+    s_flankInterval__us = 0;
     if (!abrInit())
     {
         return P1_UNKNOWN;
@@ -109,6 +117,7 @@ int32_t detectBaudrate__b_s_1()
 
         ESP_LOGI("detectBaudrate__b_s_1", "Smallest bit flank interval found: %d us", smallestBitFlankInterval__us);
         
+        s_flankInterval__us = smallestBitFlankInterval__us;
         int32_t candidateBaudRates__b_s_1[3] = {9600, 115200, 0}; // must be 0-terminated!
         baudrate__b_s_1 = findNearestBaudRate__b_s_1(candidateBaudRates__b_s_1, smallestBitFlankInterval__us);
         ESP_LOGI("detectBaudrate__b_s_1", "Baudrate found: %d b/s", baudrate__b_s_1);

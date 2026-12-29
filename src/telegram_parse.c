@@ -261,3 +261,43 @@ int p1StringToStruct(const char *p1String, bool dsmr2or3, P1Data *p1Struct) {
     //If none of the statements reached an "else" all measurements were read correctly!
     return P1_READ_OK;
 }
+
+const char *p1ProblemName(int problem)
+{
+    switch (problem)
+    {
+    case P1_READ_OK: return "ok";
+    case P1_ERROR_DSMR_NOT_FOUND: return "no DSMR version";
+    case P1_ERROR_ELECUSEDT1_NOT_FOUND: return "no 1.8.1";
+    case P1_ERROR_ELECUSEDT2_NOT_FOUND: return "no 1.8.2";
+    case P1_ERROR_ELECRETURNT1_NOT_FOUND: return "no 2.8.1";
+    case P1_ERROR_ELECRETURNT2_NOT_FOUND: return "no 2.8.2";
+    case P1_ERROR_GAS_READING_NOT_FOUND: return "no gas";
+    case P1_ERROR_ELEC_TIMESTAMP_NOT_FOUND: return "no meter time";
+    case P1_ERROR_METER_CODE_NOT_FOUND: return "no meter code";
+    case P1_ERROR_NO_DATA: return "no data";
+    case P1_ERROR_NO_TELEGRAM: return "no telegram";
+    case P1_ERROR_CRC: return "wrong CRC";
+    default: return "unknown";
+    }
+}
+
+bool telegram_strip_parity(uint8_t *data, size_t length)
+{
+    size_t even = 0, high = 0;
+    for (size_t i = 0; i < length; i++)
+    {
+        uint8_t bits = data[i];
+        bits ^= bits >> 4;
+        bits ^= bits >> 2;
+        bits ^= bits >> 1;
+        even += !(bits & 1);
+        high += data[i] >> 7;
+    }
+    // Of plain text about half of the characters is even, and none has the highest bit. A few may be damaged.
+    if (length < 100 || high < length / 10 || even < length - length / 20)
+        return false;
+    for (size_t i = 0; i < length; i++)
+        data[i] &= 0x7F;
+    return true;
+}

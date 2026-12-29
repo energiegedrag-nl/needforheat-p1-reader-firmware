@@ -9,6 +9,7 @@ extern "C"
 /**
  * --------LIBRARIES--------
  */
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -89,6 +90,16 @@ void initGPIO_P1();
 unsigned int CRC16(unsigned int crc, unsigned char *buf, int len);
 void printP1Error(int errorType);
 P1Data p1Read();
+
+/** What happened in the last p1Read(), to find out afterwards why a meter could not be read. */
+typedef struct P1ReadReport {
+    int problem;                 // P1_READ_OK or P1_ERROR_...
+    size_t receivedBytes;        // also when they were no telegram
+    int32_t flankInterval__us;   // shortest time between two falling edges (2 bits), 0 when not measured: 17 is 115200 b/s, 208 is 9600 b/s
+    int32_t baudrate__b_s_1;     // used for reading; P1_UNKNOWN when none was detected
+    bool parityStripped;         // 7E1 at 115200 b/s, see telegram_strip_parity()
+} P1ReadReport;
+const P1ReadReport *p1LastReport(void);
 void p1ListenStart();
 size_t p1ListenBytes();
 void p1ListenStop();

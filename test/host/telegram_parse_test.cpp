@@ -81,6 +81,27 @@ int main()
     Check(Parse("/XXX5TEST\r\n1-3:0.2.8(50)\r\n1-0:1.8.1(00", false, data) != P1_READ_OK && data.meter_code__hex[0] == 0,
           "a telegram that breaks off");
 
+    // 7E1 read as 8N1: the parity ends up in the highest bit.
+    const std::string plain = "/XXX5TEST\r\n\r\n1-3:0.2.8(50)\r\n0-0:1.0.0(261229101500W)\r\n0-0:96.1.1(" + CODE + "303030303030)\r\n" + ELECTRICITY + "!1234\r\n";
+    std::string parity = plain;
+    for (char &c : parity)
+        if (__builtin_popcount(static_cast<unsigned char>(c)) % 2)
+            c = static_cast<char>(c | 0x80);
+    std::string repaired = parity;
+    Check(telegram_strip_parity(reinterpret_cast<uint8_t *>(&repaired[0]), repaired.size()) && repaired == plain, "7E1: repaired");
+    repaired = parity;
+    repaired[20] = static_cast<char>(repaired[20] ^ 1);
+    Check(telegram_strip_parity(reinterpret_cast<uint8_t *>(&repaired[0]), repaired.size()), "7E1 with one damaged character");
+    std::string untouched = plain;
+    Check(!telegram_strip_parity(reinterpret_cast<uint8_t *>(&untouched[0]), untouched.size()) && untouched == plain, "8N1 stays as it is");
+    std::string noise(500, 0);
+    for (size_t i = 0; i < noise.size(); i++)
+        noise[i] = static_cast<char>(i * 151 + (i >> 3) * 31);
+    const std::string before = noise;
+    Check(!telegram_strip_parity(reinterpret_cast<uint8_t *>(&noise[0]), noise.size()) && noise == before, "noise stays as it is");
+    Check(!telegram_strip_parity(nullptr, 0), "nothing received");
+    Check(!strcmp(p1ProblemName(P1_ERROR_CRC), "wrong CRC") && !strcmp(p1ProblemName(P1_READ_OK), "ok"), "names of problems");
+
     printf(s_failed ? "%d checks failed\n" : "telegram_parse_test: all passed\n", s_failed);
     return s_failed ? 1 : 0;
 }

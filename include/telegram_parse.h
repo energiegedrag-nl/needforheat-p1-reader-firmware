@@ -1,6 +1,7 @@
 #pragma once
 
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 
 #ifdef __cplusplus
@@ -21,6 +22,9 @@ extern "C" {
 #define P1_ERROR_GAS_READING_NOT_FOUND 6
 #define P1_ERROR_ELEC_TIMESTAMP_NOT_FOUND 7
 #define P1_ERROR_METER_CODE_NOT_FOUND 8
+#define P1_ERROR_NO_DATA 9
+#define P1_ERROR_NO_TELEGRAM 10
+#define P1_ERROR_CRC 11
 
 // Constant to indicate P1 port parameters unknown
 #define P1_UNKNOWN -1
@@ -43,6 +47,16 @@ typedef struct P1Data {
 
 void initializeP1Data(P1Data *data);
 int p1StringToStruct(const char *p1String, bool dsmr2or3, P1Data *p1Struct);
+
+/** Short name of an error above, for the server. */
+const char *p1ProblemName(int problem);
+
+/**
+ * Data sent as 7 bits with even parity (7E1) but read as 8 bits: the parity is in the highest bit. Both take 10 bits per
+ * character, so the data can be repaired afterwards. Returns whether it was such data; then the parity bits are removed.
+ * One source says that some Landis+Gyr meters (E360) send this way at 115200 b/s; not seen by us yet.
+ */
+bool telegram_strip_parity(uint8_t *data, size_t length);
 
 #ifdef __cplusplus
 }

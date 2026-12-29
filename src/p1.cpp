@@ -77,6 +77,44 @@ namespace
 		Measurements::Measurement measurement(property, text.c_str(), converted == TIME_UNKNOWN ? 0 : converted);
 		secureUploadQueue.AddMeasurement(measurement);
 	}
+
+	/** A reading that was in the telegram; not the -1 that stands for a missing one. time 0: the time of the round. */
+	void AddReading(const char *property, double value, time_t time)
+	{
+		if (value < 0)
+			return;
+		Measurements::Measurement measurement(property, value, time);
+		secureUploadQueue.AddMeasurement(measurement);
+	}
+
+	/**
+	 * Why a meter could not be read (well), e.g. "no telegram, 812 bytes, 17 us, 115200 8N1", to find out afterwards.
+	 * Nothing for a good read, a meter without gas, or no meter at all (p1_meter__V tells that).
+	 */
+	void AddReadDiagnosis()
+	{
+		const P1ReadReport &report = *p1LastReport();
+		bool tell = report.problem != P1_READ_OK && report.problem != P1_ERROR_GAS_READING_NOT_FOUND;
+		if (report.problem == P1_ERROR_NO_DATA)
+#ifdef NFH_BOARD_P1BASE_V3
+			tell = p1base_meter_power();
+#else
+			tell = false;
+#endif
+		if (!tell && !report.parityStripped)
+			return;
+		const char *serial = report.baudrate__b_s_1 == 9600		? "9600 7E1"
+							 : report.baudrate__b_s_1 != 115200 ? "no baud rate"
+							 : report.parityStripped			? "115200 7E1"
+																: "115200 8N1";
+		char text[80];
+		snprintf(text, sizeof(text), "%s, %u bytes, %d us, %s", p1ProblemName(report.problem),
+				 static_cast<unsigned>(report.receivedBytes), static_cast<int>(report.flankInterval__us), serial);
+		ESP_LOGW("P1", "diagnosis: %s", text);
+		Measurements::Measurement::AddFormatter("p1_diagnosis__str", "%s");
+		Measurements::Measurement measurement("p1_diagnosis__str", static_cast<const char *>(text));
+		secureUploadQueue.AddMeasurement(measurement);
+	}
 } // namespace
 
 std::string hexToNormalString(const char *hexString)
@@ -245,6 +283,7 @@ void readP1Task(void *taskInfo)
 	uint16_t parse_interval__s = static_cast<uint16_t>(Scheduler::ShortestInterval()); // 5 or 15 min: see main.cpp
 
 	P1Data result = p1Read();
+	AddReadDiagnosis();
 
 	if (result.dsmrVersion == P1_UNKNOWN)
 	{
@@ -305,16 +344,12 @@ void readP1Task(void *taskInfo)
 		// also, if for some reason, timestamp parsing for DSMR4 and up is not going ok, then upload with device timestamps (second best for accuracy)
 		// so, make the Measurement use the device timestamp by NOT specifying a timestamp: the scheduled time of the round
 		// (RTC, whole minutes), as every NeedForHeat device does for what it measures itself; not the exact second
-		Measurements::Measurement e_use_lo_cum__kWh("e_use_lo_cum__kWh", result.e_use_lo_cum__kWh);
-		Measurements::Measurement e_use_hi_cum__kWh("e_use_hi_cum__kWh", result.e_use_hi_cum__kWh);
-		Measurements::Measurement e_ret_lo_cum__kWh("e_ret_lo_cum__kWh", result.e_ret_lo_cum__kWh);
-		Measurements::Measurement e_ret_hi_cum__kWh("e_ret_hi_cum__kWh", result.e_ret_hi_cum__kWh);
+		AddReading("e_use_lo_cum__kWh", result.e_use_lo_cum__kWh, 0);
+		AddReading("e_use_hi_cum__kWh", result.e_use_hi_cum__kWh, 0);
+		AddReading("e_ret_lo_cum__kWh", result.e_ret_lo_cum__kWh, 0);
+		AddReading("e_ret_hi_cum__kWh", result.e_ret_hi_cum__kWh, 0);
 		Measurements::Measurement dsmr_version__cat("dsmr_version__cat", result.dsmrVersion);
 
-		secureUploadQueue.AddMeasurement(e_use_lo_cum__kWh);
-		secureUploadQueue.AddMeasurement(e_use_hi_cum__kWh);
-		secureUploadQueue.AddMeasurement(e_ret_lo_cum__kWh);
-		secureUploadQueue.AddMeasurement(e_ret_hi_cum__kWh);
 		secureUploadQueue.AddMeasurement(dsmr_version__cat);
 
 		if (!meter_code.empty())
@@ -327,16 +362,12 @@ void readP1Task(void *taskInfo)
 	{
 		// for smart meters with version DSMR 4 and up, up timestamps are availeble for the electricity meter readings;
 		// so, make the Measurement use the smart meter timetamp by specifying its parsed timestamp
-		Measurements::Measurement e_use_lo_cum__kWh("e_use_lo_cum__kWh", result.e_use_lo_cum__kWh, e_time_t);
-		Measurements::Measurement e_use_hi_cum__kWh("e_use_hi_cum__kWh", result.e_use_hi_cum__kWh, e_time_t);
-		Measurements::Measurement e_ret_lo_cum__kWh("e_ret_lo_cum__kWh", result.e_ret_lo_cum__kWh, e_time_t);
-		Measurements::Measurement e_ret_hi_cum__kWh("e_ret_hi_cum__kWh", result.e_ret_hi_cum__kWh, e_time_t);
+		AddReading("e_use_lo_cum__kWh", result.e_use_lo_cum__kWh, e_time_t);
+		AddReading("e_use_hi_cum__kWh", result.e_use_hi_cum__kWh, e_time_t);
+		AddReading("e_ret_lo_cum__kWh", result.e_ret_lo_cum__kWh, e_time_t);
+		AddReading("e_ret_hi_cum__kWh", result.e_ret_hi_cum__kWh, e_time_t);
 		Measurements::Measurement dsmr_version__cat("dsmr_version__cat", result.dsmrVersion, e_time_t);
 
-		secureUploadQueue.AddMeasurement(e_use_lo_cum__kWh);
-		secureUploadQueue.AddMeasurement(e_use_hi_cum__kWh);
-		secureUploadQueue.AddMeasurement(e_ret_lo_cum__kWh);
-		secureUploadQueue.AddMeasurement(e_ret_hi_cum__kWh);
 		secureUploadQueue.AddMeasurement(dsmr_version__cat);
 		if (!meter_code.empty())
 		{
@@ -347,8 +378,7 @@ void readP1Task(void *taskInfo)
 	if (g_time_t != TIME_UNKNOWN)
 	{
 		// only upload gas meter values if the timestamp is proper (e.g., not when result.timeGasMeasurement == "632525252525S")
-		Measurements::Measurement g_use_cum__m3("g_use_cum__m3", result.g_use_cum__m3, g_time_t);
-		secureUploadQueue.AddMeasurement(g_use_cum__m3);
+		AddReading("g_use_cum__m3", result.g_use_cum__m3, g_time_t);
 	}
 #if P1_HAS_LEDS
 	GenericESP32Firmware::BlinkLED(GREEN_LED_D2_STATUS, 2);
