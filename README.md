@@ -88,7 +88,7 @@ To develop software, or based on this software, see the [developing section in t
 This example was tested on:
 - [twomes-p1-gateway-hardware](https://github.com/energiegedrag-nl/twomes-p1-gateway-hardware)
 
-Prepared, but not yet tested on hardware:
+In use on a DSMR 5 meter since December 2026, not yet tested on DSMR 2, 3 and 4 meters:
 - [M5Stack CoreInk](https://docs.m5stack.com/en/core/coreink) with the [NeedForHeat P1-BASE v3](https://github.com/energiegedrag-nl/needforheat-p1-base-hardware): PlatformIO environment `M5STACK_COREINK_P1BASE_V3`. P1 data on G13 (not inverted), data request on G26 (active high), P1 charging of the CoreInk battery on G25/G14, the meter's 5 V on G36 and the existing reader's request on G34; see `src/p1base_v3.c` and the [hardware design](https://github.com/energiegedrag-nl/needforheat-p1-base-hardware/blob/main/docs/design-v3.md#5-firmware-interface). Details below.
 
 ### P1-BASE v3
@@ -133,7 +133,7 @@ Ready:
 * Discards inaccurate measurements (e.g., sporadic errors exhibited by [Sagemcom XS210 ESMR5 - E0047](https://github.com/energiegedrag-nl/dsmr-info))
 * Support Wi-Fi provisioning reset by holding down the K button (labeled as GPIO12 (SW3) on the PCB) for more than 10 seconds.
 
-* Support for the P1-BASE v3 (charge window, LED dimmer, diagnosis), not yet tested on hardware.
+* Support for the P1-BASE v3 (charge window, LED dimmer, diagnosis): in use on a DSMR 5 meter, other meters still to be tested.
 
 To-do: see [TODO.md](TODO.md).
 
