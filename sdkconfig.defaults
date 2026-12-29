@@ -48,3 +48,6 @@ CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1=y
 # TLS: the ESP-IDF certificate bundle, common CAs only (smaller than the full bundle); generic v5 uses it for the server and OTA.
 CONFIG_MBEDTLS_CERTIFICATE_BUNDLE=y
 CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_DEFAULT_CMN=y
+
+# Packets carry "do not fragment" (generic firmware); smaller than the default 1440 so that they fit on mobile networks.
+CONFIG_LWIP_TCP_MSS=1360
