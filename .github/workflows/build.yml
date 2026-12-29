@@ -2,7 +2,7 @@ name: Build CI
 on:
   push:
     # feat/esp-idf-6: the ESP-IDF 6 branch builds on every push, without a PR to main.
-    branches: [ main, 'feat/esp-idf-6', 'test/changing-meters', 'test/hotspot-diagnosis' ]
+    branches: [ main, 'feat/esp-idf-6', 'test/changing-meters', 'test/hotspot-diagnosis', 'test/next-firmware' ]
     paths-ignore:
       - '**.md'
   # Build every PR, whatever its base branch (also stacked PRs).
