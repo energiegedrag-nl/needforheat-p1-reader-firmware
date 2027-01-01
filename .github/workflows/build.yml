@@ -53,3 +53,15 @@ jobs:
         env:
           PLATFORMIO_ENV: ${{ matrix.platformio_env }}
         run: pio run -e $PLATFORMIO_ENV
+
+      # For a test on a module: the bootloader is only replaced over USB.
+      - name: Keep the binaries
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.platformio_env }}
+          path: |
+            .pio/build/${{ matrix.platformio_env }}/bootloader.bin
+            .pio/build/${{ matrix.platformio_env }}/firmware.bin
+            .pio/build/${{ matrix.platformio_env }}/partitions.bin
+            .pio/build/${{ matrix.platformio_env }}/ota_data_initial.bin
+          retention-days: 14
