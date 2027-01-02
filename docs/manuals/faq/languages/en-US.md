@@ -84,7 +84,7 @@ Turn the dial on the side up or down: the menu opens. If nothing happens, the mo
 - **Status**: name and version of the module, the Wi-Fi network, when data was last sent and how many measurements are waiting.
 - **Batterij**: voltage, charge, whether there is power and how long the battery will last. With a battery holder also the voltage of the AAA batteries.
 - **Batterijpiep**: switches a beep on or off for when the battery is nearly empty. The module then beeps three short times at every measurement, only between 8:00 and 21:00. You have to confirm this.
-- **Nu meten**: the module measures and sends at once, for example after moving a cable.
+- **Nu meten**: the module measures and sends at once, and then looks for new firmware. If there is any, it fetches it and restarts by itself. Useful, for example after moving a cable.
 - **Scherm verversen**: redraws the screen completely, against marks from bright light.
 - **Info**: a QR code to this manual.
 - **Wifi opnieuw**: the module forgets the Wi-Fi network and shows the QR code (question 7). You have to confirm this.
