@@ -22,7 +22,6 @@ This repository contains firmware and binary releases that can be installed on t
 
 This measurement device firmware is built on top of the [Generic Firmware for NeedForHeat measurement devices](https://github.com/energiegedrag-nl/needforheat-generic-firmware) with presence detection enabled. It contains an improved and updated way to read data from a P1 port, compared to the earlier [twomes-p1-gateway-firmware](https://github.com/energiegedrag-nl/twomes-p1-gateway-firmware). 
 
-
 ## Measurements
 
 The NeedForHeat P1 Reader, in addition to [generic data sent by any NeedForHeat measurement device](https://github.com/energiegedrag-nl/needforheat-generic-firmware#readme), sends data about the following properties via the [NeedForHeat API](https://github.com/energiegedrag-nl/needforheat-server-api) to a NeedForHeat server:
@@ -82,7 +81,6 @@ To develop software, or based on this software, see the [developing section in t
 * When you see the beginning of the sequence `Connecting ....___....`, press and hold the button labeled `GPIO0 (SW2)` on the PCB, then briefly press the button labeled `RESET (SW1)`, then release the button labeled `GPIO0 (SW2)`;
 * You should see an indication that the firmware is being written to the device.
 
-
 ## Supported devices
 
 This example was tested on:
@@ -124,21 +122,19 @@ List of features ready and TODOs for future development (other than the [feature
 
 Ready:
 
-* Automatically identifies the appropriate serial port configurations aand OBIS codes for [all DSMR versions (2-5)](https://github.com/energiegedrag-nl/dsmr-info/blob/main/dsmr-p1-specs.csv).
-* Retrieves information from all current smart meters from [all DSMR versions (2-5)](https://github.com/energiegedrag-nl/dsmr-info/blob/main/dsmr-p1-specs.csv).
-* Utilizes timestamps provided by the P1 port whenever available for measurement timestamps, assumiong `Europe/Amsterdam` timezone.
+* Automatically identifies the appropriate serial port configurations and OBIS codes for [all DSMR versions (2-5)](https://github.com/energiegedrag-nl/dsmr-info/blob/main/dsmr-p1-specs.csv).
+* Retrieves information from smart meters of [all DSMR versions (2-5)](https://github.com/energiegedrag-nl/dsmr-info/blob/main/dsmr-p1-specs.csv); on the P1-BASE v3 tested with DSMR 4 and 5.
+* Utilizes timestamps provided by the P1 port whenever available for measurement timestamps, assuming `Europe/Amsterdam` timezone.
   * For [DSMR3 and older](https://github.com/energiegedrag-nl/dsmr-info), `YYMMDDhhmmss` timestamps are processed properly, even during the transition from summertime to wintertime. These timestamps only come with gas meter readings: electricity meter readings get the scheduled time of the measurement round (whole 10 minutes), like the measurements of other NeedForHeat devices.
   *  For [DSMR4 and newer](https://github.com/energiegedrag-nl/dsmr-info), `YYMMDDhhmmssX` timestamps are processed properly, X=`S` means summertime. and X=`W` means wintertime.
 * On another meter than before (or after a meter was replaced), the serial port configuration is detected again within the same round.
 * Discards inaccurate measurements (e.g., sporadic errors exhibited by [Sagemcom XS210 ESMR5 - E0047](https://github.com/energiegedrag-nl/dsmr-info))
-* Support Wi-Fi provisioning reset by holding down the K button (labeled as GPIO12 (SW3) on the PCB) for more than 10 seconds.
-
+* On the old P1 gateway: Wi-Fi provisioning reset by holding down the K button (labeled as GPIO12 (SW3) on the PCB) for more than 10 seconds.
 * Support for the P1-BASE v3 (charge window, LED dimmer, diagnosis): tested on DSMR 4 and 5 meters, not yet on DSMR 2 and 3.
 * Optional [BatteryBASE](https://github.com/energiegedrag-nl/needforheat-battery-base-hardware) (three AAA cells) behind the [P1-BASE](https://github.com/energiegedrag-nl/needforheat-p1-base-hardware), for meters that give no power.
-* From the generic firmware, on the M5Stack CoreInk: measurements are kept on flash when there is no Wi-Fi or power and sent later, firmware updates over the air, WPA3 networks and phone hotspots.
+* From the generic firmware, on the M5Stack CoreInk: power use and DSMR version on the e-ink screen with a menu on the dial, measurements kept on flash when there is no Wi-Fi or power and sent later, uploads every 3 hours on battery and every 15 minutes with power, firmware updates over the air, WPA3 networks and phone hotspots.
 
 To-do: see [TODO.md](TODO.md).
-
 
 ## Status
 
