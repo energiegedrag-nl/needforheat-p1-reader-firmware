@@ -5,6 +5,10 @@
     { "match": "g_use_cum__m3", "level": "main", "names": { "nl-NL": "Gasverbruik", "en-US": "Gas use" } },
     { "match": "occupancy__p", "level": "main", "names": { "nl-NL": "Aantal personen aanwezig", "en-US": "Occupants present" } },
     { "match": "battery_voltage__V", "level": "diagnostic", "names": { "nl-NL": "Batterijspanning", "en-US": "Battery voltage" } },
+    { "match": "bbase_cells_type__cat", "level": "diagnostic", "names": { "nl-NL": "Soort AAA-cellen BatteryBASE", "en-US": "Kind of BatteryBASE AAA cells" },
+      "values": { "NiMH": { "nl-NL": "Oplaadbaar (NiMH)", "en-US": "Rechargeable (NiMH)" }, "alkaline": { "nl-NL": "Alkaline", "en-US": "Alkaline" } } },
+    { "match": "bbase_cells_type", "level": "diagnostic", "names": { "nl-NL": "Soort AAA-cellen BatteryBASE", "en-US": "Kind of BatteryBASE AAA cells" },
+      "values": { "1": { "nl-NL": "Oplaadbaar (NiMH)", "en-US": "Rechargeable (NiMH)" }, "2": { "nl-NL": "Alkaline", "en-US": "Alkaline" } } },
     { "match": "[eg]_meter_time__str", "level": "diagnostic", "names": { "nl-NL": "Tijd volgens de meter", "en-US": "Time according to the meter" } },
     { "match": "meter_clock_skew__s", "level": "diagnostic", "names": { "nl-NL": "Afwijking van de meterklok", "en-US": "Meter clock offset" } }
   ],
