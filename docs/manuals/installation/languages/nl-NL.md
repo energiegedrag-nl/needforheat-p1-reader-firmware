@@ -111,7 +111,7 @@ De module heeft een eigen oplaadbare batterij. De meeste slimme meters vanaf ong
 - **een bliksem**: uw meter geeft de module stroom. U hoeft niets te doen.
 - **balkjes**: uw meter geeft geen of te weinig stroom, en de module werkt op zijn batterij. Met een batterijhouder (BatteryBASE) gaat dat een paar weken goed; het scherm vraagt op tijd om nieuwe batterijen. Zonder batterijhouder: gebruik de USB-adapter.
 
-**USB-adapter.** Steek de USB-C-kabel in de module en de adapter in een stopcontact in de buurt van de meter. Met de adapter werkt de module met elke slimme meter. Er zit er een bij als uw meetcampagne dat zo heeft gekozen; anders kunt u een eigen USB-C-kabel en USB-adapter gebruiken.
+**USB-adapter.** Steek de USB-C-kabel in de module en de adapter in een stopcontact in de buurt van de meter. Met de adapter heeft de module altijd genoeg stroom, welke slimme meter u ook heeft. Er zit er een bij als uw meetcampagne dat zo heeft gekozen; anders kunt u een eigen USB-C-kabel en USB-adapter gebruiken.
 
 Staat er een melding in plaats van de metingen, zoals **niet gevonden** of **stuurt niets**? Zie de [veelgestelde vragen](../../../faq/), vraag 3.
 

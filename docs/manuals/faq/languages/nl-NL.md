@@ -60,10 +60,18 @@ Brandt het bovenste lampje continu terwijl de module aan staat, dan zit er waars
 De module heeft een eigen oplaadbare batterij. Hoe die geladen wordt, hangt af van uw slimme meter (zie **DSMR** op het scherm):
 
 - **DSMR 5** (de meeste meters vanaf ongeveer 2016): de meter laadt de module op via de P1-poort. In het batterijtje rechtsboven staat dan een bliksem. Om op te laden blijft de module na een meting een paar minuten aan.
-- **DSMR 4**: de meter levert te weinig stroom om op te laden. Met een batterijhouder (BatteryBASE) werkt de module een paar weken op de AAA-batterijen; daarna, of zonder batterijhouder, is de USB-adapter nodig.
-- **DSMR 2 of 3**: de meter levert geen stroom. De module heeft de USB-adapter nodig, of een batterijhouder (BatteryBASE).
+- **DSMR 4**: de meter levert te weinig stroom om op te laden. De module heeft een batterijhouder (BatteryBASE) of de USB-adapter nodig.
+- **DSMR 2 of 3**: de meter levert geen stroom. De module heeft een batterijhouder (BatteryBASE) of de USB-adapter nodig. Met deze meters is de module nog niet getest.
 
-Met de USB-adapter in een stopcontact werkt de module met elke meter. In het menu onder **Batterij** ziet u hoe vol de batterij is en hoe lang hij nog meegaat.
+Hoe lang gaat een volle module mee als de meter hem niet oplaadt? Dit zijn schattingen; de proef loopt nog:
+
+- zonder batterijhouder: ongeveer 10 dagen;
+- met batterijhouder en 3 volle oplaadbare AAA-batterijen: ongeveer 3 weken;
+- met batterijhouder en 3 nieuwe gewone (alkaline) AAA-batterijen: ongeveer 4 weken.
+
+Oudere of niet helemaal volle batterijen en slecht wifi-bereik kunnen het korter maken.
+
+Met de USB-adapter in een stopcontact heeft de module altijd genoeg stroom. In het menu onder **Batterij** ziet u hoe vol de batterij is en hoe lang hij nog meegaat.
 
 Raakt de batterij leeg, dan vraagt het scherm op tijd om de USB-adapter aan te sluiten. Staat er rechtsonder **AAA leeg**, vervang dan de 3 AAA-batterijen in de batterijhouder.
 

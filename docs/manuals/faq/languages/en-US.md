@@ -60,10 +60,18 @@ If the upper light stays on while the module is on, there is probably no cable i
 The module has a rechargeable battery of its own. How it is charged depends on your smart meter (see **DSMR** on the screen):
 
 - **DSMR 5** (most meters from about 2016): the meter charges the module through the P1 port. The battery icon at the top right then shows a lightning bolt. To charge, the module stays on for a few minutes after a measurement.
-- **DSMR 4**: the meter gives too little power to charge. With a battery holder (BatteryBASE) the module runs a few weeks on the AAA batteries; after that, or without a battery holder, the USB adapter is needed.
-- **DSMR 2 or 3**: the meter gives no power. The module needs the USB adapter, or a battery holder (BatteryBASE).
+- **DSMR 4**: the meter gives too little power to charge. The module needs a battery holder (BatteryBASE) or the USB adapter.
+- **DSMR 2 or 3**: the meter gives no power. The module needs a battery holder (BatteryBASE) or the USB adapter. The module has not been tested with these meters yet.
 
-With the USB adapter in a socket the module works with any meter. In the menu under **Batterij** you see how full the battery is and how long it will last.
+How long does a fully charged module last when the meter does not charge it? These are estimates; the test is still running:
+
+- without a battery holder: about 10 days;
+- with a battery holder and 3 full rechargeable AAA batteries: about 3 weeks;
+- with a battery holder and 3 new ordinary (alkaline) AAA batteries: about 4 weeks.
+
+Older or not completely full batteries and poor Wi-Fi reception can make it shorter.
+
+With the USB adapter in a socket the module always has enough power. In the menu under **Batterij** you see how full the battery is and how long it will last.
 
 When the battery runs low, the screen asks in time to connect the USB adapter. If **AAA leeg** shows at the bottom right, replace the 3 AAA batteries in the battery holder.
 
