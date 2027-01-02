@@ -111,7 +111,7 @@ The module has a rechargeable battery of its own. Most smart meters from about 2
 - **a lightning bolt**: your meter gives the module power. Nothing to do.
 - **bars**: your meter gives no power or too little, and the module runs on its battery. With a battery holder (BatteryBASE) that works for a few weeks; the screen asks for new batteries in time. Without a battery holder: use the USB adapter.
 
-**USB adapter.** Plug the USB-C cable into the module and the adapter into a socket near the meter. With the adapter the module works with any smart meter. One is in the box if your measurement campaign chose so; otherwise you can use a USB-C cable and USB adapter of your own.
+**USB adapter.** Plug the USB-C cable into the module and the adapter into a socket near the meter. With the adapter the module always has enough power, whichever smart meter you have. One is in the box if your measurement campaign chose so; otherwise you can use a USB-C cable and USB adapter of your own.
 
 Does the screen show a message instead of the measurements, such as **niet gevonden** or **stuurt niets**? See the [frequently asked questions](../../../faq/), question 3.
 

@@ -6,7 +6,7 @@ Items that touch several repositories are written out in full in one *lead* repo
 
 ## Now: needed to run at home this winter
 
-- [ ] <a id="p1base3"></a>**Test the P1-BASE v3 on other smart meters.** It reads a DSMR 5 meter, with and without 5 V on the cable. Still to do: DSMR 2, 3 and 4 meters, and another meter than before (it should read in the same round). Also affects: needforheat-p1-base-hardware.
+- [ ] <a id="p1base3"></a>**Test the P1-BASE v3 on a DSMR 2 and a DSMR 3 meter.** It reads two DSMR 5 meters and one that reports DSMR 4.2. No DSMR 2 or 3 meter was available yet. Also affects: needforheat-p1-base-hardware.
 
 
 ## Soon: robustness and correctness
